@@ -26,3 +26,4 @@
 # to CRAN.
 # ^inst/tutorials/.*/data(/.*)?$
 ^inst/tutorials/.*/data/README\.txt$
+^\.gitattributes$

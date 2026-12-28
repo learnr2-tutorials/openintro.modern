@@ -679,7 +679,7 @@ Our p-value is 0.012: 12 of 1,000 shuffles were as extreme as the study. Such a 
 
 ### Exercise 8
 
-This study is small enough to skip simulation and count every possible random assignment. Replace the code in that chunk with a small table of three numbers: the number of ways to choose 6 placebo patients from 20, the number of those ways that put all 6 among the 11 who got an infection, and the second divided by the first. Render.
+Replace the code in that chunk with a small table of three numbers: the number of ways to choose 6 placebo patients from 20, the number of those ways that put all 6 among the 11 who got an infection, and the second divided by the first. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -687,7 +687,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: simulating-the-study-8
 #| echo: false
 learnr2::question(
-  "This study is small enough to skip simulation and count every possible random assignment. Replace the code in that chunk with a small table of three numbers: the number of ways to choose 6 placebo patients from 20, the number of those ways that put all 6 among the 11 who got an infection, and the second divided by the first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with a small table of three numbers: the number of ways to choose 6 placebo patients from 20, the number of those ways that put all 6 among the 11 who got an infection, and the second divided by the first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )

@@ -841,7 +841,7 @@ county_clean
 
 ### Exercise 12
 
-`homeownership` is the percent of homes occupied by their owners, and `multi_unit` is the percent of housing units in structures like apartments and condos. Start a new chunk with a scatterplot of `homeownership` against `multi_unit`, using `county_clean`. Add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of counties. Give it a minimal theme. Render.
+`homeownership` is the percent of homes occupied by their owners, and `multi_unit` is the percent of housing units in structures like apartments and condos. Start a new chunk with a scatterplot of `homeownership` against `multi_unit`, using `county_clean`. Add a title, a subtitle with the main finding, axis labels, a caption giving the number of counties, and a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -849,7 +849,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: data-basics-12
 #| echo: false
 learnr2::question(
-  "homeownership is the percent of homes occupied by their owners, and multi_unit is the percent of housing units in structures like apartments and condos. Start a new chunk with a scatterplot of homeownership against multi_unit, using county_clean. Add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of counties. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "homeownership is the percent of homes occupied by their owners, and multi_unit is the percent of housing units in structures like apartments and condos. Start a new chunk with a scatterplot of homeownership against multi_unit, using county_clean. Add a title, a subtitle with the main finding, axis labels, a caption giving the number of counties, and a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,

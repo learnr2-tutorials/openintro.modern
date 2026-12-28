@@ -1076,7 +1076,7 @@ The t curve follows the bootstrap histogram closely, though the histogram leans 
 
 ### Exercise 13
 
-Improve the plot. Give the bars a light fill with white outlines, make the curve thicker and colored, add a solid vertical line at zero, show the x-axis in dollars, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of resamples and books and the source. Give it a minimal theme. Render.
+Improve the plot. Add a solid vertical line at zero. Add a title, a subtitle with the main finding, axis labels, a caption giving the number of resamples and books and the source, and a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -1084,7 +1084,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: mathematical-model-for-the-mean-paired-difference-13
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give the bars a light fill with white outlines, make the curve thicker and colored, add a solid vertical line at zero, show the x-axis in dollars, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of resamples and books and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Add a solid vertical line at zero. Add a title, a subtitle with the main finding, axis labels, a caption giving the number of resamples and books and the source, and a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,

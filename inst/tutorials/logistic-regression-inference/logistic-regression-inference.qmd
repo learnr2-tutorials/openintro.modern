@@ -37,7 +37,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 26: Inference for logistic regression](https://openintrostat.github.io/ims/inf-model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to read the standard errors, z statistics, and p-values of a logistic regression, to check a model by comparing its predicted probabilities with what actually happened, and to compare two models with cross-validation, using emails from one inbox, some of them spam.
+This tutorial covers [Chapter 26: Inference for logistic regression](https://openintrostat.github.io/ims/inf-model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to read the standard errors, z statistics, and p-values of a logistic regression, to check a model by comparing its predicted probabilities with what actually happened, and to compare two models with cross-validation, using emails from one inbox, some of them spam. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -108,7 +108,7 @@ library(broom)
 
 ## Model output and diagnostics
 
-Which of the variables describing each email are important for predicting the status of the email? This section reads the software's answer, then checks whether the model's predicted probabilities match what actually happened.
+This section asks which of the variables describing each email are important for predicting spam, then checks whether the model's predicted probabilities match what actually happened.
 
 ### Exercise 1
 
@@ -194,11 +194,11 @@ email |>
 
 ###
 
-The emails, all from David Diez's Gmail account, run from January 1 to March 31, 2012. The first logistic regression model condition, independence of the outcomes, is reasonable if we can assume that the emails that arrive in an inbox within a few months are independent of each other with respect to whether they're spam or not.
+The emails, all from David Diez's Gmail account, run from January 1 to March 31, 2012. The first logistic regression condition, independence of the outcomes, is reasonable if emails that arrive in an inbox within a few months are independent of each other with respect to whether they're spam or not.
 
 ### Exercise 4
 
-Replace the code in that chunk with a logistic regression of `spam` on `to_multiple`, `cc`, `dollar`, and `urgent_subj`, using `email`. Show only the term and the estimate for each coefficient. Render.
+Replace the code in that chunk with a logistic regression of `spam` on `to_multiple`, `cc`, `dollar`, and `urgent_subj`, using `email`. Show its estimated coefficients. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -206,7 +206,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: model-output-and-diagnostics-4
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a logistic regression of spam on to_multiple, cc, dollar, and urgent_subj, using email. Show only the term and the estimate for each coefficient. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with a logistic regression of spam on to_multiple, cc, dollar, and urgent_subj, using email. Show its estimated coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -229,7 +229,7 @@ Rounded, these are the chapter's estimated equation: -2.05 - 1.91 × `to_multipl
 
 ### Exercise 5
 
-Change the code so that it shows every column of the model's output, not just the term and the estimate. Render.
+Change the code so that it shows the full coefficient table, not just the estimates. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -237,7 +237,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: model-output-and-diagnostics-5
 #| echo: false
 learnr2::question(
-  "Change the code so that it shows every column of the model's output, not just the term and the estimate. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Change the code so that it shows the full coefficient table, not just the estimates. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -347,7 +347,7 @@ email |>
 
 ###
 
-Only 7 emails have "urgent" in the subject, 4 of them spam, so the largest coefficient, 2.66, rests on seven emails, which is why its standard error, 0.80, is also the largest. Although p-values provide some information about the importance of each of the predictors in the model, there are many, arguably more important, aspects to consider when choosing the best model.
+Only 7 emails have "urgent" in the subject, 4 of them spam, so the largest coefficient, 2.66, rests on seven emails. That is why its standard error, 0.80, is also the largest.
 
 ### Exercise 9
 
@@ -380,7 +380,7 @@ spam_fit |>
 
 ###
 
-Seven of the first ten emails get the same prediction, 0.114. To assess the quality of the model, we might ask: if we look at emails that we modeled as having 10% chance of being spam, do we find out 10% of them actually are spam?
+Seven of the first ten emails get the same prediction, 0.114. In a model of good quality, about 10% of the emails modeled as having a 10% chance of being spam actually are spam.
 
 ### Exercise 10
 
@@ -657,7 +657,7 @@ The p-value is a probability measure under a setting of no relationship. It does
 
 ### Exercise 1
 
-Start a new chunk with a logistic regression of `spam` on `to_multiple` alone, using `email`. Show every column of the output. Render.
+Start a new chunk with a logistic regression of `spam` on `to_multiple` alone, using `email`. Show the full coefficient table. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -665,7 +665,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: cross-validation-for-prediction-error-1
 #| echo: false
 learnr2::question(
-  "Start a new chunk with a logistic regression of spam on to_multiple alone, using email. Show every column of the output. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk with a logistic regression of spam on to_multiple alone, using email. Show the full coefficient table. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -686,7 +686,7 @@ This is the chapter's smaller model, -2.12 - 1.81 × `to_multiple`, fit to all 3
 
 ### Exercise 2
 
-Replace the code in that chunk so that it creates `email_folds`: `email` with a new column, `fold`, that assigns each email at random to one of four folds of equal size, splitting the spam evenly among them. Set the seed to 470 first. Then count the emails by `fold` and `spam`. Render.
+Replace the code in that chunk so that it creates `email_folds`: `email` with a `fold` column that assigns each email at random to one of four equal folds, splitting the spam evenly among them. Set the seed to 470 first. Then count the emails by `fold` and `spam`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -694,7 +694,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: cross-validation-for-prediction-error-2
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it creates email_folds: email with a new column, fold, that assigns each email at random to one of four folds of equal size, splitting the spam evenly among them. Set the seed to 470 first. Then count the emails by fold and spam. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it creates email_folds: email with a fold column that assigns each email at random to one of four equal folds, splitting the spam evenly among them. Set the seed to 470 first. Then count the emails by fold and spam. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -747,7 +747,7 @@ Splitting the spam evenly keeps each fold close to the inbox's 9% spam, so no ho
 
 ### Exercise 4
 
-Start a new chunk with the smaller model, `spam` on `to_multiple`, fit only to the emails that are not in fold 1. Show the term and the estimate for each coefficient. Render.
+Start a new chunk with the smaller model, `spam` on `to_multiple`, fit only to the emails that are not in fold 1. Show its estimated coefficients. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -755,7 +755,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: cross-validation-for-prediction-error-4
 #| echo: false
 learnr2::question(
-  "Start a new chunk with the smaller model, spam on to_multiple, fit only to the emails that are not in fold 1. Show the term and the estimate for each coefficient. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk with the smaller model, spam on to_multiple, fit only to the emails that are not in fold 1. Show its estimated coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -879,7 +879,7 @@ All 3,921 emails now have a prediction, each from a model that never saw that em
 
 ### Exercise 8
 
-Change the code so that, after labeling each email as predicted spam when its predicted probability is above 10%, it shows for each fold: the number of emails, the `accuracy` (the proportion predicted correctly), `notspamTP` (the proportion of real emails predicted not spam), and `spamTP` (the proportion of spam emails predicted spam). Render.
+Change the code so that it labels each email as predicted spam when its predicted probability is above 10%. For each fold, show the number of emails, the `accuracy`, the `notspamTP` (share of real emails predicted not spam), and the `spamTP` (share of spam predicted spam). Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -887,7 +887,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: cross-validation-for-prediction-error-8
 #| echo: false
 learnr2::question(
-  "Change the code so that, after labeling each email as predicted spam when its predicted probability is above 10%, it shows for each fold: the number of emails, the accuracy (the proportion predicted correctly), notspamTP (the proportion of real emails predicted not spam), and spamTP (the proportion of spam emails predicted spam). Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Change the code so that it labels each email as predicted spam when its predicted probability is above 10%. For each fold, show the number of emails, the accuracy, the notspamTP (share of real emails predicted not spam), and the spamTP (share of spam predicted spam). Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -943,11 +943,11 @@ email_folds |>
 
 ###
 
-Calling everything real email is right 90.6% of the time, far better than the smaller model's 25%, while catching no spam at all. Because the `email` dataset has a ratio of roughly 90% non-spam and 10% spam emails, a model which randomly guessed all non-spam would have an overall accuracy of 90%.
+Calling everything real email is right 90.6% of the time, far better than the smaller model's 25%, while catching no spam at all. Accuracy alone can mislead when one outcome is rare.
 
 ### Exercise 10
 
-Replace the code in that chunk with the chapter's larger model: a logistic regression of `spam` on `to_multiple`, `attach`, `winner`, `format`, `re_subj`, `exclaim_mess`, and `number`, fit to all of `email`. Show every column of the output. Render.
+Replace the code in that chunk with the chapter's larger model: a logistic regression of `spam` on `to_multiple`, `attach`, `winner`, `format`, `re_subj`, `exclaim_mess`, and `number`, fit to all of `email`. Show the full coefficient table. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -955,7 +955,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: cross-validation-for-prediction-error-10
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with the chapter's larger model: a logistic regression of spam on to_multiple, attach, winner, format, re_subj, exclaim_mess, and number, fit to all of email. Show every column of the output. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with the chapter's larger model: a logistic regression of spam on to_multiple, attach, winner, format, re_subj, exclaim_mess, and number, fit to all of email. Show the full coefficient table. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -974,7 +974,7 @@ glm(spam ~ to_multiple + attach + winner + format + re_subj +
 
 ###
 
-The estimates match the chapter's equation, from -2.56 on `to_multiple1` to -0.42 on `numberbig`, and every p-value is below 0.05 except the one on `exclaim_mess`, 0.79. Adding more variables to the model may help with both the spam and non-spam predictions.
+The estimates match the chapter's equation, and every p-value is below 0.05 except the one on `exclaim_mess`, 0.79. Adding more variables to the model may help with both the spam and non-spam predictions.
 
 ### Exercise 11
 
@@ -1014,13 +1014,13 @@ map(1:4, \(k)
 
 ###
 
-The larger model was able to capture more nuance in the emails, which led to better predictions: `notspamTP` rises to between 0.766 and 0.845, while `spamTP` falls to between 0.59 and 0.74. In the chapter's first fold, below, it caught 73 of 97 spam emails and passed 688 of 883 real ones.
+The larger model captures more nuance in the emails, so `notspamTP` rises to between 0.766 and 0.845, while `spamTP` falls to between 0.59 and 0.74.
 
 ![](images/fig-emailCV2.png){fig-alt="The left panel shows the logistic model predicting the probability of an email being spam as a function of the email being sent to multiple recipients, number of attachments, using the word winner, format of HTML, RE in the subject line, number of exclamation points in the message, and the existence of a number in the email; the model was built using the red, green, and yellow triangular sections of the observed data. The right panel shows a confusion matrix of the predicted spam label crossed with the observed spam label for the set of observations in the blue triangular section of the observed data. Of the 97 spam emails, 73 were correctly classified as spam. Of the 883 non-spam emails, 688 were correctly classified as not spam."}
 
 ### Exercise 12
 
-Change the code so that one table holds the per-fold summary for both models, with a `model` column that reads `smaller` or `larger`. Render.
+Change the code so that one table holds the per-fold summary for both models, with a column saying which model each row comes from. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -1028,7 +1028,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: cross-validation-for-prediction-error-12
 #| echo: false
 learnr2::question(
-  "Change the code so that one table holds the per-fold summary for both models, with a model column that reads smaller or larger. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Change the code so that one table holds the per-fold summary for both models, with a column saying which model each row comes from. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1110,11 +1110,11 @@ bind_rows(smaller = cv_predict(spam ~ to_multiple),
 
 ###
 
-The two colors cross: the smaller model sits high on `spamTP` and low on `notspamTP`, and the larger model brings the two together, between 59% and 85%. The four folds of each model land close together, so the difference between the models is not an accident of one split.
+The two colors cross: the smaller model sits high on `spamTP` and low on `notspamTP`, and the larger model brings the two together. The four folds of each model land close together, so the difference between the models is not an accident of one split.
 
 ### Exercise 14
 
-Improve the plot. Put the smaller model first, give the measures readable names, show the y-axis as percentages from 0 to 100%, connect each fold's points across the two models with a faint line, and add a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of emails, the folds, the cutoff, and the source. Give it a minimal theme. Render.
+Improve the plot. Put the smaller model first, give the measures readable names, show the y-axis as percentages from 0 to 100%, and join each fold's points across the two models with a faint line. Add a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of emails and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -1122,7 +1122,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: cross-validation-for-prediction-error-14
 #| echo: false
 learnr2::question(
-  "Improve the plot. Put the smaller model first, give the measures readable names, show the y-axis as percentages from 0 to 100%, connect each fold's points across the two models with a faint line, and add a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of emails, the folds, the cutoff, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Put the smaller model first, give the measures readable names, show the y-axis as percentages from 0 to 100%, and join each fold's points across the two models with a faint line. Add a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of emails and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1178,9 +1178,30 @@ bind_rows(smaller = cv_predict(spam ~ to_multiple),
 
 It is not true that adding variables will always lead to better predictions, as correlated or noise variables may dampen the signal from the set of variables that truly predict the status. Cross-validation tests this, because every point on the plot comes from emails the model never saw.
 
+### Exercise 15
+
+Describe what this graphic shows.
+
+```{r}
+#| label: cross-validation-for-prediction-error-15
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
 ###
 
-A full treatment of cross-validation and logistic regression models is beyond the scope of this book. We encourage you to learn more about multiple variable models and cross-validation in your future exploration of statistical topics.
+The graphic compares two spam models across four folds of emails. The larger model catches less spam, 69% against 97%, but lets through far more real email, 79% against 17%.
+
+###
+
+The 10% cutoff sets this trade-off. A higher cutoff would let more real email through but catch less spam, and a lower one would do the reverse.
 
 ## Summary
 
@@ -1245,10 +1266,6 @@ Your answer should look like `https://your-github-username.github.io/logistic-re
 ###
 
 The emails were observed, not assigned, so the model predicts spam without telling us what causes it.
-
-###
-
-The next tutorial, "Applications: Model and Infer," applies regression, simulation, and cross-validation to one more dataset.
 
 ## Your Answers
 

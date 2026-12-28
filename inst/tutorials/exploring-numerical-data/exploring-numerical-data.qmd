@@ -31,7 +31,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 5: Exploring numerical data](https://openintrostat.github.io/ims/explore-numerical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to describe a numerical variable's shape, center, and spread with histograms, box plots, the mean, the median, the standard deviation, and the interquartile range, and to tame a skewed variable with a transformation or a map.
+This tutorial covers [Chapter 5: Exploring numerical data](https://openintrostat.github.io/ims/explore-numerical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to describe a numerical variable's shape, center, and spread with histograms, box plots, the mean, the median, the standard deviation, and the interquartile range, and to tame a skewed variable with a transformation or a map. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -103,7 +103,7 @@ library(maps)
 
 ## Center, spread, and shape
 
-Consider the `loan_amount` variable from the `loan50` dataset, which represents the loan size for each of 50 loans in the dataset. This variable is numerical since we can sensibly discuss the numerical difference of the size of two loans.
+This section describes the numerical variables in `loan50`, a sample of 50 loans, by their center, spread, and shape.
 
 ### Exercise 1
 
@@ -136,7 +136,7 @@ loan50 |>
 
 ###
 
-In any scatterplot, each point represents a single case, so there are 50 points. There are many borrowers with income below $100,000 on the left side of the graph, while there are a handful of borrowers with income above $250,000.
+In any scatterplot, each point represents a single case, so there are 50 points. There are many borrowers with income below \$100,000 on the left side of the graph, while there are a handful of borrowers with income above \$250,000.
 
 ### Exercise 2
 
@@ -327,7 +327,7 @@ loan50 |>
 
 ###
 
-34 of the 50 loans (68%) had interest rates within 1 standard deviation of the mean, and 48 of the 50 loans (96%) had rates within 2 standard deviations. Usually about 68% of the data are within 1 standard deviation of the mean and 95% within 2 standard deviations, though this is far from a hard rule, as these three distributions with the same mean and standard deviation show.
+Here 68% of the loans had rates within 1 standard deviation of the mean, and 96% within 2. Usually about 68% of the data are within 1 standard deviation and 95% within 2, though this is far from a hard rule, as these three distributions with the same mean and standard deviation show.
 
 ![](images/fig-severalDiffDistWithSdOf1.png){fig-alt="Three histograms of fabricated data with empirical rule shading of one and two standard deviations superimposed. The bimodal and right skewed histogram demonstrate that the empirical rule is not a good approximation. The empirical rule fits well to the unimodal bell-shaped distribution."}
 
@@ -394,7 +394,7 @@ loan50 |>
 
 ###
 
-The *interquartile range* (IQR) is the length of the box in a box plot, here 13.72 − 7.96 = 5.76. Any observation beyond 1.5 × IQR away from the first or the third quartile is considered an outlier, which is why 24.85% and 26.3% are dots.
+The *interquartile range* (IQR) is the length of the box in a box plot, here 5.76. Any observation beyond 1.5 × IQR away from the first or the third quartile is considered an outlier, which is why the two highest rates are dots.
 
 ### Exercise 10
 
@@ -427,7 +427,7 @@ loan50 |>
 
 ###
 
-The median and IQR did not move, while the mean rose from 11.57 to 11.74 and the standard deviation from 5.05 to 5.68. The median and IQR are called *robust statistics* because extreme observations have little effect on their values.
+The median and IQR did not move, while the standard deviation rose from 5.05 to 5.68. The median and IQR are called *robust statistics* because extreme observations have little effect on their values.
 
 ### Exercise 11
 
@@ -510,6 +510,31 @@ The distribution of interest rates is unimodal and skewed to the high end. Many 
 
 ### Exercise 13
 
+Describe what this graphic shows.
+
+```{r}
+#| label: center-spread-and-shape-13
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic is a histogram of interest rates on 50 Lending Club loans, with lines at the median and the mean. The distribution is right skewed, so the mean, 11.6%, sits above the median, 9.9%.
+
+###
+
+Looking for modes isn't about finding a clear and correct answer about the number of modes in a distribution. The most important part of this examination is to better understand your data.
+
+### Exercise 14
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -519,7 +544,7 @@ Describe loan interest rates
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: center-spread-and-shape-13
+#| label: center-spread-and-shape-14
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Describe loan interest rates In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -602,7 +627,7 @@ county |>
 
 ###
 
-The mean population, 103,763, is four times the median, 25,857, and the largest county is more than 100,000 times the size of the smallest. A mean so far above the median signals a long right tail.
+The mean population, 103,763, is four times the median, 25,857. A mean so far above the median signals a long right tail.
 
 ### Exercise 3
 
@@ -675,12 +700,37 @@ A *transformation* is a rescaling of the data using a function. On the log scale
 
 ### Exercise 5
 
+In your own words, what does a log transformation do to a strongly skewed variable like `pop2017`?
+
+```{r}
+#| label: transforming-and-mapping-data-5
+#| echo: false
+learnr2::question(
+  "In your own words, what does a log transformation do to a strongly skewed variable like pop2017?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A transformation rescales the data using a function. On the log scale, the extreme right skew of `pop2017` becomes roughly symmetric, and the outliers look much less extreme.
+
+###
+
+Common goals in transforming data are to see the data structure differently, reduce skew, assist in modeling, or straighten a nonlinear relationship in a scatterplot. Other common transformations are the square root and the inverse.
+
+### Exercise 6
+
 Replace the code in that chunk with a scatterplot of `pop_change` against `pop2010`, for the counties where `pop_change` is known. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: transforming-and-mapping-data-5
+#| label: transforming-and-mapping-data-6
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk with a scatterplot of pop_change against pop2010, for the counties where pop_change is known. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -694,7 +744,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: transforming-and-mapping-data-5-answer
+#| label: transforming-and-mapping-data-6-answer
 #| echo: true
 #| fig-alt: "Scatterplot of pop_change against pop2010 for US counties. Almost every county is squeezed against the left edge near 0 population, while a few large counties stretch the x-axis to 1.0e+07, so no pattern is visible."
 county |>
@@ -707,14 +757,14 @@ county |>
 
 It's difficult to decipher any interesting patterns because the population variable is so strongly skewed. Almost every county is squeezed against the left edge.
 
-### Exercise 6
+### Exercise 7
 
 Put the x-axis of that scatterplot on a base-10 logarithmic scale. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: transforming-and-mapping-data-6
+#| label: transforming-and-mapping-data-7
 #| echo: false
 learnr2::question(
   "Put the x-axis of that scatterplot on a base-10 logarithmic scale. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -728,7 +778,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: transforming-and-mapping-data-6-answer
+#| label: transforming-and-mapping-data-7-answer
 #| echo: true
 #| fig-alt: "Scatterplot of pop_change against pop2010 for US counties, with the x-axis on a base-10 log scale. The points spread out into a cloud, and population change tends to rise with county size."
 county |>
@@ -742,14 +792,14 @@ county |>
 
 If we apply a log10 transformation to the population variable, a positive association between the variables is revealed. Bigger counties tended to grow faster.
 
-### Exercise 7
+### Exercise 8
 
 Replace the code in that chunk with a scatterplot of `median_hh_income` against `poverty`, with a smooth curve through the points. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: transforming-and-mapping-data-7
+#| label: transforming-and-mapping-data-8
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk with a scatterplot of median_hh_income against poverty, with a smooth curve through the points. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -763,7 +813,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: transforming-and-mapping-data-7-answer
+#| label: transforming-and-mapping-data-8-answer
 #| echo: true
 #| fig-alt: "Scatterplot of median_hh_income against poverty for US counties, with a smooth curve through the points. The relationship is nonlinear: income falls steeply as poverty rises from 0 to about 20, then flattens out at higher poverty rates."
 county |>
@@ -777,14 +827,14 @@ county |>
 
 The relationship is evidently nonlinear. Income falls steeply at low poverty rates, then flattens.
 
-### Exercise 8
+### Exercise 9
 
 Replace the code in that chunk so that it lists the ten counties with the highest `poverty` rates, with their states. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: transforming-and-mapping-data-8
+#| label: transforming-and-mapping-data-9
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it lists the ten counties with the highest poverty rates, with their states. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -796,7 +846,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: transforming-and-mapping-data-8-answer
+#| label: transforming-and-mapping-data-9-answer
 #| echo: true
 county |>
   arrange(desc(poverty)) |>
@@ -808,14 +858,14 @@ county |>
 
 Todd County, South Dakota, has the highest poverty rate, 52%, and five of the ten counties are in South Dakota. The `county` dataset offers many numerical variables that we could plot using dot plots, scatterplots, or box plots, but they can miss the true nature of the data as geographic.
 
-### Exercise 9
+### Exercise 10
 
 Start a new chunk that joins `county` to the county outlines from **maps**, matching on state and county name, stores the result as `county_map`, and prints it. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: transforming-and-mapping-data-9
+#| label: transforming-and-mapping-data-10
 #| echo: false
 learnr2::question(
   "Start a new chunk that joins county to the county outlines from maps, matching on state and county name, stores the result as county_map, and prints it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -827,7 +877,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: transforming-and-mapping-data-9-answer
+#| label: transforming-and-mapping-data-10-answer
 #| echo: true
 county_map <- map_data("county") |>
   as_tibble() |>
@@ -839,18 +889,20 @@ county_map <- map_data("county") |>
 county_map
 ```
 
+The rest of this section uses this object. If your numbers differ from ours, replace your code with ours.
+
 ###
 
 Each of the 87,949 rows is one corner of one county's outline, with that county's data repeated on every row. Alaska and Hawaii are absent, since the outlines cover only the lower 48 states and the District of Columbia.
 
-### Exercise 10
+### Exercise 11
 
 Start a new chunk that lists the distinct counties in `county_map`, by state and county name, that have no `poverty` rate. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: transforming-and-mapping-data-10
+#| label: transforming-and-mapping-data-11
 #| echo: false
 learnr2::question(
   "Start a new chunk that lists the distinct counties in county_map, by state and county name, that have no poverty rate. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -862,7 +914,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: transforming-and-mapping-data-10-answer
+#| label: transforming-and-mapping-data-11-answer
 #| echo: true
 county_map |>
   filter(is.na(poverty)) |>
@@ -873,14 +925,14 @@ county_map |>
 
 52 of the outlines have no poverty rate, so they will be gray on the map. Most failed to match because the two sources spell the name differently, like `DeKalb County` and `de kalb` or `St. Clair County` and `st clair`.
 
-### Exercise 11
+### Exercise 12
 
 Replace the code in that chunk with a map of the county outlines in `county_map`, each filled by its `poverty` rate. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: transforming-and-mapping-data-11
+#| label: transforming-and-mapping-data-12
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk with a map of the county outlines in county_map, each filled by its poverty rate. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -894,7 +946,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: transforming-and-mapping-data-11-answer
+#| label: transforming-and-mapping-data-12-answer
 #| echo: true
 #| fig-alt: "Map of the lower 48 US states with counties filled by poverty rate, from dark blue for low rates to light blue for rates near 50, and a few unmatched counties in gray. The lighter, higher-poverty counties cluster in the Deep South, Kentucky, parts of South Dakota, and Arizona and New Mexico."
 county_map |>
@@ -907,17 +959,17 @@ county_map |>
 
 Notably, the deep south shows higher poverty rates, as does much of Arizona and New Mexico. The intensity maps are not generally very helpful for getting precise values in any given county, but they are very helpful for seeing geographic trends and generating interesting research questions or hypotheses.
 
-### Exercise 12
+### Exercise 13
 
-Improve the map. Use a color scale that runs from dark to bright, label the legend in percentages, remove the axes and grid, and add a title, a subtitle that states the main finding, and a caption giving the source. Render.
+Improve the map. Use a color scale that runs from dark to bright, label the legend in percentages, and add a title, a subtitle that states the main finding, and a caption giving the source. Give it a void theme, with no axes or grid. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: transforming-and-mapping-data-12
+#| label: transforming-and-mapping-data-13
 #| echo: false
 learnr2::question(
-  "Improve the map. Use a color scale that runs from dark to bright, label the legend in percentages, remove the axes and grid, and add a title, a subtitle that states the main finding, and a caption giving the source. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the map. Use a color scale that runs from dark to bright, label the legend in percentages, and add a title, a subtitle that states the main finding, and a caption giving the source. Give it a void theme, with no axes or grid. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -928,7 +980,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: transforming-and-mapping-data-12-answer
+#| label: transforming-and-mapping-data-13-answer
 #| echo: true
 #| fig-alt: "Map of the lower 48 US states with counties filled by poverty rate on a scale from dark purple near 10% to yellow above 50%, and a few unmatched counties in gray. Poverty is concentrated in the Deep South, the Mississippi Delta, Appalachia, and the Southwest, with a few bright counties in South Dakota."
 county_map |>
@@ -947,15 +999,36 @@ county_map |>
 
 High poverty rates are evident in the Mississippi flood plains a little north of New Orleans and in a large section of Kentucky. The bright counties in South Dakota include Todd County, whose 52% is the highest rate of all.
 
+### Exercise 14
+
+Describe what this graphic shows.
+
+```{r}
+#| label: transforming-and-mapping-data-14
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
 ###
 
-Common goals in transforming data are to see the data structure differently, reduce skew, assist in modeling, or straighten a nonlinear relationship in a scatterplot. Other common transformations are the square root and the inverse.
+The map shows the poverty rate in each county of the lower 48 states, from dark purple near 10% to yellow above 50%. Poverty is concentrated in the Deep South, the Mississippi Delta, Appalachia, and the Southwest.
+
+###
+
+The gray counties are the 52 outlines with no poverty rate, most of them names that the two sources spell differently. A map shows only the data that a join manages to match.
 
 ## Summary
 
 This tutorial covered [Chapter 5: Exploring numerical data](https://openintrostat.github.io/ims/explore-numerical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to describe a numerical variable's shape, center, and spread with histograms, box plots, the mean, the median, the standard deviation, and the interquartile range, and to tame a skewed variable with a transformation or a map.
 
-Fluently working with numerical variables is an important skill for data analysts. In this tutorial we have introduced different visualizations and numerical summaries applied to numeric variables. The graphical visualizations are even more descriptive when two variables are presented simultaneously. We presented scatterplots, dot plots, histograms, and box plots. Numerical variables can be summarized using the mean, median, quartiles, standard deviation, and variance.
+Fluently working with numerical variables is an important skill for data analysts. We presented scatterplots, dot plots, histograms, and box plots. Numerical variables can be summarized using the mean, median, quartiles, standard deviation, and variance.
 
 For the history of the box plot, which the chapter credits to Mary Eleanor Spear rather than John Tukey, see her 1952 book [*Charting Statistics*](https://archive.org/details/ChartingStatistics_201801). For more on intensity maps, called *choropleths*, read the "[Geospatial data](https://clauswilke.com/dataviz/geospatial-data.html)" chapter of Claus Wilke's *Fundamentals of Data Visualization*.
 
@@ -1008,10 +1081,6 @@ learnr2::question(
 ###
 
 Your answer should look like `https://your-github-username.github.io/exploring-numerical-data/`.
-
-###
-
-Looking for modes isn't about finding a clear and correct answer about the number of modes in a distribution. The most important part of this examination is to better understand your data.
 
 ###
 

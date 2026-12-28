@@ -29,7 +29,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 12: Confidence intervals with bootstrapping](https://openintrostat.github.io/ims/foundations-bootstrapping.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to estimate a population proportion by resampling your own data with replacement, to turn 10,000 bootstrapped proportions into a 95% bootstrap percentile confidence interval, and what the confidence level does and does not promise, using a medical consultant's record and a song-tapping experiment.
+This tutorial covers [Chapter 12: Confidence intervals with bootstrapping](https://openintrostat.github.io/ims/foundations-bootstrapping.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to estimate a population proportion with a bootstrap confidence interval, and what its confidence level does and does not promise, using a medical consultant's record and a song-tapping experiment. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -222,7 +222,7 @@ client,complication
 
 ###
 
-One consultant tried to attract patients by noting the average complication rate for liver donor surgeries in the US is about 10%, but her clients have had only 3 complications in the 62 liver donor surgeries she has facilitated. The book gives only those two counts, so the file has one row per client and nothing else.
+One consultant tried to attract patients by noting the average complication rate for liver donor surgeries in the US is about 10%, but her clients have had only 3 complications in the 62 liver donor surgeries she has facilitated. The book gives only those two counts.
 
 ### Exercise 2
 
@@ -344,7 +344,7 @@ There is no reason to believe that $p$ is exactly $\hat{p} = 3/62,$ but there is
 
 ### Exercise 6
 
-Replace the code in that chunk so that it draws one bootstrap sample: 62 clients drawn at random, with replacement, from the 62 in the data. Set a seed first, so that the sample is the same on every render. Count how many times each client appears in the sample, from most to fewest. Render.
+Replace the code in that chunk so that it sets a seed and draws one bootstrap sample: 62 clients drawn at random, with replacement, from the 62 in the data. Count how many times each client appears, from most to fewest. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -352,7 +352,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: medical-consultant-case-study-6
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it draws one bootstrap sample: 62 clients drawn at random, with replacement, from the 62 in the data. Set a seed first, so that the sample is the same on every render. Count how many times each client appears in the sample, from most to fewest. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it sets a seed and draws one bootstrap sample: 62 clients drawn at random, with replacement, from the 62 in the data. Count how many times each client appears, from most to fewest. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -611,6 +611,31 @@ Because the interval overlaps 10%, it might be that the consultant's work is ass
 
 ### Exercise 14
 
+Describe what this graphic shows.
+
+```{r}
+#| label: medical-consultant-case-study-14
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The histogram shows 10,000 bootstrapped complication rates, from 0 up to about 19%. Dashed lines mark the 95% interval, 0% to 11.3%, which includes the national rate of 10%.
+
+###
+
+A bootstrap percentile interval keeps the middle 95% of the bootstrapped proportions. Every rate inside it is a plausible value for the consultant's true complication rate.
+
+### Exercise 15
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -620,7 +645,7 @@ Bootstrap the medical consultant
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: medical-consultant-case-study-14
+#| label: medical-consultant-case-study-15
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Bootstrap the medical consultant In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -877,19 +902,40 @@ Using only a single point estimate is like fishing in a murky lake with a spear,
 
 ### Exercise 8
 
-Test the bootstrap where you know the true parameter. If we could, we would measure the variability of the statistics by repeatedly taking sample data from the population and compute the sample proportion.
-
-###
-
-Start a new chunk that creates a population of 10,000 clients, 1,000 of whom had a complication, so the true complication rate is exactly the national 10%. From it, draw 100 samples of 62 clients, the consultant's sample size, and calculate the proportion of complications in each. Set the seed to 10 first, as we do: with some seeds a sample has no complications at all, and the next exercise's bootstrap then fails. Render.
-
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In your own words, what happens to a confidence interval when you raise the confidence level?
 
 ```{r}
 #| label: tappers-listeners-and-confidence-intervals-8
 #| echo: false
 learnr2::question(
-  "Test the bootstrap where you know the true parameter. If we could, we would measure the variability of the statistics by repeatedly taking sample data from the population and compute the sample proportion. ### Start a new chunk that creates a population of 10,000 clients, 1,000 of whom had a complication, so the true complication rate is exactly the national 10%. From it, draw 100 samples of 62 clients, the consultant's sample size, and calculate the proportion of complications in each. Set the seed to 10 first, as we do: with some seeds a sample has no complications at all, and the next exercise's bootstrap then fails. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "In your own words, what happens to a confidence interval when you raise the confidence level?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The interval gets wider. Ours widened from 0.008 to 0.042 at 80% to 0 to 0.067 at 99%, because a wider net is more likely to capture the parameter.
+
+###
+
+A wider interval is more likely to capture the parameter, but it pins the parameter down less precisely.
+
+### Exercise 9
+
+Test the bootstrap where you know the true parameter. Start a new chunk that creates a population of 10,000 clients, 1,000 of whom had a complication. Set the seed to 10, then draw 100 samples of 62 clients from it and calculate the proportion of complications in each. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: tappers-listeners-and-confidence-intervals-9
+#| echo: false
+learnr2::question(
+  "Test the bootstrap where you know the true parameter. Start a new chunk that creates a population of 10,000 clients, 1,000 of whom had a complication. Set the seed to 10, then draw 100 samples of 62 clients from it and calculate the proportion of complications in each. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -898,7 +944,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: tappers-listeners-and-confidence-intervals-8-answer
+#| label: tappers-listeners-and-confidence-intervals-9-answer
 #| echo: true
 set.seed(10)
 population <- tibble(complication = rep(c("yes", "no"), times = c(1000, 9000)))
@@ -912,17 +958,17 @@ population |>
 
 Our 100 sample proportions run from 0.016 to 0.194, and not one equals 0.10, because with 62 clients a proportion must be a multiple of 1/62. If we report a point estimate, we probably will not hit the exact population parameter.
 
-### Exercise 9
+### Exercise 10
 
-Replace the proportions in that chunk. For each of the 100 samples, draw 1,000 bootstrap samples and calculate a 95% percentile confidence interval, then record whether the interval captures the true rate of 10%. Store the result as `ci_sims`, and count how many intervals did and did not capture 10%. Keep the seed. Render.
+Replace the proportions in that chunk with `ci_sims`: for each of the 100 samples, a 95% percentile interval from 1,000 bootstrap samples, and whether it captures the true rate of 10%. Count how many did and did not. Keep the seed. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: tappers-listeners-and-confidence-intervals-9
+#| label: tappers-listeners-and-confidence-intervals-10
 #| echo: false
 learnr2::question(
-  "Replace the proportions in that chunk. For each of the 100 samples, draw 1,000 bootstrap samples and calculate a 95% percentile confidence interval, then record whether the interval captures the true rate of 10%. Store the result as ci_sims, and count how many intervals did and did not capture 10%. Keep the seed. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the proportions in that chunk with ci_sims: for each of the 100 samples, a 95% percentile interval from 1,000 bootstrap samples, and whether it captures the true rate of 10%. Count how many did and did not. Keep the seed. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -931,7 +977,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: tappers-listeners-and-confidence-intervals-9-answer
+#| label: tappers-listeners-and-confidence-intervals-10-answer
 #| echo: true
 set.seed(10)
 population <- tibble(complication = rep(c("yes", "no"), times = c(1000, 9000)))
@@ -956,14 +1002,14 @@ ci_sims |>
 
 93 of our 100 intervals captured the true rate, close to the 95 that a 95% confidence level leads you to expect.
 
-### Exercise 10
+### Exercise 11
 
 Replace the count in that chunk with a plot that draws each of the 100 intervals in `ci_sims` as a horizontal line, one above the other, with a vertical line at the true rate of 10%. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: tappers-listeners-and-confidence-intervals-10
+#| label: tappers-listeners-and-confidence-intervals-11
 #| echo: false
 learnr2::question(
   "Replace the count in that chunk with a plot that draws each of the 100 intervals in ci_sims as a horizontal line, one above the other, with a vertical line at the true rate of 10%. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -977,7 +1023,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: tappers-listeners-and-confidence-intervals-10-answer
+#| label: tappers-listeners-and-confidence-intervals-11-answer
 #| echo: true
 #| fig-alt: "Plot of 100 intervals drawn as horizontal lines, one above the other by replicate, running from lower_ci to upper_ci on an x-axis from 0 to about 0.3, with a vertical line at 0.1. Most of the intervals cross the line, but a few stop short of it on the left."
 ci_sims |>
@@ -990,14 +1036,14 @@ ci_sims |>
 
 Each interval comes from a different sample of 62 clients, so each sits in a different place. A few stop short of the vertical line, and from its sample alone, no one could tell which.
 
-### Exercise 11
+### Exercise 12
 
 Improve the plot. Color each interval by whether it captured the true rate, and show the x-axis as percentages. Add a title, axis labels, a subtitle that states how many intervals captured 10%, and a caption describing the samples and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: tappers-listeners-and-confidence-intervals-11
+#| label: tappers-listeners-and-confidence-intervals-12
 #| echo: false
 learnr2::question(
   "Improve the plot. Color each interval by whether it captured the true rate, and show the x-axis as percentages. Add a title, axis labels, a subtitle that states how many intervals captured 10%, and a caption describing the samples and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -1011,7 +1057,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: tappers-listeners-and-confidence-intervals-11-answer
+#| label: tappers-listeners-and-confidence-intervals-12-answer
 #| echo: true
 #| fig-alt: "Plot of 100 bootstrap 95% percentile intervals for a 10% complication rate, drawn as horizontal lines stacked by sample, colored gray if they captured 10% and red if not, with a vertical line at 10%. 93 of the 100 95% intervals captured the true rate, and every red one falls short on the low side."
 ci_sims |>
@@ -1034,13 +1080,34 @@ ci_sims |>
 
 Every red interval misses on the low side, in samples that drew few complications. The 95% describes the method, not any one interval, such as the consultant's 0% to 11.3%.
 
+### Exercise 13
+
+Describe what this graphic shows.
+
+```{r}
+#| label: tappers-listeners-and-confidence-intervals-13
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The plot shows 100 bootstrap intervals, each from a sample of 62 clients drawn from a population whose true rate is 10%. 93 of them capture 10%, and the ones that miss all fall below it.
+
 ###
 
 The consultant's complication rate and the share of listeners who can name a tapped song are both parameters, and the bootstrap gave each a range of plausible values.
 
 ## Summary
 
-This tutorial covered [Chapter 12: Confidence intervals with bootstrapping](https://openintrostat.github.io/ims/foundations-bootstrapping.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to estimate a population proportion by resampling your own data with replacement, to turn 10,000 bootstrapped proportions into a 95% bootstrap percentile confidence interval, and what the confidence level does and does not promise, using a medical consultant's record and a song-tapping experiment.
+This tutorial covered [Chapter 12: Confidence intervals with bootstrapping](https://openintrostat.github.io/ims/foundations-bootstrapping.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to estimate a population proportion with a bootstrap confidence interval, and what its confidence level does and does not promise, using a medical consultant's record and a song-tapping experiment.
 
 We can summarize the bootstrap process as follows:
 
@@ -1076,7 +1143,7 @@ Your answer should look like `https://github.com/your-github-username/confidence
 
 ###
 
-Your page has a bootstrap interval for one consultant's complication rate and 100 intervals that show how often the method captures a rate we know. The figure below provides a visual summary of creating bootstrap confidence intervals.
+Bootstrapping resamples the sample, with replacement, to show how much a statistic varies from sample to sample. The figure below summarizes the whole process.
 
 ![](images/fig-bootboth.png){fig-alt="Full depiction of the bootstrapping process. Cartoon of the population and potential bootstrap samples is shown, each with a different bootstrap proportion. A dot plot of the bootstrapped proportions shows how they are naturally variable."}
 
@@ -1103,10 +1170,6 @@ learnr2::question(
 ###
 
 Your answer should look like `https://your-github-username.github.io/confidence-intervals-bootstrap/`.
-
-###
-
-Bootstrapping returns in the book's chapters on a single mean, two means, and paired means.
 
 ###
 

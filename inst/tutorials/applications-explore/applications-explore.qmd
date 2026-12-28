@@ -28,7 +28,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 6: Applications: Explore](https://openintrostat.github.io/ims/explore-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the chapter's principles for communicating exploratory results: keep it simple, use color to draw attention, tell a story, put categories in a meaningful order, make labels easy to read, pick a purpose, and select meaningful colors.
+This tutorial covers [Chapter 6: Applications: Explore](https://openintrostat.github.io/ims/explore-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the chapter's principles for communicating exploratory results: keep it simple, use color to draw attention, tell a story, put categories in a meaningful order, make labels easy to read, pick a purpose, and select meaningful colors. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -123,13 +123,12 @@ The book types its small datasets in by hand, inside its own code. We saved the 
 
 ### Exercise 4
 
-Download the file at
+Download these two files into your `data` directory, keeping their names, `expenses.csv` and `duke_hires.csv`:
 
 ```default
 https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/tutorials/applications-explore/data/expenses.csv
+https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/tutorials/applications-explore/data/duke_hires.csv
 ```
-
-into your `data` directory, keeping the name `expenses.csv`.
 
 In the bash Terminal, run `ls data`. CP/CR.
 
@@ -137,39 +136,7 @@ In the bash Terminal, run `ls data`. CP/CR.
 #| label: introduction-4
 #| echo: false
 learnr2::question(
-  "Download the file at https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/tutorials/applications-explore/data/expenses.csv into your data directory, keeping the name expenses.csv. In the bash Terminal, run ls data. CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{.output}
-expenses.csv
-```
-
-###
-
-The file holds the costs of a manufacturing company, split into five categories. The chapter shows the same five numbers twice, once as a pie chart and once as a bar plot.
-
-### Exercise 5
-
-Download the file at
-
-```default
-https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/tutorials/applications-explore/data/duke_hires.csv
-```
-
-into your `data` directory, keeping the name `duke_hires.csv`.
-
-In the bash Terminal, run `ls data`. CP/CR.
-
-```{r}
-#| label: introduction-5
-#| echo: false
-learnr2::question(
-  "Download the file at https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/tutorials/applications-explore/data/duke_hires.csv into your data directory, keeping the name duke_hires.csv. In the bash Terminal, run ls data. CP/CR.",
+  "Download these two files into your data directory, keeping their names, expenses.csv and duke_hires.csv: https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/tutorials/applications-explore/data/expenses.csv https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/tutorials/applications-explore/data/duke_hires.csv In the bash Terminal, run ls data. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -183,9 +150,9 @@ duke_hires.csv  expenses.csv
 
 ###
 
-The file holds the number of people Duke University hired in each month from 2010 to 2015, with one column per year. The 2010 counts are Duke's; the book's code generates the other five years from them, to show the same pattern repeating.
+The second file holds the number of people Duke University hired in each month from 2010 to 2015, with one column per year. Only the 2010 counts are Duke's, and the book's code generates the other five years from them.
 
-### Exercise 6
+### Exercise 5
 
 Download the file at
 
@@ -198,7 +165,7 @@ into your `data` directory, keeping the name `brexit.csv`.
 In the bash Terminal, run `ls data`. CP/CR.
 
 ```{r}
-#| label: introduction-6
+#| label: introduction-5
 #| echo: false
 learnr2::question(
   "Download the file at https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/tutorials/applications-explore/data/brexit.csv into your data directory, keeping the name brexit.csv. In the bash Terminal, run ls data. CP/CR.",
@@ -310,7 +277,7 @@ read_csv("data/expenses.csv", show_col_types = FALSE) |>
 
 ###
 
-Can your eye tell how different Buildings and Administration is from Workplace materials when looking at the slices of pie? The colors in the pie chart do not mean anything and are therefore distracting.
+It is hard to tell how different Buildings and Administration is from Workplace materials by looking at the slices of pie. The colors in the pie chart do not mean anything and are therefore distracting.
 
 ### Exercise 4
 
@@ -451,7 +418,7 @@ Each row is a month, stored as a number from 1 to 12, and each year has its own 
 
 ### Exercise 8
 
-Start a new chunk that reads `data/duke_hires.csv` into an object called `duke_hires`, pivoting the six year columns into two columns, `year` and `hires`. Print `duke_hires`. Render.
+Start a new chunk that reads `data/duke_hires.csv` into `duke_hires`, reshaped so that each row is one month of one year, with columns `year` and `hires`. Print `duke_hires`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -459,7 +426,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: simplicity-color-and-story-8
 #| echo: false
 learnr2::question(
-  "Start a new chunk that reads data/duke_hires.csv into an object called duke_hires, pivoting the six year columns into two columns, year and hires. Print duke_hires. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that reads data/duke_hires.csv into duke_hires, reshaped so that each row is one month of one year, with columns year and hires. Print duke_hires. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -482,7 +449,7 @@ Twelve months for each of six years gives 72 rows. The new `year` column holds t
 
 ### Exercise 9
 
-Replace the printing with a line plot of `hires` by `month`, with one line for each `year`, each in its own color. Keep the lines that read and pivot the file. Render.
+Replace the printing with a line plot of `hires` by `month`, with one line for each `year`, each in its own color. Keep the code that builds `duke_hires`. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -490,7 +457,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: simplicity-color-and-story-9
 #| echo: false
 learnr2::question(
-  "Replace the printing with a line plot of hires by month, with one line for each year, each in its own color. Keep the lines that read and pivot the file. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the printing with a line plot of hires by month, with one line for each year, each in its own color. Keep the code that builds duke_hires. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1097,7 +1064,7 @@ Default or rainbow colors are not always the choice which will best distinguish 
 
 ### Exercise 14
 
-Improve the plot. Put Very well at the left end of each bar, show the x-axis as percentages, and put the legend on top. Use the survey question as the title, and add a subtitle that states the main finding and a caption giving the number of respondents and the source. Remove the axis titles. Give it a minimal theme. Render.
+Improve the plot. Put Very well at the left end of each bar and show the x-axis as percentages. Use the survey question as the title, and add a subtitle that states the main finding, a caption giving the number of respondents and the source, and a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -1105,7 +1072,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: order-labels-purpose-and-color-14
 #| echo: false
 learnr2::question(
-  "Improve the plot. Put Very well at the left end of each bar, show the x-axis as percentages, and put the legend on top. Use the survey question as the title, and add a subtitle that states the main finding and a caption giving the number of respondents and the source. Remove the axis titles. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Put Very well at the left end of each bar and show the x-axis as percentages. Use the survey question as the title, and add a subtitle that states the main finding, a caption giving the number of respondents and the source, and a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1138,6 +1105,27 @@ brexit |>
 ###
 
 Labels should be clear and oriented horizontally for the reader. Don't forget titles and, if possible, include the source of the data.
+
+### Exercise 15
+
+Describe what this graphic shows.
+
+```{r}
+#| label: order-labels-purpose-and-color-15
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows the percent of respondents in each region of Great Britain giving each answer about how the government was handling Brexit. Very badly was the top answer in every region, from 43% in Midlands / Wales to 63% in Scotland.
 
 ###
 
@@ -1173,7 +1161,7 @@ Your answer should look like `https://github.com/your-github-username/applicatio
 
 ###
 
-Your page has three graphics, each improved by removing distractions or adding context.
+Along with data modeling, creative visualization is somewhat of an art. However, even with an art, there are recommended guiding principles.
 
 ### Exercise 2
 
@@ -1202,11 +1190,6 @@ Your answer should look like `https://your-github-username.github.io/application
 ###
 
 There are times when an image conveys a message which is inaccurate or misleading. Readers of your published page never see your code, so each plot needs its own title, labels, and source.
-
-###
-
-Along with data modeling, creative visualization is somewhat of an art. However, even with an art, there are recommended guiding principles.
-
 
 ## Your Answers
 

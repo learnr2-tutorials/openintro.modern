@@ -30,7 +30,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 14: Decision errors](https://openintrostat.github.io/ims/foundations-errors.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to run a two-sided hypothesis test by simulation, to see how the discernibility level controls the rate of Type I errors, and to estimate the power of a test and how it grows with sample size, using a randomized experiment on blood thinners for patients who received CPR.
+This tutorial covers [Chapter 14: Decision errors](https://openintrostat.github.io/ims/foundations-errors.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to run a two-sided hypothesis test by simulation and to see how often a test makes Type I and Type II errors, using a randomized experiment on blood thinners for patients who received CPR. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -101,7 +101,7 @@ library(infer)
 
 ## Two-sided hypotheses
 
-In a hypothesis test, there are two competing hypotheses: the null and the alternative. The hypotheses of earlier tutorials are called *one-sided hypothesis tests* because they only explored one direction of possibilities, while this section runs a *two-sided hypothesis test* on the blood-thinner experiment.
+The hypotheses of earlier tutorials are called *one-sided hypothesis tests* because they only explored one direction of possibilities. A *two-sided hypothesis test* allows a difference in either direction.
 
 ### Exercise 1
 
@@ -223,7 +223,7 @@ According to the point estimate, for patients who have undergone CPR outside of 
 
 ### Exercise 5
 
-Replace the code in that chunk so that it builds a null distribution: shuffle the `group` labels 1,000 times, assuming blood thinners have no effect on survival, and calculate the difference in survival proportions, treatment minus control, for each shuffle. Use a seed of 47. Save the result as `cpr_null` and print it. Render.
+Replace the code in that chunk so that it sets a seed of 47 and builds `cpr_null`, a null distribution of the difference in survival proportions, treatment minus control, from 1,000 shuffles of the `group` labels. Print it. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -231,7 +231,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: two-sided-hypotheses-5
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it builds a null distribution: shuffle the group labels 1,000 times, assuming blood thinners have no effect on survival, and calculate the difference in survival proportions, treatment minus control, for each shuffle. Use a seed of 47. Save the result as cpr_null and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it sets a seed of 47 and builds cpr_null, a null distribution of the difference in survival proportions, treatment minus control, from 1,000 shuffles of the group labels. Print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -413,7 +413,7 @@ cpr_null |>
 
 ### Exercise 11
 
-Replace the code in that chunk with a small table of three discernibility levels, 0.01, 0.05, and 0.10, the two-sided p-value of 0.27, and the decision at each level: reject the null hypothesis if the p-value is at or below the level, and fail to reject it otherwise. Render.
+Replace the code in that chunk with a small table of the decision, reject or fail to reject the null hypothesis, for the p-value of 0.27 at discernibility levels of 0.01, 0.05, and 0.10. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -421,7 +421,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: two-sided-hypotheses-11
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a small table of three discernibility levels, 0.01, 0.05, and 0.10, the two-sided p-value of 0.27, and the decision at each level: reject the null hypothesis if the p-value is at or below the level, and fail to reject it otherwise. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with a small table of the decision, reject or fail to reject the null hypothesis, for the p-value of 0.27 at discernibility levels of 0.01, 0.05, and 0.10. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -524,6 +524,31 @@ These two shaded tails provide a visual representation of the p-value for a two-
 
 ### Exercise 14
 
+Describe what this graphic shows.
+
+```{r}
+#| label: two-sided-hypotheses-14
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The histogram shows 1,000 shuffled differences in survival rates, centered near 0. The red bars, at least as far from 0 as the observed 0.13, make up the two-sided p-value of 0.27, so chance alone often gives a difference that large.
+
+###
+
+A p-value of 0.27 is well above every common discernibility level. So the test fails to reject the null hypothesis, which is not the same as showing that blood thinners have no effect.
+
+### Exercise 15
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -533,7 +558,7 @@ Test blood thinners with a two-sided test
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: two-sided-hypotheses-14
+#| label: two-sided-hypotheses-15
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Test blood thinners with a two-sided test In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -555,11 +580,11 @@ Since we rejected the null hypothesis in the sex discrimination and opportunity 
 
 ## Type I error rate and power
 
-Choosing a discernibility level for a test is important in many contexts, and the traditional level is 0.05. This section simulates many versions of the blood-thinner study, first where the null hypothesis is true and then where the alternative is, and counts how often the test goes wrong.
+Choosing a discernibility level for a test is important in many contexts, and the traditional level is 0.05. This section simulates many versions of the blood-thinner study and counts how often the test goes wrong.
 
 ### Exercise 1
 
-Start a new chunk that simulates 1,000 new studies in a world where blood thinners have no effect on survival: shuffle the `group` labels of `cpr` 1,000 more times, with a seed of 14, and calculate the difference in survival proportions, treatment minus control, rounded to three decimal places, for each. Print the result. Render.
+Start a new chunk that sets a seed of 14 and simulates 1,000 new studies in a world where blood thinners have no effect, by shuffling the `group` labels of `cpr`. Round each difference in survival proportions to three decimal places. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -567,7 +592,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: type-i-error-rate-and-power-1
 #| echo: false
 learnr2::question(
-  "Start a new chunk that simulates 1,000 new studies in a world where blood thinners have no effect on survival: shuffle the group labels of cpr 1,000 more times, with a seed of 14, and calculate the difference in survival proportions, treatment minus control, rounded to three decimal places, for each. Print the result. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that sets a seed of 14 and simulates 1,000 new studies in a world where blood thinners have no effect, by shuffling the group labels of cpr. Round each difference in survival proportions to three decimal places. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -593,7 +618,7 @@ Each row is a study whose null hypothesis is true, since the shuffle breaks any 
 
 ### Exercise 2
 
-Add a column with each study's two-sided p-value against `cpr_null`: the proportion of `cpr_null` differences at least as large as the study's difference, or the proportion at least as small, whichever is smaller, doubled. Render.
+Add a column with each study's two-sided p-value against `cpr_null`, doubling the smaller tail as before. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -601,7 +626,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: type-i-error-rate-and-power-2
 #| echo: false
 learnr2::question(
-  "Add a column with each study's two-sided p-value against cpr_null: the proportion of cpr_null differences at least as large as the study's difference, or the proportion at least as small, whichever is smaller, doubled. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a column with each study's two-sided p-value against cpr_null, doubling the smaller tail as before. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -663,7 +688,7 @@ cpr |>
 
 ###
 
-Only 18 of the 1,000 true-null studies, 1.8%, rejected the null hypothesis, our simulated Type I error rate at a discernibility level of 0.05. It falls below 5% because 90 patients allow only a handful of possible differences, and none has a p-value between 0.044 and 0.066.
+Only 18 of the 1,000 true-null studies, 1.8%, rejected the null hypothesis, our simulated Type I error rate at a discernibility level of 0.05. It falls below 5% because 90 patients allow only a handful of possible differences.
 
 ### Exercise 4
 
@@ -707,7 +732,7 @@ The Type I error rate rises with the discernibility level, from 0.2% to 1.8% to 
 
 ### Exercise 5
 
-Suppose each study instead picked whichever one-sided test matched the direction of its own data, so its p-value is the smaller tail, not doubled. Replace the three proportions with two: the proportion of studies that reject at 0.05 with the two-sided p-value, and the proportion that reject at 0.05 with this one-sided p-value. Render.
+Suppose each study instead picked whichever one-sided test matched the direction of its own data, so its p-value is the smaller tail, not doubled. Replace the three proportions with the rejection rate at 0.05 for the two-sided p-value and for this one-sided p-value. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -715,7 +740,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: type-i-error-rate-and-power-5
 #| echo: false
 learnr2::question(
-  "Suppose each study instead picked whichever one-sided test matched the direction of its own data, so its p-value is the smaller tail, not doubled. Replace the three proportions with two: the proportion of studies that reject at 0.05 with the two-sided p-value, and the proportion that reject at 0.05 with this one-sided p-value. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Suppose each study instead picked whichever one-sided test matched the direction of its own data, so its p-value is the smaller tail, not doubled. Replace the three proportions with the rejection rate at 0.05 for the two-sided p-value and for this one-sided p-value. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -748,7 +773,7 @@ Choosing the direction after seeing the data more than doubles the Type I error 
 
 ### Exercise 6
 
-Replace the code in that chunk so that it simulates 1,000 studies in a world where blood thinners do raise survival from 22% to 35%: resample the 90 patients of `cpr` with replacement 1,000 times, with a seed of 14, and calculate each resample's difference in survival proportions, treatment minus control, rounded to three decimal places. Print the result. Render.
+Replace the code in that chunk so that it sets a seed of 14 and simulates 1,000 studies in a world where blood thinners do raise survival from 22% to 35%, by resampling the 90 patients of `cpr` with replacement. Round each difference to three decimal places. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -756,7 +781,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: type-i-error-rate-and-power-6
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it simulates 1,000 studies in a world where blood thinners do raise survival from 22% to 35%: resample the 90 patients of cpr with replacement 1,000 times, with a seed of 14, and calculate each resample's difference in survival proportions, treatment minus control, rounded to three decimal places. Print the result. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it sets a seed of 14 and simulates 1,000 studies in a world where blood thinners do raise survival from 22% to 35%, by resampling the 90 patients of cpr with replacement. Round each difference to three decimal places. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -857,15 +882,40 @@ Dropping the level from 0.05 to 0.01 cuts the Type I error rate, but it also cut
 
 ### Exercise 9
 
-Replace the code in that chunk so that it calculates the power at 0.05 for studies with the same survival rates but 1 to 8 times as many patients, from 90 to 720, by stacking copies of `cpr`. For each size, build a new null distribution of 1,000 shuffles and 1,000 new resampled studies, round the differences to four decimal places, and calculate two-sided p-values as before. Use a seed of 14. Show a table of the number of patients and the power. Render.
-
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In your own words, what is the power of a test?
 
 ```{r}
 #| label: type-i-error-rate-and-power-9
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it calculates the power at 0.05 for studies with the same survival rates but 1 to 8 times as many patients, from 90 to 720, by stacking copies of cpr. For each size, build a new null distribution of 1,000 shuffles and 1,000 new resampled studies, round the differences to four decimal places, and calculate two-sided p-values as before. Use a seed of 14. Show a table of the number of patients and the power. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "In your own words, what is the power of a test?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+Power is the probability of rejecting the null hypothesis when the alternative is true. Our test had a power of 0.308 at 0.05, and lowering the level to 0.01 cut it to 0.087.
+
+###
+
+The chance of a Type II error is one minus the power. A test with low power usually misses a real effect, even one large enough to matter.
+
+### Exercise 10
+
+Replace the code in that chunk so that it calculates the power at 0.05 for studies with the same survival rates but 1 to 8 times as many patients, from 90 to 720, using 1,000 shuffles and 1,000 studies at each size. Use a seed of 14. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: type-i-error-rate-and-power-10
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it calculates the power at 0.05 for studies with the same survival rates but 1 to 8 times as many patients, from 90 to 720, using 1,000 shuffles and 1,000 studies at each size. Use a seed of 14. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -874,7 +924,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: type-i-error-rate-and-power-9-answer
+#| label: type-i-error-rate-and-power-10-answer
 #| echo: true
 power_at <- function(copies) {
   study <- cpr |>
@@ -905,14 +955,14 @@ tibble(patients = 90 * 1:8) |>
 
 Power climbs from 0.335 with 90 patients (a fresh simulation, so not 0.308) to 0.987 with 720. How easy it is to detect the effect depends on both how big the effect is (e.g., how good the medical treatment is) as well as the sample size.
 
-### Exercise 10
+### Exercise 11
 
 Replace the table with a plot of power against the number of patients, with a line and a point for each sample size. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: type-i-error-rate-and-power-10
+#| label: type-i-error-rate-and-power-11
 #| echo: false
 learnr2::question(
   "Replace the table with a plot of power against the number of patients, with a line and a point for each sample size. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -926,7 +976,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: type-i-error-rate-and-power-10-answer
+#| label: type-i-error-rate-and-power-11-answer
 #| echo: true
 #| fig-alt: "Line chart with points of power against number of patients, from 90 to 720. Power rises steeply at first, from about 0.34 to about 0.78 at 360 patients, then flattens as it nears 1, reaching about 0.99 at 720."
 set.seed(14)
@@ -941,14 +991,14 @@ tibble(patients = 90 * 1:8) |>
 
 The curve rises steeply at first and then flattens as it nears 1, so each extra 90 patients buys less power than the last. Collecting data can be expensive, and, in experiments involving people, there may be some risk to patients.
 
-### Exercise 11
+### Exercise 12
 
 Improve the plot. Show the y-axis as percentages from 0 to 100%, add a dashed line at the 5% discernibility level, label each point with its power, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: type-i-error-rate-and-power-11
+#| label: type-i-error-rate-and-power-12
 #| echo: false
 learnr2::question(
   "Improve the plot. Show the y-axis as percentages from 0 to 100%, add a dashed line at the 5% discernibility level, label each point with its power, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -962,7 +1012,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: type-i-error-rate-and-power-11-answer
+#| label: type-i-error-rate-and-power-12-answer
 #| echo: true
 #| fig-alt: "Line chart with labeled points of power at a 0.05 discernibility level against number of patients, from 34% at 90 patients to 99% at 720, with a dashed line at the 5% discernibility level. A 90-patient study like the CPR trial detects the 13-point gain in survival only about a third of the time."
 set.seed(14)
@@ -990,13 +1040,34 @@ tibble(patients = 90 * 1:8) |>
 
 A good power analysis is a vital preliminary step to any study as it will inform whether the data you collect are sufficient for being able to conclude your research broadly. To detect a 13-point gain most of the time, this study needed around 450 patients, not 90.
 
+### Exercise 13
+
+Describe what this graphic shows.
+
+```{r}
+#| label: type-i-error-rate-and-power-13
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The plot shows the power of the test rising with the number of patients, steeply at first and then flattening near 100%. A 90-patient study like the CPR trial detects the gain only about a third of the time.
+
 ###
 
 The discernibility level selected for a test should reflect the real-world consequences associated with making a Type I or Type II error. A low level guards against Type I errors, but only a large study also keeps Type II errors rare.
 
 ## Summary
 
-This tutorial covered [Chapter 14: Decision errors](https://openintrostat.github.io/ims/foundations-errors.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to run a two-sided hypothesis test by simulation, to see how the discernibility level controls the rate of Type I errors, and to estimate the power of a test and how it grows with sample size, using a randomized experiment on blood thinners for patients who received CPR.
+This tutorial covered [Chapter 14: Decision errors](https://openintrostat.github.io/ims/foundations-errors.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to run a two-sided hypothesis test by simulation and to see how often a test makes Type I and Type II errors, using a randomized experiment on blood thinners for patients who received CPR.
 
 Although hypothesis testing provides a strong framework for making decisions based on data, as the analyst, you need to understand how and when the process can go wrong. That is, always keep in mind that the conclusion to a hypothesis test may not be right! Sometimes when the null hypothesis is true, we will accidentally reject it and commit a Type I error; sometimes when the alternative hypothesis is true, we will fail to reject the null hypothesis and commit a Type II error. The power of the test quantifies how likely it is to obtain data which will reject the null hypothesis when indeed the alternative is true; the power of the test is increased when larger sample sizes are taken.
 
@@ -1026,7 +1097,7 @@ Your answer should look like `https://github.com/your-github-username/decision-e
 
 ###
 
-Sometimes data can produce a small p-value when the null hypothesis is actually true and the data are just inherently variable. Your first plot shows the variability a true null hypothesis produces, and your second shows how often a real effect breaks through it.
+Sometimes data can produce a small p-value when the null hypothesis is actually true and the data are just inherently variable. That is a Type I error, and the discernibility level caps how often it happens.
 
 ### Exercise 2
 
@@ -1055,10 +1126,6 @@ Your answer should look like `https://your-github-username.github.io/decision-er
 ###
 
 Sometimes data simply point us to the wrong conclusion, which is why scientific studies are often repeated to check initial findings. A repeat of the CPR trial with several hundred patients would settle what 90 could not.
-
-###
-
-Hypotheses should be set up *before* observing the data. We want to be rigorous and keep an open mind when we analyze data and evidence.
 
 ## Your Answers
 

@@ -30,7 +30,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 19: Inference for a single mean](https://openintrostat.github.io/ims/inference-one-mean.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to bootstrap a confidence interval for a population mean, and then to use the $t$-distribution, its degrees of freedom, and its conditions to build a $t$-interval and a $t$-test that you check against the bootstrap, using a random sample of runners from the 2017 Cherry Blossom Run.
+This tutorial covers [Chapter 19: Inference for a single mean](https://openintrostat.github.io/ims/inference-one-mean.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will bootstrap a confidence interval for the mean finishing time of a sample of runners, then build a $t$-interval and a $t$-test and check them against the bootstrap. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -101,7 +101,7 @@ library(infer)
 
 ## Bootstrap confidence interval for a mean
 
-Fortunately, as it did in previous chapters for the sample proportion, bootstrapping will approximate the variability of the sample mean from sample to sample. The chapter shows the idea with a sample of five cars, and this section applies it to a sample of 100 runners.
+As it did in previous chapters for the sample proportion, bootstrapping will approximate the variability of the sample mean from sample to sample. This section applies it to a sample of 100 runners.
 
 ![](images/fig-bootpop1mean.png){fig-alt="The sample of 5 cars is drawn from a large population with other values (i.e., other car prices) unknown. The sample of five cars is replicated infinitely many times to create a proxy population where the car prices are given by the original dataset in the same relative distribution as measured in the sample."}
 
@@ -160,7 +160,7 @@ run17 |>
 
 ###
 
-17,442 runners ran the 10 miles and 2,519 the 5K. The average time for all runners who finished the 10-mile Cherry Blossom Race in 2006 was 93.29 minutes (93 minutes and about 17 seconds).
+17,442 runners ran the 10 miles and 2,519 the 5K. The average time for all runners who finished the 10-mile Cherry Blossom Race in 2006 was 93.29 minutes.
 
 ### Exercise 3
 
@@ -226,7 +226,7 @@ run17 |>
 
 ###
 
-The right tail stops at 140 minutes, with 242 runners in the last bar and none beyond it. The help page says all 10 Mile racers had to finish by a time limit, and the slowest time, 139.97 minutes, suggests it was 2 hours and 20 minutes.
+The right tail stops at 140 minutes, with 242 runners in the last bar and none beyond it. The help page says all 10 Mile racers had to finish within a time limit, which seems to have been 2 hours and 20 minutes.
 
 ### Exercise 5
 
@@ -262,7 +262,7 @@ Because `run17` holds every 10-mile finisher, 97.8 minutes is the population mea
 
 ### Exercise 6
 
-Start a new chunk that keeps only the 10 Mile runners, sets the seed to 1, draws a random sample of 100 of them, and adds a column `time` with each finishing time in minutes. Store the result as `run17_sample`, and print it. These are the chapter's own steps, so you should get the chapter's 100 runners. Render.
+Start a new chunk that creates `run17_sample`: a random sample of 100 of the 10 Mile runners, drawn with the seed set to 1, with a column `time` holding each finishing time in minutes. Print it. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -270,7 +270,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: bootstrap-confidence-interval-for-a-mean-6
 #| echo: false
 learnr2::question(
-  "Start a new chunk that keeps only the 10 Mile runners, sets the seed to 1, draws a random sample of 100 of them, and adds a column time with each finishing time in minutes. Store the result as run17_sample, and print it. These are the chapter's own steps, so you should get the chapter's 100 runners. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that creates run17_sample: a random sample of 100 of the 10 Mile runners, drawn with the seed set to 1, with a column time holding each finishing time in minutes. Print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -290,13 +290,15 @@ run17_sample <- run17 |>
 run17_sample
 ```
 
+The rest of this section uses this object. If your numbers differ from ours, replace your code with ours.
+
 ###
 
 The data come from a simple random sample of all participants, so the observations are independent. If your first runner is not Deepak S., check that the seed is set right before the sampling.
 
 ### Exercise 7
 
-Replace the line that prints `run17_sample` with the number of runners, the mean, the standard deviation, the minimum, and the maximum of `time`. Render.
+Replace the line that prints `run17_sample` with a summary of `time`: its count, mean, standard deviation, minimum, and maximum. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -304,7 +306,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: bootstrap-confidence-interval-for-a-mean-7
 #| echo: false
 learnr2::question(
-  "Replace the line that prints run17_sample with the number of runners, the mean, the standard deviation, the minimum, and the maximum of time. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the line that prints run17_sample with a summary of time: its count, mean, standard deviation, minimum, and maximum. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -331,7 +333,7 @@ run17_sample |>
 
 ###
 
-Our mean of 98.8 and standard deviation of 16.6 minutes are the chapter's numbers, and we will consider the sample average to be the best guess point estimate for $\mu.$ It is one minute above the population mean of 97.8, an error no researcher with only the sample could measure.
+Our mean of 98.8 minutes is the chapter's point estimate for $\mu$. It is one minute above the population mean of 97.8, an error no researcher with only the sample could measure.
 
 ### Exercise 8
 
@@ -363,13 +365,13 @@ run17_sample |>
 
 ###
 
-Only 64 of the 100 runners made it into our bootstrap sample, some of them more than once, and its mean is 100.0 minutes, not 98.8. The bootstrap samples were taken from the same (estimated) population, and so the differences in bootstrap samples are due entirely to natural variability in the sampling procedure.
+Only 64 of the 100 runners made it into our bootstrap sample, some of them more than once. The bootstrap samples were taken from the same (estimated) population, and so the differences in bootstrap samples are due entirely to natural variability in the sampling procedure.
 
 ![](images/fig-bootsamps1mean.png){fig-alt="The sample is shown being taken from the large unknown population. The bootstrap resamples, however, are taken directly from the original sample (sampling with replacement) as if the resamples had been taken from an infinitely large proxy population. Three bootstrap resamples of 5 cars each are shown, each resample is slightly different due to the process of resampling with replacement."}
 
 ### Exercise 9
 
-Replace the code in that chunk so that it uses **infer** to draw 10,000 bootstrap samples from `run17_sample`, calculates the mean `time` of each, and stores the result as `boot_means`. Keep the seed. Print `boot_means`. Render.
+Replace the code in that chunk so that it draws 10,000 bootstrap samples from `run17_sample` and stores the mean `time` of each as `boot_means`. Keep the seed. Print `boot_means`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -377,7 +379,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: bootstrap-confidence-interval-for-a-mean-9
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it uses infer to draw 10,000 bootstrap samples from run17_sample, calculates the mean time of each, and stores the result as boot_means. Keep the seed. Print boot_means. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it draws 10,000 bootstrap samples from run17_sample and stores the mean time of each as boot_means. Keep the seed. Print boot_means. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -434,7 +436,7 @@ The standard deviation calculated on the bootstrapped means is referred to as th
 
 ### Exercise 11
 
-Replace the code in that chunk so that it uses **infer** to calculate a 95% percentile confidence interval from `boot_means`. Render.
+Replace the code in that chunk so that it calculates a 95% percentile confidence interval from `boot_means`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -442,7 +444,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: bootstrap-confidence-interval-for-a-mean-11
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it uses infer to calculate a 95% percentile confidence interval from boot_means. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates a 95% percentile confidence interval from boot_means. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -463,7 +465,7 @@ The bootstrap percentile confidence interval is found by locating the middle 90%
 
 ### Exercise 12
 
-The chapter also builds a bootstrap SE interval: the point estimate plus and minus 2 bootstrap standard errors. Replace the code in that chunk so that it calculates the mean of `time` in `run17_sample`, the standard deviation of the means in `boot_means`, and the lower and upper ends of that interval. Render.
+Replace the code in that chunk so that it calculates a bootstrap SE interval: the mean of `time` in `run17_sample`, plus and minus 2 bootstrap standard errors. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -471,7 +473,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: bootstrap-confidence-interval-for-a-mean-12
 #| echo: false
 learnr2::question(
-  "The chapter also builds a bootstrap SE interval: the point estimate plus and minus 2 bootstrap standard errors. Replace the code in that chunk so that it calculates the mean of time in run17_sample, the standard deviation of the means in boot_means, and the lower and upper ends of that interval. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates a bootstrap SE interval: the mean of time in run17_sample, plus and minus 2 bootstrap standard errors. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -491,11 +493,11 @@ run17_sample |>
 
 ###
 
-The SE interval, 95.5 to 102.1, is close to the percentile interval, 95.5 to 101.9, so the two methods provide very similar interval approximations. For when each kind of interval works best, the chapter points to Tim Hesterberg's "[What Teachers Should Know About the Bootstrap](https://www.tandfonline.com/doi/full/10.1080/00031305.2015.1089789)."
+The SE interval, 95.5 to 102.1 minutes, is close to the percentile interval, so the two methods provide very similar interval approximations. For when each kind of interval works best, the chapter points to Tim Hesterberg's "[What Teachers Should Know About the Bootstrap](https://www.tandfonline.com/doi/full/10.1080/00031305.2015.1089789)."
 
 ### Exercise 13
 
-The chapter bootstraps other statistics, too. Replace the code in that chunk so that it uses **infer** to draw 10,000 bootstrap samples from `run17_sample`, calculates the standard deviation of `time` in each, and returns a 90% percentile confidence interval. Set a seed first. Render.
+The chapter bootstraps other statistics, too. Replace the code in that chunk so that it calculates a 90% percentile confidence interval for the standard deviation of `time`, from 10,000 bootstrap samples of `run17_sample`. Set a seed first. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -503,7 +505,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: bootstrap-confidence-interval-for-a-mean-13
 #| echo: false
 learnr2::question(
-  "The chapter bootstraps other statistics, too. Replace the code in that chunk so that it uses infer to draw 10,000 bootstrap samples from run17_sample, calculates the standard deviation of time in each, and returns a 90% percentile confidence interval. Set a seed first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "The chapter bootstraps other statistics, too. Replace the code in that chunk so that it calculates a 90% percentile confidence interval for the standard deviation of time, from 10,000 bootstrap samples of run17_sample. Set a seed first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -524,11 +526,11 @@ run17_sample |>
 
 ###
 
-Although there is a mathematical model which describes how $s$ varies from sample to sample, the mathematical model will not be presented in the book. The bootstrap needs no such model: we are 90% confident that the standard deviation of all 10-mile times is between 14.8 and 18.2 minutes, and the true 16.9 is inside.
+The bootstrap works for statistics whose formula the book does not present, such as the standard deviation. We are 90% confident that the standard deviation of all 10-mile times is between 14.8 and 18.2 minutes, and the true 16.9 is inside.
 
 ### Exercise 14
 
-Replace the code in that chunk with a histogram of the bootstrapped means in `boot_means`, with bars half a minute wide. Render.
+Replace the code in that chunk with a histogram of the bootstrapped means in `boot_means`. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -536,7 +538,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: bootstrap-confidence-interval-for-a-mean-14
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a histogram of the bootstrapped means in boot_means, with bars half a minute wide. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk with a histogram of the bootstrapped means in boot_means. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -557,11 +559,11 @@ boot_means |>
 
 ###
 
-The bootstrapped means pile up around 98.8 in a symmetric bell, from 91.7 to 105.0 minutes. If the bootstrap distribution is relatively symmetric and bell-shaped, then the 95% bootstrap SE confidence interval can be constructed with the formula familiar from the mathematical models in previous chapters.
+The bootstrapped means pile up around 98.8 in a symmetric bell. If the bootstrap distribution is relatively symmetric and bell-shaped, then the 95% bootstrap SE confidence interval can be constructed with the formula familiar from the mathematical models in previous chapters.
 
 ### Exercise 15
 
-Improve the histogram. Mark the two ends of the 95% percentile interval with dashed lines, and the mean finishing time of all 10 Mile runners in `run17` with a solid red line. Add a title, axis labels, a subtitle that states whether the interval captures the true mean, and a caption giving the sample size, the number of bootstrap samples, and the source. Give it a minimal theme. Render.
+Improve the histogram. Mark the ends of the 95% percentile interval and the true mean of all 10 Mile runners in `run17`. Add a title, axis labels, a subtitle that says whether the interval captures the true mean, and a caption with the sample size and source. Use a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -569,7 +571,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: bootstrap-confidence-interval-for-a-mean-15
 #| echo: false
 learnr2::question(
-  "Improve the histogram. Mark the two ends of the 95% percentile interval with dashed lines, and the mean finishing time of all 10 Mile runners in run17 with a solid red line. Add a title, axis labels, a subtitle that states whether the interval captures the true mean, and a caption giving the sample size, the number of bootstrap samples, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the histogram. Mark the ends of the 95% percentile interval and the true mean of all 10 Mile runners in run17. Add a title, axis labels, a subtitle that says whether the interval captures the true mean, and a caption with the sample size and source. Use a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -611,6 +613,31 @@ As you might guess, the larger the random sample, the more accurately that sampl
 
 ### Exercise 16
 
+Describe what this graphic shows.
+
+```{r}
+#| label: bootstrap-confidence-interval-for-a-mean-16
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows the means of 10,000 bootstrap samples of the 100 runners, in a bell centered near 98.8 minutes. Its 95% interval, 95.5 to 101.9 minutes, captures the true mean of all runners, 97.8.
+
+###
+
+A bootstrap interval like this one is built from a single sample, with no formula for the standard error.
+
+### Exercise 17
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -620,7 +647,7 @@ Bootstrap the Cherry Blossom sample
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: bootstrap-confidence-interval-for-a-mean-16
+#| label: bootstrap-confidence-interval-for-a-mean-17
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Bootstrap the Cherry Blossom sample In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -642,11 +669,11 @@ Bootstrapping is a method for capturing the variability of a statistic when the 
 
 ## Mathematical model for a mean
 
-As with the sample proportion, the variability of the sample mean is well described by the mathematical theory given by the Central Limit Theorem. However, because of missing information about the inherent variability in the population ($\sigma$), a $t$-distribution is used in place of the standard normal when performing hypothesis test or confidence interval analyses.
+As with the sample proportion, the variability of the sample mean is well described by the Central Limit Theorem. Because the population's standard deviation, $\sigma$, is unknown, a $t$-distribution is used in place of the standard normal.
 
 ### Exercise 1
 
-Start a new chunk that calculates, from `run17_sample`, the number of runners, the mean and standard deviation of `time`, and the standard error of the mean from the formula: the standard deviation divided by the square root of the number of runners. Render.
+Start a new chunk that calculates, from `run17_sample`, the mean and standard deviation of `time` and the standard error of the mean from its formula. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -654,7 +681,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-a-mean-1
 #| echo: false
 learnr2::question(
-  "Start a new chunk that calculates, from run17_sample, the number of runners, the mean and standard deviation of time, and the standard error of the mean from the formula: the standard deviation divided by the square root of the number of runners. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that calculates, from run17_sample, the mean and standard deviation of time and the standard error of the mean from its formula. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -678,7 +705,7 @@ The formula's 1.66 minutes, the chapter's number, is close to the 1.64 from the 
 
 ### Exercise 2
 
-The model has two conditions, independence and normality, and a random sample satisfies the first. To check the second, replace the code in that chunk with a histogram of `time` in `run17_sample`, with bars 5 minutes wide, as in the chapter. Render.
+The model has two conditions, independence and normality, and a random sample satisfies the first. To check the second, replace the code in that chunk with a histogram of `time` in `run17_sample`. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -686,7 +713,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: mathematical-model-for-a-mean-2
 #| echo: false
 learnr2::question(
-  "The model has two conditions, independence and normality, and a random sample satisfies the first. To check the second, replace the code in that chunk with a histogram of time in run17_sample, with bars 5 minutes wide, as in the chapter. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "The model has two conditions, independence and normality, and a random sample satisfies the first. To check the second, replace the code in that chunk with a histogram of time in run17_sample. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -816,7 +843,7 @@ In general, we'll use a $t$-distribution with $df = n - 1$ to model the sample m
 
 ### Exercise 6
 
-Before using the formula, recall the bootstrap's 95% interval, 95.5 to 101.9 minutes. Replace the code in that chunk so that it calculates, from `run17_sample`, the number of runners, the mean of `time`, the standard error, $t^{\star}$ for a 95% interval with $n - 1$ degrees of freedom, the margin of error, and the lower and upper ends of the 95% $t$-interval. Render.
+Replace the code in that chunk so that it calculates a 95% $t$-interval for the mean of `time` in `run17_sample`, step by step from the formula. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -824,7 +851,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-a-mean-6
 #| echo: false
 learnr2::question(
-  "Before using the formula, recall the bootstrap's 95% interval, 95.5 to 101.9 minutes. Replace the code in that chunk so that it calculates, from run17_sample, the number of runners, the mean of time, the standard error, $t^{\\star}$ for a 95% interval with $n - 1$ degrees of freedom, the margin of error, and the lower and upper ends of the 95% $t$-interval. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates a 95% $t$-interval for the mean of time in run17_sample, step by step from the formula. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -847,7 +874,7 @@ run17_sample |>
 
 ###
 
-The $t$-interval, 95.5 to 102.1 minutes, nearly matches the bootstrap's 95.5 to 101.9. The margin of error is $t^\star_{df} \times s/\sqrt{n}$ where $t^\star_{df}$ is calculated from a specified percentile on the t-distribution with *df* degrees of freedom.
+The $t$-interval, 95.5 to 102.1 minutes, nearly matches the bootstrap's percentile interval. The margin of error is $t^\star_{df} \times s/\sqrt{n}$ where $t^\star_{df}$ is calculated from a specified percentile on the t-distribution with *df* degrees of freedom.
 
 ### Exercise 7
 
@@ -883,7 +910,7 @@ Only 15 of the 100 runners finished inside the 95% interval, because a confidenc
 
 ### Exercise 8
 
-Now the test. The null hypothesis is that the 2017 mean equals 2006's 93.29 minutes, and the alternative is that it is different. Start a new chunk that uses **infer** to create `null_means`: the means of 10,000 bootstrap samples from `run17_sample`, generated as if the null hypothesis were true. Set a seed first. Print `null_means`. Render.
+Now test whether the 2017 mean differs from 2006's 93.29 minutes. Start a new chunk that creates `null_means`: the means of 10,000 bootstrap samples from `run17_sample`, generated as if the 2017 mean were 93.29. Set a seed first. Print `null_means`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -891,7 +918,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-a-mean-8
 #| echo: false
 learnr2::question(
-  "Now the test. The null hypothesis is that the 2017 mean equals 2006's 93.29 minutes, and the alternative is that it is different. Start a new chunk that uses infer to create null_means: the means of 10,000 bootstrap samples from run17_sample, generated as if the null hypothesis were true. Set a seed first. Print null_means. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Now test whether the 2017 mean differs from 2006's 93.29 minutes. Start a new chunk that creates null_means: the means of 10,000 bootstrap samples from run17_sample, generated as if the 2017 mean were 93.29. Set a seed first. Print null_means. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -954,7 +981,7 @@ Only 3 of our 10,000 null means reached 98.8, and **infer** doubles that tail to
 
 ### Exercise 10
 
-Now the formula. Start a new chunk that calculates, from `run17_sample`, the number of runners, the mean of `time`, the standard error, the T score of the mean against the null value of 93.29, and the two-sided p-value from the $t$-distribution with $n - 1$ degrees of freedom. Render.
+Now the formula. Start a new chunk that calculates, from `run17_sample`, the T score of the mean of `time` against the null value of 93.29, and its two-sided p-value from the $t$-distribution. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -962,7 +989,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-a-mean-10
 #| echo: false
 learnr2::question(
-  "Now the formula. Start a new chunk that calculates, from run17_sample, the number of runners, the mean of time, the standard error, the T score of the mean against the null value of 93.29, and the two-sided p-value from the $t$-distribution with $n - 1$ degrees of freedom. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Now the formula. Start a new chunk that calculates, from run17_sample, the T score of the mean of time against the null value of 93.29, and its two-sided p-value from the $t$-distribution. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -983,11 +1010,11 @@ run17_sample |>
 
 ###
 
-The Z score and T score are computed in the exact same way and are conceptually identical: each represents how many standard errors the observed value is from the null value. Our T of 3.31 and p-value of 0.0013 differ slightly from the chapter's 3.32 and 0.00126, which round the mean to 98.8 and the standard error to 1.66.
+The Z score and T score are computed in the exact same way and are conceptually identical: each represents how many standard errors the observed value is from the null value. Our T of 3.31 gives a p-value of 0.0013.
 
 ### Exercise 11
 
-Replace the code in that chunk so that it runs the same two-sided $t$-test with **infer**'s own tool for it. Render.
+Replace the code in that chunk so that it runs the same two-sided $t$-test in a single step. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -995,7 +1022,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-a-mean-11
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it runs the same two-sided $t$-test with infer's own tool for it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it runs the same two-sided $t$-test in a single step. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1016,7 +1043,7 @@ One line returns the T score, the 99 degrees of freedom, the p-value, and the 95
 
 ### Exercise 12
 
-Replace the code in that chunk with a histogram of `null_means`, on a density scale, with bars half a minute wide. Draw over it the curve the mathematical model implies for the sample mean under the null: a $t$-distribution with 99 degrees of freedom, centered at 93.29 and scaled by the standard error. Add a dashed line at the observed mean. Render.
+Replace the code in that chunk with a histogram of `null_means`. Draw over it the null distribution from the mathematical model: a $t$-distribution with 99 degrees of freedom, centered at 93.29 and scaled by the standard error. Mark the observed mean. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -1024,7 +1051,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: mathematical-model-for-a-mean-12
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a histogram of null_means, on a density scale, with bars half a minute wide. Draw over it the curve the mathematical model implies for the sample mean under the null: a $t$-distribution with 99 degrees of freedom, centered at 93.29 and scaled by the standard error. Add a dashed line at the observed mean. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk with a histogram of null_means. Draw over it the null distribution from the mathematical model: a $t$-distribution with 99 degrees of freedom, centered at 93.29 and scaled by the standard error. Mark the observed mean. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1053,7 +1080,7 @@ The $t$ curve's slightly thicker tails are why its p-value, 0.0013, is larger th
 
 ### Exercise 13
 
-Improve the plot. Add a second dashed line as far below 93.29 as the observed mean is above it, since the test is two-sided, and make the curve thicker. Add a title, axis labels, a subtitle that states the main finding, and a caption giving the sample size, the number of simulations, and the source. Give it a minimal theme. Render.
+Improve the plot. Since the test is two-sided, also mark the point as far below 93.29 as the observed mean is above it. Add a title, axis labels, a subtitle that states the main finding, and a caption with the sample size and source. Use a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -1061,7 +1088,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: mathematical-model-for-a-mean-13
 #| echo: false
 learnr2::question(
-  "Improve the plot. Add a second dashed line as far below 93.29 as the observed mean is above it, since the test is two-sided, and make the curve thicker. Add a title, axis labels, a subtitle that states the main finding, and a caption giving the sample size, the number of simulations, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Since the test is two-sided, also mark the point as far below 93.29 as the observed mean is above it. Add a title, axis labels, a subtitle that states the main finding, and a caption with the sample size and source. Use a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1095,13 +1122,34 @@ null_means |>
 
 Because the p-value is smaller than 0.05, we reject the null hypothesis. That is, the data provide convincing evidence that the average run time for the Cherry Blossom Run in 2017 is different than the 2006 average.
 
+### Exercise 14
+
+Describe what this graphic shows.
+
+```{r}
+#| label: mathematical-model-for-a-mean-14
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows 10,000 sample means from a world where the 2017 mean is 93.29 minutes, with the $t$ curve drawn over them. The observed mean of 98.8 is far in the tail, with p = 0.0006 by simulation and 0.0013 by the $t$-test.
+
 ###
 
 The $t$-distribution allows us greater flexibility than the normal distribution when analyzing numerical data. With its conditions met, the $t$-distribution gave nearly the same interval and the same conclusion as the bootstrap, which needed no formula at all.
 
 ## Summary
 
-This tutorial covered [Chapter 19: Inference for a single mean](https://openintrostat.github.io/ims/inference-one-mean.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to bootstrap a confidence interval for a population mean, and then to use the $t$-distribution, its degrees of freedom, and its conditions to build a $t$-interval and a $t$-test that you checked against the bootstrap, using a random sample of runners from the 2017 Cherry Blossom Run.
+This tutorial covered [Chapter 19: Inference for a single mean](https://openintrostat.github.io/ims/inference-one-mean.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You bootstrapped a confidence interval for the mean finishing time of a sample of runners, then built a $t$-interval and a $t$-test and checked them against the bootstrap.
 
 In this tutorial we extended the randomization / bootstrap / mathematical model paradigm to questions involving quantitative variables of interest. When there is only one variable of interest, we are often hypothesizing or finding confidence intervals about the population mean. Note, however, the bootstrap method can be used for other statistics like the population median or the population IQR. Questions about a single mean are addressed using the t-distribution, with *t-tests* and *t-intervals*. Again, almost all the research questions can be approached using computational methods (e.g., randomization tests or bootstrapping) or using mathematical models. We continue to emphasize the importance of experimental design in making conclusions about research claims. In particular, recall that variability can come from different sources (e.g., random sampling vs. random allocation).
 
@@ -1156,10 +1204,6 @@ learnr2::question(
 ###
 
 Your answer should look like `https://your-github-username.github.io/inference-single-mean/`.
-
-###
-
-The published page carries an interval of about 95.5 to 102 minutes, on which the bootstrap and the $t$-distribution agree. The same two approaches return in the tutorials on two independent means and paired means.
 
 ###
 

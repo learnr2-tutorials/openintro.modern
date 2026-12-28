@@ -44,7 +44,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 25: Inference for linear regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to read the standard errors, T scores, and p-values of a model with several predictors, to see how correlated predictors change a model's coefficients, and to compare two models by their cross-validated prediction errors, using Lending Club loans and Palmer penguins.
+This tutorial covers [Chapter 25: Inference for linear regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to read the standard errors, T scores, and p-values of a model with several predictors, to see how correlated predictors change a model's coefficients, and to compare two models by their cross-validated prediction errors, using Lending Club loans and Palmer penguins. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -82,7 +82,7 @@ analysis_files
 
 ###
 
-Here, we discuss whether each of the variables individually is a statistically discernible predictor of the outcome or whether the model might be just as strong without that variable. Our first outcome is the interest rate on a loan, and our second is the body mass of a penguin.
+With several predictors, each coefficient's test asks whether that variable is a statistically discernible predictor of the outcome, or whether the model might be just as strong without it.
 
 ### Exercise 2
 
@@ -116,7 +116,7 @@ The `penguins` data can be found in the **palmerpenguins** R package. R 4.5 and 
 
 ## Regression output and multicollinearity
 
-Now, our goal is to create a model where `interest_rate` can be predicted using the variables `debt_to_income`, `term`, and `credit_checks`. We rebuild the chapter's `loans` data, read the full output of that model, and check whether its three predictors are correlated.
+Our goal is to create a model where `interest_rate` can be predicted using the variables `debt_to_income`, `term`, and `credit_checks`.
 
 ### Exercise 1
 
@@ -144,7 +144,7 @@ loans_full_schema
 
 ###
 
-10,000 loans and 55 variables, made through Lending Club in early 2018. The help page warns that "this dataset only represents loans actually made, i.e. do not mistake this data for loan applications!"
+The data hold 10,000 loans and 55 variables, made through Lending Club in early 2018. The help page warns that "this dataset only represents loans actually made, i.e. do not mistake this data for loan applications!"
 
 ### Exercise 2
 
@@ -176,7 +176,7 @@ loans_full_schema |>
 
 ###
 
-The top borrower's debt is 469% of an annual income of $3,300, but the couple's joint income is $283,300. All six are joint applications, where `debt_to_income` divides the pair's debt by one person's income.
+The top borrower's debt is 469% of an annual income of \$3,300, but the couple's joint income is \$283,300. All six are joint applications, where `debt_to_income` divides the pair's debt by one person's income.
 
 ### Exercise 3
 
@@ -212,7 +212,7 @@ All 24 missing values and all 33 ratios above 100 belong to the 1,495 joint appl
 
 ### Exercise 4
 
-Start a new chunk that creates the chapter's `loans` from `loans_full_schema`, as you did in the Linear Regression with Multiple Predictors tutorial. Add `credit_util`, the total credit utilized divided by the total credit limit, and `bankruptcy`, a factor that is 1 if `public_record_bankrupt` is at least 1 and 0 otherwise. Drop the unused level of `verified_income`, and rename `inquiries_last_12m` to `credit_checks`. Keep `interest_rate`, `verified_income`, `debt_to_income`, `credit_util`, `bankruptcy`, `term`, `credit_checks`, and `issue_month`, in that order. Print `loans`. Render.
+Start a new chunk that creates the chapter's `loans` from `loans_full_schema`, as you did in the Linear Regression with Multiple Predictors tutorial, with its new `credit_util` and `bankruptcy` columns and `inquiries_last_12m` renamed to `credit_checks`. Print `loans`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -220,7 +220,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: regression-output-and-multicollinearity-4
 #| echo: false
 learnr2::question(
-  "Start a new chunk that creates the chapter's loans from loans_full_schema, as you did in the Linear Regression with Multiple Predictors tutorial. Add credit_util, the total credit utilized divided by the total credit limit, and bankruptcy, a factor that is 1 if public_record_bankrupt is at least 1 and 0 otherwise. Drop the unused level of verified_income, and rename inquiries_last_12m to credit_checks. Keep interest_rate, verified_income, debt_to_income, credit_util, bankruptcy, term, credit_checks, and issue_month, in that order. Print loans. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that creates the chapter's loans from loans_full_schema, as you did in the Linear Regression with Multiple Predictors tutorial, with its new credit_util and bankruptcy columns and inquiries_last_12m renamed to credit_checks. Print loans. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -242,13 +242,15 @@ loans <- loans_full_schema |>
 loans
 ```
 
+The rest of this section uses this object. If your numbers differ from ours, replace your code with ours.
+
 ###
 
-We will refer to this modified dataset as `loans`. If your columns or their types differ from ours, replace your code with ours, because every loan model below is built from it.
+`credit_util` is the share of a borrower's credit limit in use, and `bankruptcy` is 1 for anyone with at least one bankruptcy on record and 0 otherwise. Every loan model below is built from `loans`.
 
 ### Exercise 5
 
-Start a new chunk that fits a linear model of `interest_rate` on `debt_to_income`, `term`, and `credit_checks`, using `loans`, and shows the full table of coefficients: estimate, standard error, test statistic, and p-value. Render.
+Start a new chunk that fits a linear model of `interest_rate` on `debt_to_income`, `term`, and `credit_checks`, using `loans`, and shows the full table of coefficients. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -256,7 +258,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: regression-output-and-multicollinearity-5
 #| echo: false
 learnr2::question(
-  "Start a new chunk that fits a linear model of interest_rate on debt_to_income, term, and credit_checks, using loans, and shows the full table of coefficients: estimate, standard error, test statistic, and p-value. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that fits a linear model of interest_rate on debt_to_income, term, and credit_checks, using loans, and shows the full table of coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -277,7 +279,7 @@ These are the chapter's estimates: 4.31 + 0.041 × `debt_to_income` + 0.16 × `t
 
 ### Exercise 6
 
-Add a column to that table that divides each estimate by its standard error. Render.
+Add a column to that table with each T score computed by hand from the estimate and its standard error. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -285,7 +287,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: regression-output-and-multicollinearity-6
 #| echo: false
 learnr2::question(
-  "Add a column to that table that divides each estimate by its standard error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a column to that table with each T score computed by hand from the estimate and its standard error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -303,7 +305,7 @@ lm(interest_rate ~ debt_to_income + term + credit_checks, data = loans) |>
 
 ###
 
-The new column matches `statistic`: it is the T score, the estimate's distance from zero measured in standard errors. The `debt_to_income` slope, 0.0408, sits 13.3 standard errors above zero, which is why its p-value is so small.
+The new column matches `statistic`: the T score is the estimate's distance from zero measured in standard errors. The `debt_to_income` slope, 0.0408, sits 13.3 standard errors above zero, which is why its p-value is so small.
 
 ### Exercise 7
 
@@ -333,7 +335,7 @@ lm(interest_rate ~ debt_to_income + term + credit_checks, data = loans) |>
 
 ###
 
-The model used 9,976 loans, not 10,000: the 24 joint applications missing `debt_to_income` were dropped silently. The degrees of freedom, 9,972, are those 9,976 loans minus the four coefficients the model estimates.
+The model used 9,976 loans, not 10,000, because the 24 joint applications missing `debt_to_income` were dropped silently. The residual degrees of freedom are those loans minus the four coefficients the model estimates.
 
 ### Exercise 8
 
@@ -362,7 +364,7 @@ lm(interest_rate ~ debt_to_income + term + credit_checks, data = loans) |>
 
 ###
 
-The interval for `debt_to_income`, 0.0348 to 0.0468, is narrow and far from zero. You might have thought that the value 0.041 is a small number (i.e., close to zero), but in the units of the problem, 0.041 turns out to be far away from zero, it's all about context.
+The interval for `debt_to_income`, 0.0348 to 0.0468, is narrow and far from zero. A slope of 0.041 looks small, but in the units of the problem it is far from zero.
 
 ### Exercise 9
 
@@ -391,7 +393,7 @@ lm(interest_rate ~ debt_to_income, data = loans) |>
 
 ###
 
-Alone, the slope is 0.0472, and next to `term` and `credit_checks`, it was 0.0408. With multiple predictors, the hypothesis is similar, however, it is now conditioned on each of the other variables remaining in the model.
+Alone, the slope is 0.0472, and next to `term` and `credit_checks`, it was 0.0408. With multiple predictors, each test is conditioned on the other variables remaining in the model.
 
 ### Exercise 10
 
@@ -425,7 +427,7 @@ In practice, there will almost always be some degree of correlation between the 
 
 ### Exercise 11
 
-Replace the code in that chunk with one table that compares each predictor's slope in two kinds of model: alone, as the only predictor of `interest_rate`, and together, in the model with all three. Show the model, the term, the estimate, the 95% confidence interval, and the p-value, without the intercepts. Render.
+Replace the code in that chunk with one table that compares each predictor's slope, with its 95% confidence interval and p-value, in two kinds of model: alone, as the only predictor of `interest_rate`, and together, in the model with all three. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -433,7 +435,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: regression-output-and-multicollinearity-11
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with one table that compares each predictor's slope in two kinds of model: alone, as the only predictor of interest_rate, and together, in the model with all three. Show the model, the term, the estimate, the 95% confidence interval, and the p-value, without the intercepts. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with one table that compares each predictor's slope, with its 95% confidence interval and p-value, in two kinds of model: alone, as the only predictor of interest_rate, and together, in the model with all three. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -464,7 +466,7 @@ bind_rows(
 
 ### Exercise 12
 
-Replace the table with a plot of the same results: for each predictor, its estimate as a point and its confidence interval as a line, with one row for the alone model and one for the together model. Give each predictor its own panel with its own x-axis. Render.
+Replace the table with a plot of the same results, showing each estimate and its confidence interval for the alone and together models, with a separate panel and x-axis for each predictor. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -472,7 +474,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: regression-output-and-multicollinearity-12
 #| echo: false
 learnr2::question(
-  "Replace the table with a plot of the same results: for each predictor, its estimate as a point and its confidence interval as a line, with one row for the alone model and one for the together model. Give each predictor its own panel with its own x-axis. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the table with a plot of the same results, showing each estimate and its confidence interval for the alone and together models, with a separate panel and x-axis for each predictor. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -558,9 +560,34 @@ bind_rows(
 
 ###
 
-If the predictor variables have some degree of correlation, it can be quite difficult to interpret the value of the coefficient or evaluate whether the variable is a statistically discernible predictor of the outcome. With predictors this close to uncorrelated, each slope can be read almost as if it stood alone.
+Correlated predictors make a coefficient hard to interpret and hard to test. With predictors this close to uncorrelated, each slope can be read almost as if it stood alone.
 
 ### Exercise 14
+
+Describe what this graphic shows.
+
+```{r}
+#| label: regression-output-and-multicollinearity-14
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The plot shows each predictor's slope for interest rate, with its 95% confidence interval, alone and together with the other two. The predictors are nearly uncorrelated, so each slope barely moves when the others join, and the intervals overlap.
+
+###
+
+A slope that barely moves is the sign of low multicollinearity. When predictors are strongly correlated, a slope can change a lot, or even change sign, when the others join the model.
+
+### Exercise 15
 
 Commit `analysis.qmd` with the message below, and push.
 
@@ -571,7 +598,7 @@ Read regression output for loans
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: regression-output-and-multicollinearity-14
+#| label: regression-output-and-multicollinearity-15
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Read regression output for loans In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -740,11 +767,11 @@ penguins |>
 
 ###
 
-Two of the predictors, bill length and flipper length, have a correlation of 0.65, far more than any pair of loan predictors. Given what we know about high correlations between body measurements, it is somewhat unsurprising that all of the variables have low p-values, suggesting that each variable is a statistically discernible predictor of `body_mass_g`, given all other variables in the model.
+Two of the predictors, bill length and flipper length, have a correlation of 0.65, far more than any pair of loan predictors. Even so, every predictor in the larger model has a low p-value, given all the others.
 
 ### Exercise 6
 
-Start a new chunk that creates `penguins_cv`: `penguins` without any rows that have missing values, plus a column `fold` that randomly assigns each penguin to one of four groups of nearly equal size. Set the random seed to 47 first. Then count the penguins in each fold. Render.
+Start a new chunk that creates `penguins_cv`: the complete rows of `penguins`, plus a column `fold` that randomly assigns each penguin to one of four groups of nearly equal size. Set a seed of 47 first. Count the penguins in each fold. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -752,7 +779,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: cross-validation-for-prediction-error-6
 #| echo: false
 learnr2::question(
-  "Start a new chunk that creates penguins_cv: penguins without any rows that have missing values, plus a column fold that randomly assigns each penguin to one of four groups of nearly equal size. Set the random seed to 47 first. Then count the penguins in each fold. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that creates penguins_cv: the complete rows of penguins, plus a column fold that randomly assigns each penguin to one of four groups of nearly equal size. Set a seed of 47 first. Count the penguins in each fold. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -772,9 +799,11 @@ penguins_cv |>
   count(fold)
 ```
 
+The rest of this section uses this object. If your numbers differ from ours, replace your code with ours.
+
 ###
 
-The 333 penguins split 84, 83, 83, 83. We use a 4-fold cross-validation (meaning that one quarter of the data is removed each time) to produce four different versions of each model.
+The 333 penguins split into folds of 83 or 84. We use a 4-fold cross-validation (meaning that one quarter of the data is removed each time) to produce four different versions of each model.
 
 ![](images/fig-cv.png){fig-alt="A square represents the original observed data which has been partitioned into four triangular segments. From the original partition, four different settings are considered. The first setting is such that the red, green, and yellow triangular representations of the data are used to build the model; the blue triangular representation of the data is heldout and used for independent model prediction. The second setting is such that the blue, green, and yellow triangular representations of the data are used to build the model; the red triangular representation of the data is heldout and used for independent model prediction. The third setting is such that the red, blue, and yellow triangular representations of the data are used to build the model; the green triangular representation of the data is heldout and used for independent model prediction. The fourth setting is such that the red, green, and blue triangular representations of the data are used to build the model; the yellow triangular representation of the data is held out and used for independent model prediction."}
 
@@ -805,7 +834,7 @@ penguins_cv <- penguins |>
 
 ###
 
-By removing some observations, we provide ourselves with an independent evaluation of the model (that is, the removed observations do not contribute to finding the parameters which minimize the least squares equation). Each fold takes one turn as the held-out sample.
+By removing some observations, we provide ourselves with an independent evaluation of the model, because the removed observations play no part in fitting it. Each fold takes one turn as the held-out sample.
 
 ### Exercise 8
 
@@ -838,7 +867,7 @@ Fit to three quarters of the penguins, the model is 699.36 + 79.88 × `bill_leng
 
 ### Exercise 9
 
-Replace the code in that chunk so that it uses that model to predict the body mass of the penguins in fold 1, which the model never saw. Show `fold`, `bill_length_mm`, `body_mass_g`, the prediction, and the prediction error, the observed mass minus the predicted mass. Render.
+Replace the code in that chunk so that it uses that model to predict the body mass of the penguins in fold 1, which the model never saw, and shows each prediction and its error. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -846,7 +875,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: cross-validation-for-prediction-error-9
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it uses that model to predict the body mass of the penguins in fold 1, which the model never saw. Show fold, bill_length_mm, body_mass_g, the prediction, and the prediction error, the observed mass minus the predicted mass. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it uses that model to predict the body mass of the penguins in fold 1, which the model never saw, and shows each prediction and its error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -864,13 +893,13 @@ lm(body_mass_g ~ bill_length_mm, data = filter(penguins_cv, fold != 1)) |>
 
 ###
 
-The predicted error (also previously called the *residual*) is the difference between the observed value and the predicted value (from the regression model). For the 84 penguins in fold 1, the errors run from -1,746 to 1,640 grams, and the book's figure shows the same two steps for its own first fold.
+The prediction error, like a residual, is the observed value minus the predicted value. Ours run from -1,746 to 1,640 grams, and the book's figure shows the same steps for its own first fold.
 
 ![](images/fig-massCV1.png){fig-alt="The left panel shows the linear model predicting body mass in grams using bill length in mm; the model was built using the red, green, and yellow triangular sections of the observed data. The right panel shows a scatterplot of the prediction error versus the fitted values for the set of observations in the blue triangular section of the observed data. The prediction errors range from roughly -1,000 grams to +1,000 grams."}
 
 ### Exercise 10
 
-Replace the code in that chunk so that it repeats the process for every fold: for each of the four folds, fit the smaller model to the other three and predict the penguins in the held-out fold. Combine the four sets of predictions into one table, with the same columns. Render.
+Replace the code in that chunk so that it repeats the process for every fold, predicting each held-out fold from a model fit to the other three, and combines the four sets of predictions into one table. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -878,7 +907,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: cross-validation-for-prediction-error-10
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it repeats the process for every fold: for each of the four folds, fit the smaller model to the other three and predict the penguins in the held-out fold. Combine the four sets of predictions into one table, with the same columns. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it repeats the process for every fold, predicting each held-out fold from a model fit to the other three, and combines the four sets of predictions into one table. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -899,16 +928,41 @@ map(1:4, \(k) {
 
 ###
 
-All 333 penguins now have exactly one prediction, made by a model that never saw them. Each of the predictions that (when combined together) will allow us to distinguish between the smaller and larger models is independent of the data which were used to build the model.
+All 333 penguins now have exactly one prediction, made by a model that never saw them. These predictions are independent of the data used to build each model, so they can fairly compare the smaller and larger models.
 
 ### Exercise 11
+
+In your own words, what is cross-validation?
+
+```{r}
+#| label: cross-validation-for-prediction-error-11
+#| echo: false
+learnr2::question(
+  "In your own words, what is cross-validation?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+Cross-validation splits the data into folds, here four. Each fold takes a turn as the held-out sample: the model is fit to the other folds and then predicts the observations it never saw.
+
+###
+
+An ordinary residual comes from data the model was fit to, so it tends to flatter the model. A cross-validated error comes from data the model never saw, so it measures how well the model would predict new penguins.
+
+### Exercise 12
 
 Replace the code in that chunk so that it calculates the **cross-validation SSE**, the sum of the squared prediction errors, for the smaller model. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: cross-validation-for-prediction-error-11
+#| label: cross-validation-for-prediction-error-12
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it calculates the cross-validation SSE, the sum of the squared prediction errors, for the smaller model. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -920,7 +974,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: cross-validation-for-prediction-error-11-answer
+#| label: cross-validation-for-prediction-error-12-answer
 #| echo: true
 map(1:4, \(k) {
   lm(body_mass_g ~ bill_length_mm, data = filter(penguins_cv, fold != k)) |>
@@ -934,17 +988,17 @@ map(1:4, \(k) {
 
 The cross-validation SSE is the sum of squared cross-validation prediction errors. Ours is 142,245,149, and the chapter's, from different folds, is 141,552,822.
 
-### Exercise 12
+### Exercise 13
 
-Replace the code in that chunk so that it calculates the cross-validation SSE for both models, the smaller one and the larger one with `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm`, `sex`, and `species`, with one row for each model. Render.
+Replace the code in that chunk so that it calculates the cross-validation SSE for both the smaller and the larger model. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: cross-validation-for-prediction-error-12
+#| label: cross-validation-for-prediction-error-13
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it calculates the cross-validation SSE for both models, the smaller one and the larger one with bill_length_mm, bill_depth_mm, flipper_length_mm, sex, and species, with one row for each model. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates the cross-validation SSE for both the smaller and the larger model. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -953,7 +1007,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: cross-validation-for-prediction-error-12-answer
+#| label: cross-validation-for-prediction-error-13-answer
 #| echo: true
 cv_predictions <- function(formula) {
   map(1:4, \(k) {
@@ -974,18 +1028,18 @@ bind_rows(
 
 ###
 
-The larger model's CV SSE, 28,112,842, is about a fifth of the smaller model's, and in the book's first fold for the larger model the errors stay mostly within ±500 grams. The model with more predictor variables seems like the better model (according to the cross-validated prediction errors criteria).
+The larger model's CV SSE, 28,112,842, is about a fifth of the smaller model's, and in the book's figure its errors stay mostly within ±500 grams. By cross-validated prediction error, the model with more predictors is the better model.
 
 ![](images/fig-massCV2.png){fig-alt="The left panel shows the linear model predicting body mass in grams using bill length, bill depth, flipper length, sex, and species; the model was built using the red, green, and yellow triangular sections of the observed data. The right panel shows a scatterplot of the prediction error versus the fitted values for the set of observations in the blue triangular section of the observed data. The prediction errors range from roughly -500 grams to +500 grams."}
 
-### Exercise 13
+### Exercise 14
 
 Replace the code in that chunk with a scatterplot of the prediction errors against the predicted body mass, with one panel for each model and a horizontal line at zero. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: cross-validation-for-prediction-error-13
+#| label: cross-validation-for-prediction-error-14
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk with a scatterplot of the prediction errors against the predicted body mass, with one panel for each model and a horizontal line at zero. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -999,7 +1053,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: cross-validation-for-prediction-error-13-answer
+#| label: cross-validation-for-prediction-error-14-answer
 #| echo: true
 #| fig-alt: "Scatterplot of cross-validated residuals against fitted body mass, with one panel for the larger model and one for the smaller model and a horizontal line at 0. The larger model's residuals stay within about 1,000 of 0 in four clusters, while the smaller model's residuals fan out past 1,000 and -1,000 at fitted values above 4,000."
 cv_predictions <- function(formula) {
@@ -1024,19 +1078,19 @@ bind_rows(
 
 ###
 
-38 of the smaller model's 333 errors fall beyond 1,000 grams either way: heavy Gentoo males it predicts too light, and Chinstraps it predicts too heavy. The chapter's figures cut the y-axis off at ±1,000 grams, hiding these penguins, while the larger model, which knows `species` and `sex`, has none.
+38 of the smaller model's 333 errors fall beyond 1,000 grams either way: heavy Gentoo males it predicts too light, and Chinstraps it predicts too heavy. The larger model, which knows `species` and `sex`, has none.
 
-### Exercise 14
+### Exercise 15
 
-Improve the plot. Order the panels with the smaller model first and give them readable names, add dashed lines at ±500 grams, color the points by `species`, put commas in the x-axis labels, and add a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of penguins and the source. Give it a minimal theme. Render.
+Improve the plot. Put the smaller model's panel first, give both panels readable names, add dashed lines at ±500 grams, and color the points by `species`. Add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of penguins and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: cross-validation-for-prediction-error-14
+#| label: cross-validation-for-prediction-error-15
 #| echo: false
 learnr2::question(
-  "Improve the plot. Order the panels with the smaller model first and give them readable names, add dashed lines at ±500 grams, color the points by species, put commas in the x-axis labels, and add a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of penguins and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Put the smaller model's panel first, give both panels readable names, add dashed lines at ±500 grams, and color the points by species. Add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of penguins and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1047,7 +1101,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: cross-validation-for-prediction-error-14-answer
+#| label: cross-validation-for-prediction-error-15-answer
 #| echo: true
 #| fig-alt: "Scatterplot of cross-validated prediction errors in grams against predicted body mass, colored by species (Adelie, Chinstrap, Gentoo), with one panel for the smaller bill-length-only model and one for the larger model, and dashed lines at plus and minus 500 g. More predictors cut the CV SSE from 142 to 28 million: in the smaller model Gentoo errors run high and Chinstrap errors low, past 1,000 g, while in the larger model most errors of all three species stay within 500 g."
 cv_predictions <- function(formula) {
@@ -1086,6 +1140,27 @@ bind_rows(
 
 Cross-validation is a computational approach to model building and model validation as an alternative to reliance on p-values. The p-values said each predictor in the larger model was discernible, and cross-validation shows how much better that model predicts penguins it never saw.
 
+### Exercise 16
+
+Describe what this graphic shows.
+
+```{r}
+#| label: cross-validation-for-prediction-error-16
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The plot shows cross-validated prediction errors against predicted body mass for 333 penguins, one panel per model. The smaller model's errors spread past 1,000 grams, while most of the larger model's stay within 500 grams, cutting the CV SSE from 142 to 28 million.
+
 ###
 
 We encourage you to consider both standard inferential methods (such as p-values) and computational approaches (such as cross-validation) as you build and use multivariable models of all varieties.
@@ -1122,7 +1197,7 @@ Your answer should look like `https://github.com/your-github-username/regression
 
 ###
 
-Your page shows what correlated predictors do to coefficients and how cross-validation judges a model by its predictions.
+In the larger penguin model, every species shares one slope for flipper length, and an *interaction* would let each species have its own.
 
 ### Exercise 2
 
@@ -1150,11 +1225,7 @@ Your answer should look like `https://your-github-username.github.io/regression-
 
 ###
 
-We continue to encourage you to take up further study on the topic of cross-validation, as it is among the most important ideas in modern data analysis, and we are only able to scratch the surface here. The **[tidymodels](https://www.tidymodels.org/)** family has a whole package, **[rsample](https://rsample.tidymodels.org/)**, for making folds and other resamples.
-
-###
-
-In the larger penguin model, every species shares one slope for flipper length, and an *interaction* would let each species have its own.
+Cross-validation is among the most important ideas in modern data analysis. The **[tidymodels](https://www.tidymodels.org/)** family has a whole package, **[rsample](https://rsample.tidymodels.org/)**, for making folds and other resamples.
 
 ## Your Answers
 

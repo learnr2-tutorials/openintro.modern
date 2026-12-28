@@ -30,7 +30,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 18: Inference for two-way tables](https://openintrostat.github.io/ims/inference-tables.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to compute expected counts and the chi-squared statistic for a two-way table, to test independence by shuffling the data, and to check that test against the chi-squared distribution, using an experiment on the questions that get sellers to disclose a problem and a clinical trial of three diabetes treatments.
+This tutorial covers [Chapter 18: Inference for two-way tables](https://openintrostat.github.io/ims/inference-tables.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will compute expected counts and the chi-squared statistic for a two-way table, test independence by shuffling the data, and check that test against the chi-squared distribution. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -101,7 +101,7 @@ library(infer)
 
 ## Randomization test of independence
 
-The hypothesis test for the iPod experiment is really about assessing whether there is convincing evidence that there was a difference in the success rates that each question had on getting the participant to disclose the problem with the iPod. In other words, the goal is to check whether the buyer's question was independent of whether the seller disclosed a problem.
+The hypothesis test for the iPod experiment checks whether the buyer's question was independent of whether the seller disclosed a problem.
 
 ### Exercise 1
 
@@ -282,11 +282,11 @@ ask |>
 
 ###
 
-If there really is no difference among the questions and 27.85% of sellers were going to disclose the freezing problem no matter the question they were asked, we would expect about 20.33 of each group of 73 to disclose it. The general-question group had 2, though it is not yet clear if that is due to chance variation or whether that is because the questions vary in how effective they are at getting to the truth.
+If there really is no difference among the questions and 27.85% of sellers were going to disclose the freezing problem no matter the question they were asked, we would expect about 20.33 of each group of 73 to disclose it. The general-question group had only 2.
 
 ### Exercise 7
 
-Replace the code in that chunk so that it counts the sellers by `question_class` and `response`, then adds each cell's row total, its column total, and its expected count: the row total times the column total, divided by the table total. Round the expected count to two decimal places. Render.
+Replace the code in that chunk so that it counts the sellers by `question_class` and `response`, then adds each cell's row total, column total, and expected count. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -294,7 +294,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-test-of-independence-7
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it counts the sellers by question_class and response, then adds each cell's row total, its column total, and its expected count: the row total times the column total, divided by the table total. Round the expected count to two decimal places. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it counts the sellers by question_class and response, then adds each cell's row total, column total, and expected count. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -318,7 +318,7 @@ In general, expected counts for a two-way table may be computed using the row to
 
 ### Exercise 8
 
-Add a column with each cell's contribution to the chi-squared statistic: the squared difference between the observed and expected counts, divided by the expected count. Render.
+Add a column with each cell's contribution to the chi-squared statistic. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -326,7 +326,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-test-of-independence-8
 #| echo: false
 learnr2::question(
-  "Add a column with each cell's contribution to the chi-squared statistic: the squared difference between the observed and expected counts, divided by the expected count. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a column with each cell's contribution to the chi-squared statistic. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -381,11 +381,11 @@ ask |>
 
 ###
 
-The chi-squared statistic is 40.13, the chapter's value. To investigate whether 40.13 is large enough to indicate the observed and expected counts are substantially different, we need to understand the variability in the values of the chi-squared statistic we would expect to see if the null hypothesis was true.
+The chi-squared statistic is 40.13, the chapter's value. To judge whether 40.13 is large, we need to know what values of the chi-squared statistic we would expect to see if the null hypothesis was true.
 
 ### Exercise 10
 
-Replace the code in that chunk so that it calculates the same chi-squared statistic with **infer**, with `response` as the response variable and `question_class` as the explanatory variable. Render.
+Replace the code in that chunk so that it calculates the same chi-squared statistic in a single step, with `response` as the response variable and `question_class` as the explanatory variable. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -393,7 +393,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-test-of-independence-10
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it calculates the same chi-squared statistic with infer, with response as the response variable and question_class as the explanatory variable. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates the same chi-squared statistic in a single step, with response as the response variable and question_class as the explanatory variable. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -411,11 +411,11 @@ ask |>
 
 ###
 
-**infer** gets the same 40.1. From here on, it computes the statistic for each of thousands of shuffles.
+**infer** gets the same 40.1. Because it computes the statistic in one step, it can repeat that step for each of thousands of shuffled tables.
 
 ### Exercise 11
 
-If the question made no difference, the 61 disclosures could have landed in any of the three groups. Replace the code in that chunk so that it shuffles the responses across the 219 sellers once, as if the question and the response were independent, and counts the shuffled sellers by `question_class` and `response`. Set a seed of 4747 first, the seed the chapter used. Render.
+Replace the code in that chunk so that it shuffles the responses across the 219 sellers once and counts the shuffled sellers by `question_class` and `response`. Set a seed of 4747 first. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -423,7 +423,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-test-of-independence-11
 #| echo: false
 learnr2::question(
-  "If the question made no difference, the 61 disclosures could have landed in any of the three groups. Replace the code in that chunk so that it shuffles the responses across the 219 sellers once, as if the question and the response were independent, and counts the shuffled sellers by question_class and response. Set a seed of 4747 first, the seed the chapter used. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it shuffles the responses across the 219 sellers once and counts the shuffled sellers by question_class and response. Set a seed of 4747 first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -444,7 +444,7 @@ ask |>
 
 ###
 
-Assuming that the individuals would disclose or hide the problems **regardless** of the question they are given (i.e., that the null hypothesis is true), we can randomize the data by reassigning the 61 disclosed problems and 158 hidden problems to the three groups at random. Our shuffle gave 25, 17, and 19 disclosures, still 61 in all, with 73 sellers per question.
+Assuming that the individuals would disclose or hide the problems **regardless** of the question they are given, we can randomize the data by reassigning the 61 disclosed problems and 158 hidden problems to the three groups at random. Our shuffle still has 61 disclosures in all.
 
 ### Exercise 12
 
@@ -514,7 +514,7 @@ The largest of our 1,000 shuffles reached only 12.6. The observed value is so fa
 
 ### Exercise 14
 
-Replace the code in that chunk with a histogram of `null_dist`, with bars one unit wide and a vertical line at the observed 40.13. Render.
+Replace the code in that chunk with a histogram of `null_dist`, with a line at the observed 40.13. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -522,7 +522,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: randomization-test-of-independence-14
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a histogram of null_dist, with bars one unit wide and a vertical line at the observed 40.13. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk with a histogram of null_dist, with a line at the observed 40.13. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -548,7 +548,7 @@ A chi-squared statistic adds up squares, so it can never be negative, and the sh
 
 ### Exercise 15
 
-Improve the plot. Make the observed line thicker and dashed, label it with its value, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of sellers, the number of shuffles, and the source. Give it a minimal theme. Render.
+Improve the plot. Label the observed line with its value. Add a title, axis labels, a subtitle that states the main finding, and a caption with the number of sellers and shuffles and the source. Use a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -556,7 +556,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: randomization-test-of-independence-15
 #| echo: false
 learnr2::question(
-  "Improve the plot. Make the observed line thicker and dashed, label it with its value, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of sellers, the number of shuffles, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Label the observed line with its value. Add a title, axis labels, a subtitle that states the main finding, and a caption with the number of sellers and shuffles and the source. Use a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -590,6 +590,31 @@ We use the causal language of "changed" because the study was an experiment. We 
 
 ### Exercise 16
 
+Describe what this graphic shows.
+
+```{r}
+#| label: randomization-test-of-independence-16
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows the chi-squared statistics from 1,000 shuffles of the iPod responses, piled up near zero with a long right tail. The observed 40.13 sits far beyond all of them, so the question changed what sellers disclosed.
+
+###
+
+A randomization test needs no formula for the null distribution, because the shuffles build it directly from the data.
+
+### Exercise 17
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -599,7 +624,7 @@ Shuffle the iPod responses
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: randomization-test-of-independence-16
+#| label: randomization-test-of-independence-17
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Shuffle the iPod responses In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -661,7 +686,7 @@ The degrees of freedom change the shape of the chi-squared distribution to fit t
 
 ### Exercise 2
 
-Replace the code in that chunk so that it calculates, from `ask`, the number of rows in its two-way table (the levels of `question_class`), the number of columns (the levels of `response`), and the degrees of freedom: the number of rows minus 1, times the number of columns minus 1. Render.
+Replace the code in that chunk so that it calculates the degrees of freedom of the iPod table, from its number of rows (the levels of `question_class`) and of columns (the levels of `response`). Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -669,7 +694,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-test-of-independence-2
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it calculates, from ask, the number of rows in its two-way table (the levels of question_class), the number of columns (the levels of response), and the degrees of freedom: the number of rows minus 1, times the number of columns minus 1. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates the degrees of freedom of the iPod table, from its number of rows (the levels of question_class) and of columns (the levels of response). Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -726,12 +751,37 @@ The conditions are independent observations and at least 5 expected counts in ea
 
 ### Exercise 4
 
+In your own words, what are the conditions for the chi-squared test?
+
+```{r}
+#| label: mathematical-model-for-test-of-independence-4
+#| echo: false
+learnr2::question(
+  "In your own words, what are the conditions for the chi-squared test?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The observations must be independent, and every cell must have an expected count of at least 5. The iPod data meet both, because the questions were randomly assigned and the smallest expected count is 20.33.
+
+###
+
+When a cell's expected count is below 5, the chi-squared distribution may not describe the statistic well. A randomization test has no such condition.
+
+### Exercise 5
+
 Replace the code in that chunk so that it calculates the p-value from the chi-squared distribution with 2 degrees of freedom: the area to the right of the observed 40.13. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: mathematical-model-for-test-of-independence-4
+#| label: mathematical-model-for-test-of-independence-5
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it calculates the p-value from the chi-squared distribution with 2 degrees of freedom: the area to the right of the observed 40.13. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -743,7 +793,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-test-of-independence-4-answer
+#| label: mathematical-model-for-test-of-independence-5-answer
 #| echo: true
 tibble(chi_squared = 40.13, df = 2) |>
   mutate(p_value = pchisq(chi_squared, df = df, lower.tail = FALSE))
@@ -755,17 +805,17 @@ The p-value is 0.0000000019, about 1 in 500 million, so small that it is not vis
 
 ![](images/fig-iPodChiSqTail.png){fig-alt="Chi-square distribution (with df = 2) curve, shaded for p-value for X2 = 40.13. The p-value is so small that it is not visible on the plot."}
 
-### Exercise 5
+### Exercise 6
 
-Replace the code in that chunk with **infer**'s one-step chi-squared test of independence for `response` and `question_class`, which reports the statistic, the degrees of freedom, and the p-value. Render.
+Replace the code in that chunk with a one-step chi-squared test of independence for `response` and `question_class`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: mathematical-model-for-test-of-independence-5
+#| label: mathematical-model-for-test-of-independence-6
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with infer's one-step chi-squared test of independence for response and question_class, which reports the statistic, the degrees of freedom, and the p-value. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with a one-step chi-squared test of independence for response and question_class. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -774,7 +824,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-test-of-independence-5-answer
+#| label: mathematical-model-for-test-of-independence-6-answer
 #| echo: true
 ask |>
   chisq_test(response ~ question_class)
@@ -784,14 +834,14 @@ ask |>
 
 The test reports the same numbers: 40.1, 2 degrees of freedom, and a p-value of 0.0000000019. The 1,000 shuffles could only say that the p-value was below about 1 in 1,000, and the chi-squared distribution says how far below.
 
-### Exercise 6
+### Exercise 7
 
 Replace the code in that chunk so that it prints `diabetes2`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: mathematical-model-for-test-of-independence-6
+#| label: mathematical-model-for-test-of-independence-7
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it prints diabetes2. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -803,7 +853,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-test-of-independence-6-answer
+#| label: mathematical-model-for-test-of-independence-7-answer
 #| echo: true
 diabetes2
 ```
@@ -812,41 +862,9 @@ diabetes2
 
 The three treatments considered were continued treatment with metformin (`met`), treatment with metformin combined with rosiglitazone (`rosi`), or a `lifestyle` intervention program. Each patient had a primary outcome, which was either lacked glycemic control (failure) or did not lack that control (success).
 
-### Exercise 7
-
-Replace the code in that chunk with a two-way table of `diabetes2`: one row for each `treatment`, one column for each `outcome`, a column for the row total, and a column for the proportion of successes. Render.
-
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
-
-```{r}
-#| label: mathematical-model-for-test-of-independence-7
-#| echo: false
-learnr2::question(
-  "Replace the code in that chunk with a two-way table of diabetes2: one row for each treatment, one column for each outcome, a column for the row total, and a column for the proportion of successes. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{r}
-#| label: mathematical-model-for-test-of-independence-7-answer
-#| echo: true
-diabetes2 |>
-  count(treatment, outcome) |>
-  pivot_wider(names_from = outcome, values_from = n) |>
-  mutate(total = failure + success,
-         prop_success = success / total)
-```
-
-###
-
-Success ranged from 48.3% for `met` to 53.4% for `lifestyle` and 61.4% for `rosi`, a much smaller spread than the iPod questions showed. The null hypothesis is that there is no difference in the effectiveness of the three treatments.
-
 ### Exercise 8
 
-Replace the code in that chunk so that it counts the patients by `treatment` and `outcome`, then adds each cell's row total, column total, and expected count, rounded to one decimal place. Render.
+Replace the code in that chunk with a two-way table of `diabetes2`: one row for each `treatment`, one column for each `outcome`, a column for the row total, and a column for the proportion of successes. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -854,7 +872,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-test-of-independence-8
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it counts the patients by treatment and outcome, then adds each cell's row total, column total, and expected count, rounded to one decimal place. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with a two-way table of diabetes2: one row for each treatment, one column for each outcome, a column for the row total, and a column for the proportion of successes. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -867,18 +885,18 @@ learnr2::question(
 #| echo: true
 diabetes2 |>
   count(treatment, outcome) |>
-  mutate(row_total = sum(n), .by = treatment) |>
-  mutate(col_total = sum(n), .by = outcome) |>
-  mutate(expected = round(row_total * col_total / sum(n), 1))
+  pivot_wider(names_from = outcome, values_from = n) |>
+  mutate(total = failure + success,
+         prop_success = success / total)
 ```
 
 ###
 
-These are the chapter's expected counts, all far above 5, with `lifestyle` first because R sorts the treatments alphabetically. Comparing the expected and observed values by eye often gives the researcher some insight into why or why not the null hypothesis for a given test is rejected or not.
+Success ranged from 48.3% for `met` to 53.4% for `lifestyle` and 61.4% for `rosi`, a much smaller spread than the iPod questions showed. The null hypothesis is that there is no difference in the effectiveness of the three treatments.
 
 ### Exercise 9
 
-Simulate first. The observed chi-squared statistic for `diabetes2` is 8.16. Replace the code in that chunk with the p-value from 1,000 shuffles of `outcome` across the patients, under the null hypothesis that treatment and outcome are independent. Set a seed of 4747 first. Render.
+Replace the code in that chunk so that it counts the patients by `treatment` and `outcome`, then adds each cell's row total, column total, and expected count. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -886,7 +904,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-test-of-independence-9
 #| echo: false
 learnr2::question(
-  "Simulate first. The observed chi-squared statistic for diabetes2 is 8.16. Replace the code in that chunk with the p-value from 1,000 shuffles of outcome across the patients, under the null hypothesis that treatment and outcome are independent. Set a seed of 4747 first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it counts the patients by treatment and outcome, then adds each cell's row total, column total, and expected count. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -896,6 +914,38 @@ learnr2::question(
 
 ```{r}
 #| label: mathematical-model-for-test-of-independence-9-answer
+#| echo: true
+diabetes2 |>
+  count(treatment, outcome) |>
+  mutate(row_total = sum(n), .by = treatment) |>
+  mutate(col_total = sum(n), .by = outcome) |>
+  mutate(expected = round(row_total * col_total / sum(n), 1))
+```
+
+###
+
+These are the chapter's expected counts, all far above 5, with `lifestyle` first because R sorts the treatments alphabetically. Comparing the expected and observed values by eye often gives the researcher some insight into why or why not the null hypothesis for a given test is rejected or not.
+
+### Exercise 10
+
+Simulate first. Replace the code in that chunk with the p-value for the observed chi-squared statistic, 8.16, from 1,000 shuffles of `outcome` across the patients. Set a seed of 4747 first. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: mathematical-model-for-test-of-independence-10
+#| echo: false
+learnr2::question(
+  "Simulate first. Replace the code in that chunk with the p-value for the observed chi-squared statistic, 8.16, from 1,000 shuffles of outcome across the patients. Set a seed of 4747 first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: mathematical-model-for-test-of-independence-10-answer
 #| echo: true
 set.seed(4747)
 diabetes2 |>
@@ -910,17 +960,17 @@ diabetes2 |>
 
 In our simulation, 15 of 1,000 shuffles reached 8.16, a p-value of 0.015. The chapter stops at the expected counts, so this test and the next are ours.
 
-### Exercise 10
+### Exercise 11
 
-Now the formula. Replace the code in that chunk with **infer**'s one-step chi-squared test of independence for `outcome` and `treatment`. Render.
+Now the formula. Replace the code in that chunk with a one-step chi-squared test of independence for `outcome` and `treatment`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: mathematical-model-for-test-of-independence-10
+#| label: mathematical-model-for-test-of-independence-11
 #| echo: false
 learnr2::question(
-  "Now the formula. Replace the code in that chunk with infer's one-step chi-squared test of independence for outcome and treatment. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Now the formula. Replace the code in that chunk with a one-step chi-squared test of independence for outcome and treatment. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -929,7 +979,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-test-of-independence-10-answer
+#| label: mathematical-model-for-test-of-independence-11-answer
 #| echo: true
 diabetes2 |>
   chisq_test(outcome ~ treatment)
@@ -937,19 +987,19 @@ diabetes2 |>
 
 ###
 
-The chi-squared distribution with 2 degrees of freedom gives a p-value of 0.0169, close to the simulation's 0.015 and below 0.05, so the data favor the alternative: there is some difference in effectiveness between the three treatments. The test does not say which treatment differs, only that they are not all the same.
+The chi-squared distribution with 2 degrees of freedom gives a p-value of 0.0169, below 0.05, so the data favor the alternative: there is some difference in effectiveness between the three treatments. The test does not say which treatment differs, only that they are not all the same.
 
-### Exercise 11
+### Exercise 12
 
-Replace the code in that chunk with a histogram of the 1,000 chi-squared statistics from the `diabetes2` shuffles, on a density scale, with the chi-squared distribution with 2 degrees of freedom drawn over it and a vertical line at the observed 8.16. Keep the seed. Render.
+Replace the code in that chunk with a histogram of the 1,000 chi-squared statistics from the `diabetes2` shuffles, with the chi-squared distribution with 2 degrees of freedom drawn over it and a line at the observed 8.16. Keep the seed. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: mathematical-model-for-test-of-independence-11
+#| label: mathematical-model-for-test-of-independence-12
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a histogram of the 1,000 chi-squared statistics from the diabetes2 shuffles, on a density scale, with the chi-squared distribution with 2 degrees of freedom drawn over it and a vertical line at the observed 8.16. Keep the seed. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk with a histogram of the 1,000 chi-squared statistics from the diabetes2 shuffles, with the chi-squared distribution with 2 degrees of freedom drawn over it and a line at the observed 8.16. Keep the seed. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -960,7 +1010,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-test-of-independence-11-answer
+#| label: mathematical-model-for-test-of-independence-12-answer
 #| echo: true
 #| fig-alt: "Density histogram of 1,000 chi-squared statistics (stat) from shuffled diabetes outcomes, with a chi-squared curve with 2 degrees of freedom and a red vertical line at the observed 8.16. The curve follows the histogram closely, tallest at 0 with a long right tail, and very few shuffles fall beyond the red line."
 set.seed(4747)
@@ -979,17 +1029,17 @@ diabetes2 |>
 
 The curve follows the histogram closely: tallest at zero, then a long tail to the right. When the conditions are met, the formula can stand in for the simulation.
 
-### Exercise 12
+### Exercise 13
 
-Improve the plot. Shade the bars at or above the observed statistic in a different color, make the curve thicker, make the observed line dashed, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of patients, the number of shuffles, and the source. Give it a minimal theme. Render.
+Improve the plot. Shade the bars at or above the observed statistic. Add a title, axis labels, a subtitle that states the main finding, and a caption with the number of patients and shuffles and the source. Use a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: mathematical-model-for-test-of-independence-12
+#| label: mathematical-model-for-test-of-independence-13
 #| echo: false
 learnr2::question(
-  "Improve the plot. Shade the bars at or above the observed statistic in a different color, make the curve thicker, make the observed line dashed, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of patients, the number of shuffles, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Shade the bars at or above the observed statistic. Add a title, axis labels, a subtitle that states the main finding, and a caption with the number of patients and shuffles and the source. Use a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1000,7 +1050,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-test-of-independence-12-answer
+#| label: mathematical-model-for-test-of-independence-13-answer
 #| echo: true
 #| fig-alt: "Density histogram of chi-squared statistics from 1,000 shuffles of the outcomes for 699 patients, with a chi-squared curve with 2 degrees of freedom, a red dashed line at the observed statistic, and the thin sliver of bars beyond it in blue. Simulation (p = 0.015) and the chi-squared curve (p = 0.017) agree: the treatments differ."
 set.seed(4747)
@@ -1028,13 +1078,34 @@ diabetes2 |>
 
 Typically we will use a computer to do the computational work of finding the chi-squared statistic. However, it is always good to have a sense for what the computer is doing, and in particular, calculating the values which would be expected if the null hypothesis is true can help to understand the null hypothesis claim.
 
+### Exercise 14
+
+Describe what this graphic shows.
+
+```{r}
+#| label: mathematical-model-for-test-of-independence-14
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows the chi-squared statistics from 1,000 shuffles of the diabetes outcomes, with the chi-squared curve for 2 degrees of freedom drawn over them. The simulation, p = 0.015, and the curve, p = 0.017, agree that the treatments differ.
+
 ###
 
 When analyzing 2-by-2 contingency tables (that is, when both variables only have two possible options), one guideline is to use the two-proportion methods introduced in the Inference for Comparing Two Proportions tutorial. A difference in proportions says which group did better, while a chi-squared statistic only says that the groups differ.
 
 ## Summary
 
-This tutorial covered [Chapter 18: Inference for two-way tables](https://openintrostat.github.io/ims/inference-tables.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to compute expected counts and the chi-squared statistic for a two-way table, to test independence by shuffling the data, and to check that test against the chi-squared distribution, using an experiment on the questions that get sellers to disclose a problem and a clinical trial of three diabetes treatments.
+This tutorial covered [Chapter 18: Inference for two-way tables](https://openintrostat.github.io/ims/inference-tables.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You computed expected counts and the chi-squared statistic for a two-way table, tested independence by shuffling the data, and checked that test against the chi-squared distribution.
 
 In this tutorial we extended the randomization / bootstrap / mathematical model paradigm to research questions involving categorical variables. The test of independence allowed for hypothesis testing on categorical variables with more than two levels. We note that the normal model was an excellent mathematical approximation to the sampling distribution of sample proportions (or differences in sample proportions), but that the questions with categorical variables with more than 2 levels required a new mathematical model, the chi-squared distribution. As seen in earlier tutorials, almost all the research questions can be approached using computational methods (e.g., randomization tests or bootstrapping) or using mathematical models. We continue to emphasize the importance of experimental design in making conclusions about research claims. In particular, recall that variability can come from different sources (e.g., random sampling vs. random allocation).
 
@@ -1093,10 +1164,6 @@ Your answer should look like `https://your-github-username.github.io/inference-t
 ###
 
 Both studies randomly assigned their treatments, which is what lets a small p-value support a causal claim.
-
-###
-
-For both two-way tables, you ran a randomization test and a chi-squared test, and they agreed.
 
 ## Your Answers
 

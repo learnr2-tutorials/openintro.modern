@@ -29,7 +29,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 3: Applications: Data](https://openintrostat.github.io/ims/data-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn what a data scientist does on first meeting a dataset, and how a third variable can reverse the relationship between two others, which the book calls Simpson's paradox.
+This tutorial covers [Chapter 3: Applications: Data](https://openintrostat.github.io/ims/data-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn what a data scientist does on first meeting a dataset, and how a third variable can reverse the relationship between two others, which the book calls Simpson's paradox. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -475,9 +475,34 @@ paralympic_1500 |>
 
 ###
 
-Some internet sleuthing tells you that the *top four* T13 finishers all finished the 1500m under 3:50.00. A plot can raise a question that only the original source can answer.
+Some internet sleuthing tells you that the *top four* T13 finishers all finished the 1500m under 3:50.00.
 
 ### Exercise 13
+
+Describe what this graphic shows.
+
+```{r}
+#| label: case-study-olympic-1500m-13
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows men's 1500m gold medal times from 1952 to 2020, colored by race type. Olympic winners are faster every year except 2016, when the T13 winner beat them.
+
+###
+
+A plot can raise a question that only the original source can answer.
+
+### Exercise 14
 
 Commit `analysis.qmd` with the message below, and push.
 
@@ -488,7 +513,7 @@ Explore 1500m gold medal races
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: case-study-olympic-1500m-13
+#| label: case-study-olympic-1500m-14
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Explore 1500m gold medal races In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -765,12 +790,37 @@ Within each type of race, the relationship between 1500m race time and year is n
 
 ### Exercise 9
 
+In your own words, how did the trend change when the points were split by race type?
+
+```{r}
+#| label: simpsons-paradox-9
+#| echo: false
+learnr2::question(
+  "In your own words, how did the trend change when the points were split by race type?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+With one line through all the points, winning times rose over the years. With a separate line for each race type, both lines slope downward, so both kinds of winner have gotten faster.
+
+###
+
+A trend fit to pooled data can hide or even reverse the trend within each group. Before trusting a pooled trend, check whether a third variable splits the data into groups.
+
+### Exercise 10
+
 Replace the code in that chunk so that it calculates, for each `type` in `men_1500`, the number of races, the first year, and the mean `time_min`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: simpsons-paradox-9
+#| label: simpsons-paradox-10
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it calculates, for each type in men_1500, the number of races, the first year, and the mean time_min. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -782,7 +832,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: simpsons-paradox-9-answer
+#| label: simpsons-paradox-10-answer
 #| echo: true
 men_1500 |>
   summarize(n = n(),
@@ -795,14 +845,14 @@ men_1500 |>
 
 Often the paradox happens because the third variable (here, race type) is imbalanced. The T11 runners had fewer observations and their times were both generally slower and more recent than the Olympic runners.
 
-### Exercise 10
+### Exercise 11
 
 Replace the summary with the two-line scatterplot again, improved: a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of races. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: simpsons-paradox-10
+#| label: simpsons-paradox-11
 #| echo: false
 learnr2::question(
   "Replace the summary with the two-line scatterplot again, improved: a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of races. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -816,7 +866,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: simpsons-paradox-10-answer
+#| label: simpsons-paradox-11-answer
 #| echo: true
 #| fig-alt: "Scatterplot of men's Olympic and T11 Paralympic 1500m winning time in minutes against year, with points and a trend line for each race type. Winners of both races have gotten faster, though the pooled trend points the other way."
 men_1500 |>
@@ -834,16 +884,41 @@ men_1500 |>
 
 ###
 
-*Simpson's paradox* happens when an association or relationship between two variables in one direction (e.g., positive) reverses (e.g., becomes negative) when a third variable is considered. In the 1500m analysis, it would be most prudent to report the trends separately for the Olympic and the T11 athletes.
+*Simpson's paradox* happens when an association or relationship between two variables in one direction (e.g., positive) reverses (e.g., becomes negative) when a third variable is considered.
 
-### Exercise 11
+### Exercise 12
+
+Describe what this graphic shows.
+
+```{r}
+#| label: simpsons-paradox-12
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows men's Olympic and T11 Paralympic 1500m winning times since 1952, with a trend line for each race type. Winners of both races have gotten faster, though the pooled trend points the other way.
+
+###
+
+In the 1500m analysis, it would be most prudent to report the trends separately for the Olympic and the T11 athletes.
+
+### Exercise 13
 
 The book asks whether the paradox also holds in the Women's division. Start a new chunk with a scatterplot of `time_min` against `year` for Women's Olympic and T11 races, colored by `type`, with a separate trend line for each type. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: simpsons-paradox-11
+#| label: simpsons-paradox-13
 #| echo: false
 learnr2::question(
   "The book asks whether the paradox also holds in the Women's division. Start a new chunk with a scatterplot of time_min against year for Women's Olympic and T11 races, colored by type, with a separate trend line for each type. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -857,7 +932,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: simpsons-paradox-11-answer
+#| label: simpsons-paradox-13-answer
 #| echo: true
 #| fig-alt: "Scatterplot of women's 1500m gold medal time in minutes against year, with points and a separate trend line colored by race type, Olympic and T11. The Olympic line is nearly flat at about 4 minutes, while the 5 T11 times fall steeply from above 5.5 minutes in 1984 to about 4.6 minutes in 2020."
 paralympic_1500 |>
@@ -871,14 +946,14 @@ paralympic_1500 |>
 
 The Women's Olympic line is nearly flat, while T11 times have fallen by more than a minute since 1984. With only 18 races, 5 of them T11, the picture is thinner than the Men's.
 
-### Exercise 12
+### Exercise 14
 
 Replace the code in that chunk so that it calculates, for Women's Olympic and T11 races, the number of races, the first year, and the mean `time_min` for each `type`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: simpsons-paradox-12
+#| label: simpsons-paradox-14
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it calculates, for Women's Olympic and T11 races, the number of races, the first year, and the mean time_min for each type. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -890,7 +965,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: simpsons-paradox-12-answer
+#| label: simpsons-paradox-14-answer
 #| echo: true
 paralympic_1500 |>
   filter(division == "Women", type %in% c("Olympic", "T11")) |>
@@ -938,7 +1013,7 @@ Your answer should look like `https://github.com/your-github-username/applicatio
 
 ###
 
-Your page has one race that broke the pattern and one trend line that reversed when a third variable was added.
+Before trusting any plot of a new dataset, look at its first rows, its last rows, and its help page, and count the levels of every categorical variable.
 
 ### Exercise 2
 
@@ -966,11 +1041,7 @@ Your answer should look like `https://your-github-username.github.io/application
 
 ###
 
-The chapter ends by asking: is there a biological boundary which establishes a time under which no human could run 1500m? Winners' times keep falling, but 82 races cannot say where they stop.
-
-###
-
-Before trusting any plot of a new dataset, look at its first rows, its last rows, and its help page, and count the levels of every categorical variable.
+The chapter ends by asking whether there is a biological boundary which establishes a time under which no human could run 1500m. Winners' times keep falling, but 82 races cannot say where they stop.
 
 ## Your Answers
 

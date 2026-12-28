@@ -30,7 +30,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 11: Hypothesis testing with randomization](https://openintrostat.github.io/ims/foundations-randomization.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to frame a research question as a null and an alternative hypothesis, to build a null distribution by shuffling the results of an experiment, and to measure the evidence against the null hypothesis with a p-value, using experiments on sex discrimination in promotions and on how students spend money.
+This tutorial covers [Chapter 11: Hypothesis testing with randomization](https://openintrostat.github.io/ims/foundations-randomization.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to frame a research question as a null and an alternative hypothesis, to build a null distribution by shuffling the results of an experiment, and to measure the evidence against the null hypothesis with a p-value, using experiments on sex discrimination in promotions and on how students spend money. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -101,7 +101,7 @@ library(infer)
 
 ## Sex discrimination case study
 
-This section considers a study investigating sex discrimination in the 1970s, which is set in the context of personnel decisions within a bank. The participants were 48 bank supervisors who identified as male, attending a management institute at the University of North Carolina in 1972. The research question: are individuals who identify as female discriminated against in promotion decisions made by their managers who identify as male?
+In 1972, 48 bank supervisors who identified as male, attending a management institute at the University of North Carolina, each judged one personnel file. The research question: are individuals who identify as female discriminated against in promotion decisions made by their managers who identify as male?
 
 ### Exercise 1
 
@@ -129,7 +129,7 @@ sex_discrimination
 
 ###
 
-Each of the 48 rows is one personnel file, judged by one bank supervisor: `sex` is the sex the file listed and `decision` is the supervisor's recommendation. The files given to the participants were identical, except that half of them indicated the candidate identified as male and the other half indicated the candidate identified as female.
+Each of the 48 rows is one personnel file, judged by one bank supervisor. The files given to the participants were identical, except that half of them indicated the candidate identified as male and the other half indicated the candidate identified as female.
 
 ### Exercise 2
 
@@ -223,7 +223,7 @@ Male files were promoted 87.5% of the time and female files 58.3%. Still, it is 
 
 ### Exercise 5
 
-Replace the code in that chunk so that it uses **infer** to calculate the difference in the proportion promoted, male minus female, with `promoted` as the outcome of interest. Store the result as `sex_obs` and print it. Render.
+Replace the code in that chunk so that it calculates the difference in the proportion promoted, male minus female. Store the result as `sex_obs` and print it. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -231,7 +231,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: sex-discrimination-case-study-5
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it uses infer to calculate the difference in the proportion promoted, male minus female, with promoted as the outcome of interest. Store the result as sex_obs and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates the difference in the proportion promoted, male minus female. Store the result as sex_obs and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -255,7 +255,7 @@ The gap is 0.292, or 29.2 percentage points, and this observed difference is wha
 
 ### Exercise 6
 
-If sex made no difference, the 35 promotions could have landed on any 35 files. Below `sex_obs`, replace the line that prints it with code that shuffles the decisions across the 48 files once, as if sex and decision were independent, and counts the shuffled files by `sex` and `decision`. Set a seed of 9 first, so that your shuffle can match ours. Render.
+If sex made no difference, the 35 promotions could have landed on any 35 files. Replace the line that prints `sex_obs` with code that shuffles the decisions across the 48 files once, using a seed of 9, and counts the shuffled files by `sex` and `decision`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -263,7 +263,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: sex-discrimination-case-study-6
 #| echo: false
 learnr2::question(
-  "If sex made no difference, the 35 promotions could have landed on any 35 files. Below sex_obs, replace the line that prints it with code that shuffles the decisions across the 48 files once, as if sex and decision were independent, and counts the shuffled files by sex and decision. Set a seed of 9 first, so that your shuffle can match ours. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "If sex made no difference, the 35 promotions could have landed on any 35 files. Replace the line that prints sex_obs with code that shuffles the decisions across the 48 files once, using a seed of 9, and counts the shuffled files by sex and decision. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -450,7 +450,7 @@ sex_null |>
 
 ###
 
-Now 24 of 1,000 shuffles reach 0.292, a proportion of 0.024, close to the chapter's 2 in 100. By reassigning the treatments many many times, we can compare the actual experiment to the sham experiment.
+Now 24 of 1,000 shuffles reach the observed difference, a proportion of 0.024. By reassigning the treatments many many times, we can compare the actual experiment to the sham experiment.
 
 ### Exercise 11
 
@@ -488,7 +488,7 @@ The histogram is centered near zero, and the observed 0.292 sits in its right ta
 
 ### Exercise 12
 
-Improve the histogram. Color the bars at or beyond the observed difference differently from the rest, make the vertical line dashed, show the x-axis as percentages, move the legend below the plot, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of supervisors, the number of shuffles, and the source. Give it a minimal theme. Render.
+Improve the histogram. Color the bars at or beyond the observed difference differently from the rest, and show the x-axis as percentages. Add a title, a subtitle that states the main finding, and a caption giving the number of supervisors, the number of shuffles, and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -496,7 +496,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: sex-discrimination-case-study-12
 #| echo: false
 learnr2::question(
-  "Improve the histogram. Color the bars at or beyond the observed difference differently from the rest, make the vertical line dashed, show the x-axis as percentages, move the legend below the plot, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of supervisors, the number of shuffles, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the histogram. Color the bars at or beyond the observed difference differently from the rest, and show the x-axis as percentages. Add a title, a subtitle that states the main finding, and a caption giving the number of supervisors, the number of shuffles, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -536,6 +536,31 @@ When we conduct formal studies, we reject a null position (the idea that the dat
 
 ### Exercise 13
 
+Describe what this graphic shows.
+
+```{r}
+#| label: sex-discrimination-case-study-13
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows the differences in promotion rates, male minus female, in 1,000 shuffled experiments, centered near zero. Only 2.4% of the shuffles reached the observed gap of 29.2 percentage points, marked by the dashed line.
+
+###
+
+This histogram is a *null distribution*: the differences we would expect to see if the null hypothesis were true. The observed difference is judged by where it falls in that distribution.
+
+### Exercise 14
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -545,7 +570,7 @@ Test the sex discrimination study
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: sex-discrimination-case-study-13
+#| label: sex-discrimination-case-study-14
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Test the sex discrimination study In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -595,7 +620,7 @@ opportunity_cost
 
 ###
 
-Each of the 150 rows is one student at a university in the southwestern United States, with the `group` the researchers assigned and the `decision` the student made. Every student read the same offer of a video for \$14.99, but the treatment group's option (B) added one sentence: "Keep the \$14.99 for other purchases."
+Each of the 150 rows is one student at a university in the southwestern United States. Every student read the same offer of a video for \$14.99, but the treatment group's option (B) added one sentence: "Keep the \$14.99 for other purchases."
 
 ### Exercise 2
 
@@ -691,7 +716,7 @@ opportunity_cost |>
 
 ### Exercise 5
 
-Replace the code in that chunk so that it uses **infer** to calculate the difference in the proportion who chose not to buy, treatment minus control. Store the result as `opp_obs` and print it. Render.
+Replace the code in that chunk so that it calculates the difference in the proportion who chose not to buy, treatment minus control. Store the result as `opp_obs` and print it. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -699,7 +724,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: opportunity-cost-case-study-5
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it uses infer to calculate the difference in the proportion who chose not to buy, treatment minus control. Store the result as opp_obs and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates the difference in the proportion who chose not to buy, treatment minus control. Store the result as opp_obs and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -719,11 +744,11 @@ opp_obs
 
 ###
 
-Without an explicit `order`, **infer** would subtract control minus treatment, report -0.200, and warn you. The null hypothesis: reminding students that they can save money for later purchases will not have any impact on students' spending decisions.
+Treatment minus control gives 0.200, and the reverse order would give -0.200. The null hypothesis: reminding students that they can save money for later purchases will not have any impact on students' spending decisions.
 
 ### Exercise 6
 
-Below `opp_obs`, replace the line that prints it with code that shuffles the decisions across the 150 students 1,000 times, calculates the difference, treatment minus control, for each shuffle, and stores the 1,000 differences as `opp_null`. Set the seed to 25, the one the chapter used, and print `opp_null`. Render.
+Replace the line that prints `opp_obs` with code that shuffles the decisions across the 150 students 1,000 times, using the chapter's seed of 25, and stores the 1,000 differences, treatment minus control, as `opp_null`. Print `opp_null`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -731,7 +756,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: opportunity-cost-case-study-6
 #| echo: false
 learnr2::question(
-  "Below opp_obs, replace the line that prints it with code that shuffles the decisions across the 150 students 1,000 times, calculates the difference, treatment minus control, for each shuffle, and stores the 1,000 differences as opp_null. Set the seed to 25, the one the chapter used, and print opp_null. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the line that prints opp_obs with code that shuffles the decisions across the 150 students 1,000 times, using the chapter's seed of 25, and stores the 1,000 differences, treatment minus control, as opp_null. Print opp_null. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -826,11 +851,11 @@ opp_null |>
 
 ###
 
-The differences average 0.005, near zero, and only 6 of 1,000 reach the observed difference. Compare against the stored `opp_obs`, not a typed `0.2`: R stores 34/75 minus 19/75 as 0.19999999999999996, so a typed `0.2` misses the two shuffles that match it exactly.
+The differences average 0.005, near zero, and only 6 of 1,000 reach the observed difference. Compare against the stored `opp_obs` rather than a typed 0.2, because the computer stores the observed difference as slightly less than 0.2.
 
 ### Exercise 9
 
-Replace the code in that chunk so that it uses **infer** to calculate the p-value: the proportion of shuffled differences in `opp_null` at least as large as `opp_obs`. Render.
+Replace the code in that chunk so that it calculates the p-value: the proportion of shuffled differences in `opp_null` at least as large as `opp_obs`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -838,7 +863,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: opportunity-cost-case-study-9
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it uses infer to calculate the p-value: the proportion of shuffled differences in opp_null at least as large as opp_obs. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates the p-value: the proportion of shuffled differences in opp_null at least as large as opp_obs. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -890,16 +915,41 @@ bind_rows(
 
 ###
 
-We say that the data provide *statistically discernible* evidence against the null hypothesis if the p-value is less than some predetermined threshold (e.g., 0.01, 0.05, 0.1). The sex discrimination result is discernible at a *discernibility level* of 0.05 but not at 0.01, so choose the level before looking at the data.
+We say that the data provide *statistically discernible* evidence against the null hypothesis if the p-value is less than some predetermined threshold, the *discernibility level*. The sex discrimination result is discernible at 0.05 but not at 0.01, so choose the level before looking at the data.
 
 ### Exercise 11
+
+In your own words, what is a p-value?
+
+```{r}
+#| label: opportunity-cost-case-study-11
+#| echo: false
+learnr2::question(
+  "In your own words, what is a p-value?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A p-value is the probability of observing data at least as favorable to the alternative hypothesis as ours, if the null hypothesis were true. The opportunity cost study's p-value is 0.006, below the usual 0.05 threshold.
+
+###
+
+If a jury finds a defendant *not guilty*, this does not necessarily mean the jury is confident in the person's innocence. The same holds for a test: *even if we fail to reject the null hypothesis, we do not accept the null hypothesis as truth*.
+
+### Exercise 12
 
 Replace the table with a histogram of the 1,000 shuffled differences in `opp_null`, with a vertical line at the observed difference in `opp_obs`. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: opportunity-cost-case-study-11
+#| label: opportunity-cost-case-study-12
 #| echo: false
 learnr2::question(
   "Replace the table with a histogram of the 1,000 shuffled differences in opp_null, with a vertical line at the observed difference in opp_obs. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -913,7 +963,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: opportunity-cost-case-study-11-answer
+#| label: opportunity-cost-case-study-12-answer
 #| echo: true
 #| fig-alt: "Histogram of the 1,000 shuffled differences, stat, from about -0.3 to 0.27, with a red vertical line at the observed difference of 0.2. The histogram is centered near zero, and only a few tiny bars reach the line or lie beyond it."
 opp_null |>
@@ -926,17 +976,17 @@ opp_null |>
 
 Under the null hypothesis (no treatment effect), we would observe a difference of at least +20% about 0.6% of the time.
 
-### Exercise 12
+### Exercise 13
 
-Improve the histogram as you did the first one. Color the bars at or beyond the observed difference differently from the rest, make the vertical line dashed, show the x-axis as percentages, move the legend below the plot, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of students, the number of shuffles, and the source. Give it a minimal theme. Render.
+Improve the histogram as you did the first one. Color the bars at or beyond the observed difference differently from the rest, and show the x-axis as percentages. Add a title, a subtitle that states the main finding, and a caption giving the number of students, the number of shuffles, and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: opportunity-cost-case-study-12
+#| label: opportunity-cost-case-study-13
 #| echo: false
 learnr2::question(
-  "Improve the histogram as you did the first one. Color the bars at or beyond the observed difference differently from the rest, make the vertical line dashed, show the x-axis as percentages, move the legend below the plot, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of students, the number of shuffles, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the histogram as you did the first one. Color the bars at or beyond the observed difference differently from the rest, and show the x-axis as percentages. Add a title, a subtitle that states the main finding, and a caption giving the number of students, the number of shuffles, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -947,7 +997,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: opportunity-cost-case-study-12-answer
+#| label: opportunity-cost-case-study-13-answer
 #| echo: true
 #| fig-alt: "Histogram of the number of shuffles at each difference in the proportion not buying the video, treatment minus control, in 1,000 shuffled experiments, with the bars at least as large as the observed gap, right of a dashed line at 20%, in blue and the rest in gray. With no effect of the reminder, only 6 of 1,000 shuffles reached the observed 20-point gap."
 opp_null |>
@@ -974,6 +1024,27 @@ opp_null |>
 
 We are able to make a causal statement for this study since the study is an experiment, although we do not know why the reminder induces a lower purchase rate.
 
+### Exercise 14
+
+Describe what this graphic shows.
+
+```{r}
+#| label: opportunity-cost-case-study-14
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows the differences in the proportion of students not buying the video, treatment minus control, in 1,000 shuffled experiments, centered near zero. Only 6 of the 1,000 shuffles reached the observed gap of 20 percentage points, marked by the dashed line.
+
 ###
 
 The alternative hypothesis is usually the reason the scientists set out to do the research in the first place. Both of your tests started from a null hypothesis of no effect and rejected it only because the data conflicted with it.
@@ -984,10 +1055,10 @@ This tutorial covered [Chapter 11: Hypothesis testing with randomization](https:
 
 We can summarize the randomization test procedure as follows:
 
--   **Frame the research question in terms of hypotheses.** Hypothesis tests are appropriate for research questions that can be summarized in two competing hypotheses. The null hypothesis $(H_0)$ usually represents a skeptical perspective or a perspective of no relationship between the variables. The alternative hypothesis $(H_A)$ usually represents a new view or the existence of a relationship between the variables.
--   **Collect data with an observational study or experiment.** If a research question can be formed into two hypotheses, we can collect data to run a hypothesis test. If the research question focuses on associations between variables but does not concern causation, we would use an observational study. If the research question seeks a causal connection between two or more variables, then an experiment should be used.
--   **Model the randomness that would occur if the null hypothesis was true.** In the examples above, the variability has been modeled as if the treatment (e.g., sexual identity, opportunity) allocation was independent of the outcome of the study. The computer generated null distribution is the result of many different randomizations and quantifies the variability that would be expected if the null hypothesis was true.
--   **Analyze the data.** Choose an analysis technique appropriate for the data and identify the p-value. So far, we have only seen one analysis technique: randomization. Throughout the rest of this textbook, we'll encounter several new methods suitable for many other contexts.
+-   **Frame the research question in terms of hypotheses.** The null hypothesis $(H_0)$ usually represents a skeptical perspective or a perspective of no relationship between the variables. The alternative hypothesis $(H_A)$ usually represents a new view or the existence of a relationship between the variables.
+-   **Collect data with an observational study or experiment.** If the research question focuses on associations between variables but does not concern causation, we would use an observational study. If the research question seeks a causal connection between two or more variables, then an experiment should be used.
+-   **Model the randomness that would occur if the null hypothesis was true.** The computer generated null distribution is the result of many different randomizations and quantifies the variability that would be expected if the null hypothesis was true.
+-   **Analyze the data.** Choose an analysis technique appropriate for the data and identify the p-value. So far, we have only seen one analysis technique: randomization.
 -   **Form a conclusion.** Using the p-value from the analysis, determine whether the data provide evidence against the null hypothesis. Also, be sure to write the conclusion in plain language so casual readers can understand the results.
 
 For the two experiments, read Rosen and Jerdee's "[Influence of Sex Role Stereotypes on Personnel Decisions](https://doi.org/10.1037/h0035834)" and Frederick and colleagues' "[Opportunity Cost Neglect](https://doi.org/10.1086/599764)." For the choice of threshold, watch the authors' short video "[Why 0.05?](https://www.openintro.org/book/stat/why05/)"
@@ -1041,10 +1112,6 @@ learnr2::question(
 ###
 
 Your answer should look like `https://your-github-username.github.io/hypothesis-testing/`.
-
-###
-
-If a jury finds a defendant *not guilty*, this does not necessarily mean the jury is confident in the person's innocence. The same holds for a test: *even if we fail to reject the null hypothesis, we do not accept the null hypothesis as truth*.
 
 ###
 

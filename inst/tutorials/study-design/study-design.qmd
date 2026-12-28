@@ -30,7 +30,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 2: Study design](https://openintrostat.github.io/ims/data-design.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the difference between a population and a sample, how simple random, stratified, and convenience samples behave, and what separates a randomized experiment from an observational study.
+This tutorial covers [Chapter 2: Study design](https://openintrostat.github.io/ims/data-design.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the difference between a population and a sample, how simple random, stratified, and convenience samples behave, and what separates a randomized experiment from an observational study. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -101,7 +101,7 @@ library(usdata)
 
 ## Sampling principles and strategies
 
-The first step in conducting research is to identify topics or questions that are to be investigated. Ours: what was the average salary of a Major League Baseball player in 2010? We have the whole population, so we can see how samples of it behave.
+The first step in conducting research is to identify topics or questions that are to be investigated. Ours is the average salary of a Major League Baseball player in 2010, and because we have the whole population, we can see how samples of it behave.
 
 ### Exercise 1
 
@@ -162,7 +162,7 @@ Source:
 
 ###
 
-Salaries are in thousands of dollars, so a value of `8500` means $8.5 million. The data came from a *USA Today* database in February 2011, after the 2010 season ended.
+Salaries are in thousands of dollars, so a value of `8500` means \$8.5 million. The data came from a *USA Today* database in February 2011, after the 2010 season ended.
 
 ### Exercise 3
 
@@ -220,7 +220,7 @@ mlb |>
 
 ###
 
-The mean salary of the whole population, about $3.28 million, is a *population parameter*, a number calculated or considered for calculation on the entire population. Usually we have only a sample, so we cannot compute it.
+The mean salary of the whole population, about \$3.28 million, is a *population parameter*, a number calculated or considered for calculation on the entire population. Usually we have only a sample, so we cannot compute it.
 
 ### Exercise 5
 
@@ -250,7 +250,7 @@ mlb |>
 
 ###
 
-The Yankees averaged $8.25 million per player and the Pirates $1.29 million. Some teams have a lot more money: the book says up to 4 times as much, but here it is more than 6 times.
+The Yankees averaged \$8.25 million per player, more than 6 times the Pirates' \$1.29 million. Some teams have a lot more money than others.
 
 ### Exercise 6
 
@@ -317,7 +317,7 @@ mlb_srs |>
 
 ###
 
-Our sample mean, about $3.29 million, is a *sample statistic*, a number calculated on a sample of data. It is close to the population parameter of $3.28 million, but a different sample would give a different number.
+Our sample mean, about \$3.29 million, is a *sample statistic*, a number calculated on a sample of data. It is close to the population parameter of \$3.28 million, but a different sample would give a different number.
 
 ### Exercise 8
 
@@ -415,7 +415,7 @@ mlb |>
 
 ###
 
-The table is sorted by team, so the first 120 rows hold only Arizona, Atlanta, Baltimore, Boston, and a few Cubs, and their mean is $4.35 million. This is a *convenience sample*, where individuals who are easily accessible are more likely to be included in the sample.
+The table is sorted by team, so the first 120 rows hold only five teams, and their mean is \$4.35 million. This is a *convenience sample*, where individuals who are easily accessible are more likely to be included in the sample.
 
 ![](images/fig-pop-to-sub-sample-graduates.png){fig-alt="A large circle contains many dots which indicate all the graduates, but some of the dots have been greyed out where others are dark dots from which the sample is taken. A smaller circle contains a few of the dots (i.e., graduates) which have been selected from the biased group of dark dots in the large circle."}
 
@@ -498,6 +498,31 @@ Stratified sampling is especially useful when the cases in each stratum are very
 
 ### Exercise 13
 
+Describe what this graphic shows.
+
+```{r}
+#| label: sampling-principles-and-strategies-13
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The bar chart shows the mean player salary for each of the 30 teams in 2010, with a dashed line at the overall mean. The Yankees paid about six times what the Pirates did, so team is a natural stratum.
+
+###
+
+A stratified sample of 4 players from each team includes every roster, rich or poor. A simple random sample can, by chance, take ten players from one team and one from another, as ours did.
+
+### Exercise 14
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -507,7 +532,7 @@ Sample baseball salaries
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: sampling-principles-and-strategies-13
+#| label: sampling-principles-and-strategies-14
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Sample baseball salaries In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -525,13 +550,13 @@ learnr2::question(
 
 ###
 
-In a *cluster sample*, we break up the population into many groups, called *clusters*, then sample a fixed number of clusters and include all observations from each of those clusters in the sample. A *multistage sample* is like a cluster sample, but rather than keeping all observations in each cluster, we would collect a random sample within each selected cluster.
+In a *cluster sample*, we break up the population into many groups, called *clusters*, then sample a few clusters and include all of their observations. A *multistage sample* instead draws a random sample within each selected cluster.
 
 ![](images/fig-cluster-multistage.png){fig-alt="In the top figure, dots are grouped into clusters, three clusters are selected, and every dot (i.e., all individuals) from each of the three clusters are sampled. In the bottom figure, dots are again grouped into clusters and three clusters are selected. However, random sampling is applied so that a random sample from each of the three selected clusters is taken."}
 
 ## Experiments and observational studies
 
-Studies where the researchers assign treatments to cases are called *experiments*. Studies where no treatment has been explicitly applied (or explicitly withheld) are called *observational studies*. This section looks at one of each, starting with the stent study from Hello Data.
+Studies where the researchers assign treatments to cases are called *experiments*. Studies where no treatment has been explicitly applied (or explicitly withheld) are called *observational studies*.
 
 ### Exercise 1
 
@@ -594,7 +619,7 @@ Within 30 days, 14.7% of the treatment group had a stroke, against 5.7% of the c
 
 ### Exercise 3
 
-The study also recorded outcomes a year after enrollment, in `stent365`. Replace the code in that chunk so that it stacks `stent30` and `stent365` into one tibble named `stent`, with a `time` column recording `"30 days"` or `"365 days"`, and then calculates the proportion who had a stroke for each combination of `time` and `group`, as you did in Hello Data. Render.
+Replace the code in that chunk so that it stacks `stent30` and `stent365`, the outcomes a year after enrollment, into one tibble named `stent`, and calculates the proportion who had a stroke for each time and `group`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -602,7 +627,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: experiments-and-observational-studies-3
 #| echo: false
 learnr2::question(
-  "The study also recorded outcomes a year after enrollment, in stent365. Replace the code in that chunk so that it stacks stent30 and stent365 into one tibble named stent, with a time column recording \"30 days\" or \"365 days\", and then calculates the proportion who had a stroke for each combination of time and group, as you did in Hello Data. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it stacks stent30 and stent365, the outcomes a year after enrollment, into one tibble named stent, and calculates the proportion who had a stroke for each time and group. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -622,7 +647,7 @@ stent |>
 
 ###
 
-The only way to blind this study would have been a *sham surgery*, where the patient does undergo surgery but does not receive the full treatment, though they will still get a placebo effect. A sham surgery tends to create additional risk, while withholding a treatment only maintains a person's risk.
+The only way to blind this study would have been a *sham surgery*, where the patient does undergo surgery but does not receive the full treatment. A sham surgery tends to create additional risk, while withholding a treatment only maintains a person's risk.
 
 ### Exercise 4
 
@@ -703,7 +728,7 @@ stent |>
 
 ###
 
-Making causal conclusions based on experiments is often reasonable, since we can randomly assign the explanatory variable(s), i.e., the treatments. Even so, randomized experiments do not ensure an unbiased perspective into the cause-and-effect relationship in all cases, and an unblinded surgery is one such case.
+Making causal conclusions based on experiments is often reasonable, since we can randomly assign the treatments. Even so, an unblinded experiment like this one can still give a biased view of cause and effect.
 
 ### Exercise 6
 
@@ -803,12 +828,37 @@ Metro counties have more multi-unit housing and lower homeownership, so `metro` 
 
 ### Exercise 9
 
+In your own words, what is a confounding variable?
+
+```{r}
+#| label: experiments-and-observational-studies-9
+#| echo: false
+learnr2::question(
+  "In your own words, what is a confounding variable?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A confounding variable is associated with both the explanatory and the response variable. Here `metro` goes with both more multi-unit housing and lower homeownership, as sun exposure goes with both sunscreen use and skin cancer.
+
+###
+
+Random assignment is the usual cure for confounding, because it makes the groups alike in every variable, measured or not. That is why the stent experiment can point to the stent, while the county data cannot point to a cause.
+
+### Exercise 10
+
 Replace the code in that chunk with the scatterplot of `homeownership` against `multi_unit` again, this time with points colored by `metro` and counties with unknown `metro` dropped. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: experiments-and-observational-studies-9
+#| label: experiments-and-observational-studies-10
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk with the scatterplot of homeownership against multi_unit again, this time with points colored by metro and counties with unknown metro dropped. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -822,7 +872,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: experiments-and-observational-studies-9-answer
+#| label: experiments-and-observational-studies-10-answer
 #| echo: true
 #| fig-alt: "Scatterplot of homeownership against multi_unit for each county, with faint points colored by metro, no or yes. Homeownership falls as multi_unit rises, and the metro points crowd the lower right while the non-metro points cluster at the upper left."
 county |>
@@ -835,14 +885,14 @@ county |>
 
 The metro counties crowd the lower right. Because a confounding variable is associated with both variables, it prevents the study from concluding that the explanatory variable caused the response variable.
 
-### Exercise 10
+### Exercise 11
 
 Improve the scatterplot. Add a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of counties. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: experiments-and-observational-studies-10
+#| label: experiments-and-observational-studies-11
 #| echo: false
 learnr2::question(
   "Improve the scatterplot. Add a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of counties. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -856,7 +906,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: experiments-and-observational-studies-10-answer
+#| label: experiments-and-observational-studies-11-answer
 #| echo: true
 #| fig-alt: "Scatterplot of homeownership rate (%) against housing units in multi-unit structures (%) for US counties, with faint points colored by metro area, no or yes. Metro counties have more apartments and less ownership, so density may explain the link."
 county |>
@@ -875,6 +925,27 @@ county |>
 ###
 
 One method to justify making causal conclusions from observational studies is to exhaust the search for confounding variables, but there is no guarantee that all confounding variables can be examined or measured. Density is one candidate, and there could be others.
+
+### Exercise 12
+
+Describe what this graphic shows.
+
+```{r}
+#| label: experiments-and-observational-studies-12
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The scatterplot shows homeownership against the share of multi-unit housing for 3,139 US counties, colored by metro status. Homeownership falls as multi-unit housing rises, and metro counties have more apartments and less ownership.
 
 ###
 
@@ -914,7 +985,7 @@ Your answer should look like `https://github.com/your-github-username/study-desi
 
 ###
 
-Your page has a population, a sample from it, an experiment, and an observational study. Both representative (ideally random) sampling and experiments (random assignment of treatments) are important for how statistical conclusions can be made on populations.
+Both representative (ideally random) sampling and experiments (random assignment of treatments) are important for how statistical conclusions can be made on populations.
 
 ### Exercise 2
 
@@ -939,10 +1010,6 @@ learnr2::question(
 ###
 
 Your answer should look like `https://your-github-username.github.io/study-design/`.
-
-###
-
-The stent patients could distinguish what treatment they received because a stent is a surgical procedure. There is no equivalent surgical placebo, so this study was not blind.
 
 ###
 

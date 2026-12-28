@@ -62,6 +62,10 @@ chunks there, so do not copy their structure.
 - **Help-page exercises:** each of the first three tutorials (Chapters 1 to 3) has
   exactly one, on the dataset whose help page teaches something, such as `?stent365`,
   which misstates when the outcomes were measured. Later tutorials have none.
+- **Voice questions:** every tutorial has three (`allow_audio = TRUE, allow_text =
+  FALSE, max_seconds = 45`), usually one after each topic's finished plot and one on a
+  recent knowledge drop. The Introduction tells students to open the tutorial in
+  Chrome or Edge.
 
 ## Departures from the guide
 

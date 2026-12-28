@@ -30,7 +30,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 17: Inference for comparing two proportions](https://openintrostat.github.io/ims/inference-two-props.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to compare two proportions with a randomization test and a bootstrap confidence interval, and then with the normal model, using the unpooled standard error for confidence intervals and the pooled proportion for hypothesis tests, in experiments on blood thinners after CPR, fish oil supplements, and mammograms.
+This tutorial covers [Chapter 17: Inference for comparing two proportions](https://openintrostat.github.io/ims/inference-two-props.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to compare two proportions by simulation and with the normal model, in experiments on blood thinners after CPR, fish oil supplements, and mammograms. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -68,7 +68,7 @@ analysis_files
 
 ###
 
-We look at the inferential analysis in three different ways: using a randomization test, applying bootstrapping for interval estimates, and, if we verify that the point estimate can be modeled using a normal distribution, we compute the estimate's standard error, and we apply the mathematical framework. All three compare the proportions of two groups.
+The chapter compares the proportions of two groups in three ways: a randomization test, a bootstrap interval, and, when its conditions are met, the normal model.
 
 ### Exercise 2
 
@@ -101,7 +101,7 @@ library(infer)
 
 ## Randomization and bootstrapping
 
-Each patient was randomly assigned to either receive a blood thinner (treatment group) or not receive a blood thinner (control group). This section tests whether the blood thinner made a difference by shuffling, then estimates how big the difference might be by bootstrapping.
+Each patient in the `cpr` study was randomly assigned to either receive a blood thinner (treatment group) or not receive a blood thinner (control group).
 
 ### Exercise 1
 
@@ -192,7 +192,7 @@ Survival was 0.35 with a blood thinner and 0.22 without, a gap of 0.13. Based on
 
 ### Exercise 4
 
-Replace the code in that chunk so that it uses **infer** to calculate the observed difference in the proportion who survived, treatment minus control. Store the result as `cpr_obs` and print it. Render.
+Replace the code in that chunk so that it calculates `cpr_obs`, the observed difference in the proportion who survived, treatment minus control, and prints it. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -200,7 +200,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrapping-4
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it uses infer to calculate the observed difference in the proportion who survived, treatment minus control. Store the result as cpr_obs and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates cpr_obs, the observed difference in the proportion who survived, treatment minus control, and prints it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -224,7 +224,7 @@ The difference of two sample proportions is the *point estimate* of the differen
 
 ### Exercise 5
 
-Replace the line that prints `cpr_obs` with code that creates `cpr_null`, the differences in survival proportions from 1,000 shuffles of the `group` labels, assuming blood thinners have no effect on survival. Set a seed of 47 first, the seed the chapter used. Then calculate how many of the shuffled differences are at least as large as `cpr_obs`, and what proportion of the 1,000 that is. Render.
+Replace the line that prints `cpr_obs` with code that sets a seed of 47 and creates `cpr_null`, the differences from 1,000 shuffles of the `group` labels. Then calculate how many shuffled differences are at least as large as `cpr_obs`, and what proportion that is. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -232,7 +232,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrapping-5
 #| echo: false
 learnr2::question(
-  "Replace the line that prints cpr_obs with code that creates cpr_null, the differences in survival proportions from 1,000 shuffles of the group labels, assuming blood thinners have no effect on survival. Set a seed of 47 first, the seed the chapter used. Then calculate how many of the shuffled differences are at least as large as cpr_obs, and what proportion of the 1,000 that is. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the line that prints cpr_obs with code that sets a seed of 47 and creates cpr_null, the differences from 1,000 shuffles of the group labels. Then calculate how many shuffled differences are at least as large as cpr_obs, and what proportion that is. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -261,7 +261,7 @@ We simulated the differences assuming that the independence model was true, that
 
 ### Exercise 6
 
-Replace the code that calculates the proportion with **infer**'s own tool for the p-value. The alternative hypothesis is that blood thinners increase survival. Render.
+Replace the code that calculates the proportion with code that calculates the p-value directly. The alternative hypothesis is that blood thinners increase survival. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -269,7 +269,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrapping-6
 #| echo: false
 learnr2::question(
-  "Replace the code that calculates the proportion with infer's own tool for the p-value. The alternative hypothesis is that blood thinners increase survival. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code that calculates the proportion with code that calculates the p-value directly. The alternative hypothesis is that blood thinners increase survival. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -286,7 +286,7 @@ cpr_null |>
 
 ###
 
-Our p-value is 0.135, close to the chapter's 12%, so this is not a very rare event. This does not mean that we have proved that blood thinners are not effective, it just means that this study does not provide convincing evidence that they are effective in this setting.
+Our p-value is 0.135, close to the chapter's 12%, so this is not a very rare event. It does not prove that blood thinners are not effective, only that this study does not provide convincing evidence that they are.
 
 ### Exercise 7
 
@@ -389,7 +389,7 @@ The bootstrap 5 percentile proportion is -0.032 and the 95 percentile is 0.284, 
 
 ### Exercise 10
 
-Replace the confidence interval code with code that calculates the standard deviation of the 1,000 bootstrap differences, which estimates the standard error, and a 95% interval that runs from two standard errors below `cpr_obs` to two standard errors above it. Render.
+Replace the confidence interval code with code that calculates the bootstrap standard error and an interval reaching two standard errors on each side of `cpr_obs`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -397,7 +397,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrapping-10
 #| echo: false
 learnr2::question(
-  "Replace the confidence interval code with code that calculates the standard deviation of the 1,000 bootstrap differences, which estimates the standard error, and a 95% interval that runs from two standard errors below cpr_obs to two standard errors above it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the confidence interval code with code that calculates the bootstrap standard error and an interval reaching two standard errors on each side of cpr_obs. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -501,6 +501,31 @@ Statistical inference is built on evaluating how likely such differences are to 
 
 ### Exercise 13
 
+Describe what this graphic shows.
+
+```{r}
+#| label: randomization-and-bootstrapping-13
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The top panel shows 1,000 shuffled differences centered on 0, and the bottom panel shows 1,000 bootstrap differences centered on the observed gap of 13 points. Chance often gives a gap that large, and the 90% interval, -3 to 28 points, includes 0.
+
+###
+
+A randomization test asks whether chance alone could explain a difference, and a bootstrap interval estimates how large the difference might be. Here both say that this study gives little evidence about blood thinners.
+
+### Exercise 14
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -510,7 +535,7 @@ Shuffle and bootstrap the CPR study
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: randomization-and-bootstrapping-13
+#| label: randomization-and-bootstrapping-14
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Shuffle and bootstrap the CPR study In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -534,7 +559,7 @@ If we are making 95% intervals, then about 5% of the intervals we create over ou
 
 ## Mathematical model
 
-The difference of two sample proportions can be modeled using a normal distribution when certain conditions are met. This section checks those conditions, builds confidence intervals for the CPR and fish oil studies, and tests the mammogram study with the pooled proportion, checking the formulas against simulation.
+The difference of two sample proportions can be modeled using a normal distribution when certain conditions are met.
 
 ### Exercise 1
 
@@ -570,7 +595,7 @@ First, we require a broader independence condition, and secondly, the success-fa
 
 ### Exercise 2
 
-Replace the code in that chunk so that it calculates, in a single row, the difference in survival proportions, treatment minus control, and its standard error from the formula that uses each group's sample proportion and size. Render.
+Replace the code in that chunk so that it calculates the difference in survival proportions, treatment minus control, and its standard error from the formula. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -578,7 +603,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-2
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it calculates, in a single row, the difference in survival proportions, treatment minus control, and its standard error from the formula that uses each group's sample proportion and size. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates the difference in survival proportions, treatment minus control, and its standard error from the formula. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -603,7 +628,7 @@ The formula gives a standard error of 0.0955, close to the 0.098 from the bootst
 
 ### Exercise 3
 
-Add the z-star value for a 90% confidence interval from the normal distribution, and the lower and upper ends of that interval. Render.
+Add the lower and upper ends of a 90% confidence interval from the normal model. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -611,7 +636,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-3
 #| echo: false
 learnr2::question(
-  "Add the z-star value for a 90% confidence interval from the normal distribution, and the lower and upper ends of that interval. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add the lower and upper ends of a 90% confidence interval from the normal model. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -698,7 +723,7 @@ Heart attacks struck 145 of the fish oil group, 1.12%, and 200 of the placebo gr
 
 ### Exercise 6
 
-Add code that calculates, in a single row, the difference in heart attack proportions, fish oil minus placebo, its standard error from the formula, and a 95% confidence interval using 1.96 standard errors. Render.
+Add code that calculates the difference in heart attack proportions, fish oil minus placebo, and a 95% confidence interval from the normal model. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -706,7 +731,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-6
 #| echo: false
 learnr2::question(
-  "Add code that calculates, in a single row, the difference in heart attack proportions, fish oil minus placebo, its standard error from the formula, and a 95% confidence interval using 1.96 standard errors. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add code that calculates the difference in heart attack proportions, fish oil minus placebo, and a 95% confidence interval from the normal model. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -729,7 +754,7 @@ fish_oil_18$myocardioal_infarction |>
 
 ###
 
-We are 95% confident that fish oils decreases heart attacks by 0.15 to 0.71 percentage points (off of a baseline of about 1.55%) over a 5-year period for subjects who are similar to those in the study. Our interval, -0.70 to -0.15 points, differs slightly because the chapter rounded the proportions first.
+We are 95% confident that fish oils decrease heart attacks by 0.15 to 0.70 percentage points over a 5-year period, off a baseline of about 1.55%, for subjects similar to those in the study.
 
 ### Exercise 7
 
@@ -793,7 +818,7 @@ Breast cancer killed 500 of the 44,925 women screened by mammogram and 505 of th
 
 ### Exercise 9
 
-Add the pooled proportion, the deaths in the whole study divided by its participants, and the number of deaths and of survivors we would expect in each group if both groups died at that pooled rate. Render.
+Add the pooled proportion, and the number of deaths and of survivors we would expect in each group if both groups died at that pooled rate. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -801,7 +826,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-9
 #| echo: false
 learnr2::question(
-  "Add the pooled proportion, the deaths in the whole study divided by its participants, and the number of deaths and of survivors we would expect in each group if both groups died at that pooled rate. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add the pooled proportion, and the number of deaths and of survivors we would expect in each group if both groups died at that pooled rate. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -828,15 +853,40 @@ When the null hypothesis is that the proportions are equal, use the *pooled prop
 
 ### Exercise 10
 
-Simulate first. Replace the code in that chunk with code that creates `mammo_obs`, the observed difference in the proportion who died from breast cancer, mammogram minus control, and `mammo_null`, the differences from 1,000 shuffles of the `treatment` labels, assuming mammograms have no effect. Set a seed first. Then calculate the two-sided p-value. Render. The shuffling takes a few seconds.
-
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In your own words, when do you use the pooled proportion?
 
 ```{r}
 #| label: mathematical-model-10
 #| echo: false
 learnr2::question(
-  "Simulate first. Replace the code in that chunk with code that creates mammo_obs, the observed difference in the proportion who died from breast cancer, mammogram minus control, and mammo_null, the differences from 1,000 shuffles of the treatment labels, assuming mammograms have no effect. Set a seed first. Then calculate the two-sided p-value. Render. The shuffling takes a few seconds. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "In your own words, when do you use the pooled proportion?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+You use the pooled proportion when the null hypothesis is that the two proportions are equal. It checks the success-failure condition and estimates the standard error for the test.
+
+###
+
+A confidence interval does not assume that the two proportions are equal. So its standard error uses each group's own sample proportion, not the pooled one.
+
+### Exercise 11
+
+Simulate first. Replace the code in that chunk with code that sets a seed and creates `mammo_obs`, the observed difference in the proportion who died, mammogram minus control, and `mammo_null`, from 1,000 shuffles of the `treatment` labels. Then calculate the two-sided p-value. Render. The shuffling takes a few seconds.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: mathematical-model-11
+#| echo: false
+learnr2::question(
+  "Simulate first. Replace the code in that chunk with code that sets a seed and creates mammo_obs, the observed difference in the proportion who died, mammogram minus control, and mammo_null, from 1,000 shuffles of the treatment labels. Then calculate the two-sided p-value. Render. The shuffling takes a few seconds. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -845,7 +895,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-10-answer
+#| label: mathematical-model-11-answer
 #| echo: true
 mammo_obs <- mammogram |>
   specify(breast_cancer_death ~ treatment, success = "yes") |>
@@ -866,17 +916,17 @@ mammo_null |>
 
 The observed difference is -0.00012, about one death per 10,000 women, and our p-value is 0.862. The alternative is two-sided because if mammograms are not as effective as regular breast cancer exams, we would expect to see an increase in breast cancer deaths in the mammogram group.
 
-### Exercise 11
+### Exercise 12
 
-Now the formula. Start a new chunk that calculates, in a single row from `mammogram`, the difference in breast cancer death proportions, mammogram minus control, the pooled proportion, the standard error using the pooled proportion, the Z score of the difference, and the two-sided p-value from the standard normal distribution. Render.
+Now the formula. Start a new chunk that tests the difference in breast cancer death proportions in `mammogram`, mammogram minus control, with the normal model and the pooled proportion, showing the Z score and the two-sided p-value. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: mathematical-model-11
+#| label: mathematical-model-12
 #| echo: false
 learnr2::question(
-  "Now the formula. Start a new chunk that calculates, in a single row from mammogram, the difference in breast cancer death proportions, mammogram minus control, the pooled proportion, the standard error using the pooled proportion, the Z score of the difference, and the two-sided p-value from the standard normal distribution. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Now the formula. Start a new chunk that tests the difference in breast cancer death proportions in mammogram, mammogram minus control, with the normal model and the pooled proportion, showing the Z score and the two-sided p-value. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -885,7 +935,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-11-answer
+#| label: mathematical-model-12-answer
 #| echo: true
 mammogram |>
   summarize(n = n(),
@@ -903,17 +953,17 @@ mammogram |>
 
 The *Z score* is a ratio of how the two sample proportions differ as compared to the expected variability of difference between the proportions. Our Z of -0.164 gives a p-value of 0.870, close to the simulation's 0.862.
 
-### Exercise 12
+### Exercise 13
 
-Replace the code in that chunk with a histogram of the shuffled differences in `mammo_null`, on a density scale, with the normal curve that the null hypothesis implies drawn over it, centered at zero with the pooled standard error, and a dashed line at `mammo_obs`. Render.
+Replace the code in that chunk with a density histogram of the shuffled differences in `mammo_null`, with the null hypothesis's normal curve drawn over it and a dashed line at `mammo_obs`. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: mathematical-model-12
+#| label: mathematical-model-13
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a histogram of the shuffled differences in mammo_null, on a density scale, with the normal curve that the null hypothesis implies drawn over it, centered at zero with the pooled standard error, and a dashed line at mammo_obs. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk with a density histogram of the shuffled differences in mammo_null, with the null hypothesis's normal curve drawn over it and a dashed line at mammo_obs. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -924,7 +974,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-12-answer
+#| label: mathematical-model-13-answer
 #| echo: true
 #| fig-alt: "Density histogram of 1,000 shuffled differences in breast cancer death rates (stat), with a normal curve centered at 0 and a dashed vertical line at the observed difference. The normal curve traces the shuffled differences closely, and the observed difference sits almost exactly in the middle."
 mammo_null |>
@@ -942,14 +992,14 @@ mammo_null |>
 
 The normal curve traces the shuffled differences closely, and the observed difference sits almost exactly in the middle. The standard deviation of our 1,000 shuffles matches the pooled standard error, 0.00070.
 
-### Exercise 13
+### Exercise 14
 
 Improve the plot. Shade the bars at least as far from zero as the observed difference, in either direction, in a different color, show the x-axis as percentage points, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of participants, the number of shuffles, and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: mathematical-model-13
+#| label: mathematical-model-14
 #| echo: false
 learnr2::question(
   "Improve the plot. Shade the bars at least as far from zero as the observed difference, in either direction, in a different color, show the x-axis as percentage points, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of participants, the number of shuffles, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -963,7 +1013,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-13-answer
+#| label: mathematical-model-14-answer
 #| echo: true
 #| fig-alt: "Density histogram of 1,000 shuffled differences in breast cancer death rates, mammogram minus control, in percentage points, with a normal curve and a dashed line at the observed difference, and the shuffles at least as extreme as the observed gap in blue. Shuffles and the normal curve agree: the observed gap is ordinary (p near 0.87), so nearly every bar is blue except a thin gray band at 0."
 mammo_null |>
@@ -991,13 +1041,34 @@ mammo_null |>
 
 We do not observe benefits or harm from mammograms relative to a regular breast exam. If mammograms are helpful or harmful, the data suggest the effect isn't very large.
 
+### Exercise 15
+
+Describe what this graphic shows.
+
+```{r}
+#| label: mathematical-model-15
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The histogram shows 1,000 shuffled differences in breast cancer death rates, with the normal curve tracing them closely. The observed difference sits near the middle, so the gap is ordinary, with a p-value near 0.87.
+
 ###
 
 The study's authors also found that mammograms led to over-diagnosis of breast cancer, which means some breast cancers were found (or thought to be found) but that these cancers would not cause symptoms during patients' lifetimes. These considerations highlight the complexity around medical care and treatment recommendations.
 
 ## Summary
 
-This tutorial covered [Chapter 17: Inference for comparing two proportions](https://openintrostat.github.io/ims/inference-two-props.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to compare two proportions with a randomization test and a bootstrap confidence interval, and then with the normal model, using the unpooled standard error for confidence intervals and the pooled proportion for hypothesis tests, in experiments on blood thinners after CPR, fish oil supplements, and mammograms.
+This tutorial covered [Chapter 17: Inference for comparing two proportions](https://openintrostat.github.io/ims/inference-two-props.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to compare two proportions by simulation and with the normal model, in experiments on blood thinners after CPR, fish oil supplements, and mammograms.
 
 When the parameter of interest is the difference in population proportions across two groups, randomization tests, bootstrapping, and mathematical modeling can be applied. For confidence intervals, bootstrapping from each group separately will provide a sampling distribution for the difference in sample proportions; the mathematical model shows a similar distributional shape as long as the sample size is large enough to fulfill the success-failure conditions and so that the data are representative of the entire population. Keep in mind that some datasets will produce a confidence interval which does not capture the true parameter, this is the nature of variability! Over your lifetime, about 95% of the confidence intervals you create will capture the parameter of interest, and about 5% won't. For hypothesis testing, repeated randomization of the explanatory variable creates a null distribution of differences in sample proportions that could have occurred under the null hypothesis. Randomization and the mathematical model will have similar null distributions, as long as the sample size is large enough to fulfill the success-failure conditions.
 
@@ -1027,7 +1098,7 @@ Your answer should look like `https://github.com/your-github-username/comparing-
 
 ###
 
-Your file holds the CPR study's shuffles and resamples, and the mammogram study's shuffles drawn against the normal model.
+Experts and medical boards who study medical treatments use considerations like cost, harm, and over-diagnosis to provide their best recommendation based on the current evidence. A p-value or an interval is one input to such a recommendation.
 
 ### Exercise 2
 
@@ -1056,10 +1127,6 @@ Your answer should look like `https://your-github-username.github.io/comparing-t
 ###
 
 Large sample sizes lead to smaller standard errors for a difference in proportions. The CPR study's 90 patients gave a standard error of 0.096, and the mammogram study's 89,835 women gave 0.0007.
-
-###
-
-Experts and medical boards who study medical treatments use considerations like cost, harm, and over-diagnosis to provide their best recommendation based on the current evidence. A p-value or an interval is one input to such a recommendation.
 
 ## Your Answers
 

@@ -36,7 +36,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 24: Inference for linear regression with a single predictor](https://openintrostat.github.io/ims/inf-model-slr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to test whether a slope differs from zero by shuffling, to estimate a slope with a bootstrap interval, to read the same test and interval from regression output with the t-distribution, and to check the conditions that output depends on, using data on births, midterm elections, and college financial aid.
+This tutorial covers [Chapter 24: Inference for linear regression with a single predictor](https://openintrostat.github.io/ims/inf-model-slr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to test whether a slope differs from zero by shuffling, to estimate a slope with a bootstrap interval, to read the same test and interval from regression output with the t-distribution, and to check the conditions that output depends on, using data on births, midterm elections, and college financial aid. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -74,7 +74,7 @@ analysis_files
 
 ###
 
-In particular, we will use the least squares regression line to test whether there is a relationship between two continuous variables. Additionally, we will build confidence intervals which quantify the slope of the linear regression line.
+The slope of a least squares line is a statistic, so it varies from sample to sample like a mean or a proportion. Inference for regression asks whether the population slope could be zero and how large it plausibly is.
 
 ### Exercise 2
 
@@ -111,8 +111,6 @@ library(broom)
 As with any numerical characteristic which describes a subset of the population, the estimated slope of a sample will vary from sample to sample. In the chapter's made-up population of sandwich stores, each random sample of 20 stores gives a different line, scattered around the population line in red.
 
 ![](images/fig-slopes.png){fig-alt="An x-y coordinate system with least squares regression lines from many random samples of size 20 (no points are plotted). The lines vary around the true population line. On the x-axis is advertising amount; on the y-axis is revenue."}
-
-This section measures that variation in 100 births in two ways: by shuffling, to test whether there is any relationship, and by resampling, to estimate how large it is.
 
 ### Exercise 1
 
@@ -169,7 +167,7 @@ births14 |>
 
 ###
 
-Father's age, `fage`, is missing for 114 births, `visits` for 56, `gained` for 42, and `habit` for 19. The three variables this chapter uses, `weight`, `weeks`, and `mage`, have no missing values.
+Father's age, `fage`, is missing for 114 births, the most of any column. The three variables this chapter uses, `weight`, `weeks`, and `mage`, have no missing values.
 
 ### Exercise 3
 
@@ -203,7 +201,7 @@ Dropping incomplete rows leaves 794 births and throws away 206, mostly for a mis
 
 ### Exercise 4
 
-Replace the code in that chunk so that it creates `births14_100` as the chapter does: drop the rows with any missing value, then take a random sample of 100 of the births that remain. Set a seed of 47 first, the one the chapter used. Print `births14_100`. Render.
+Change the code so that it creates `births14_100`, a random sample of 100 of the complete rows, as the chapter does. Set a seed of 47 first. Print `births14_100`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -211,7 +209,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrapping-for-the-slope-4
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it creates births14_100 as the chapter does: drop the rows with any missing value, then take a random sample of 100 of the births that remain. Set a seed of 47 first, the one the chapter used. Print births14_100. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Change the code so that it creates births14_100, a random sample of 100 of the complete rows, as the chapter does. Set a seed of 47 first. Print births14_100. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -230,7 +228,7 @@ births14_100 <- births14 |>
 births14_100
 ```
 
-If your first rows differ from ours, replace your code with ours, since the rest of this section depends on these 100 births.
+The rest of this section uses this object. If your numbers differ from ours, replace your code with ours.
 
 ###
 
@@ -268,11 +266,11 @@ births14_100 |>
 
 ###
 
-Most births fall between 36 and 42 weeks, while a few very early ones, like a 2-pound baby born at 25 weeks, sit alone at the lower left. In the linear model setting, we might hope to have a linear relationship between `weeks` and `weight` in settings where `weeks` gestation is known and `weight` of baby needs to be predicted.
+Most births fall between 36 and 42 weeks, and a few very early ones sit alone at the lower left. The line rises, so longer pregnancies go with heavier babies.
 
 ### Exercise 6
 
-Replace the code in that chunk with a linear model predicting `weight` from `weeks`, using `births14_100`. Show only the term and the estimate for each coefficient. Render.
+Replace the code in that chunk with a linear model predicting `weight` from `weeks`, using `births14_100`. Show just the intercept and slope estimates. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -280,7 +278,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrapping-for-the-slope-6
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a linear model predicting weight from weeks, using births14_100. Show only the term and the estimate for each coefficient. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with a linear model predicting weight from weeks, using births14_100. Show just the intercept and slope estimates. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -298,11 +296,11 @@ lm(weight ~ weeks, data = births14_100) |>
 
 ###
 
-Each extra week of gestation goes with 0.335 more pounds of baby, on average. The null hypothesis is $H_0: \beta_1 = 0$, there is no linear relationship between `weight` and `weeks`, and the alternative is $H_A: \beta_1 \ne 0$, there is some linear relationship between `weight` and `weeks`.
+Each extra week of gestation goes with 0.335 more pounds of baby, on average. The null hypothesis, $H_0: \beta_1 = 0$, says that there is no linear relationship between `weight` and `weeks` in the population.
 
 ### Exercise 7
 
-Replace the code in that chunk so that it shuffles `weight` across the 100 births once, as if weight and weeks were unrelated, and calculates the slope of the least squares line for the shuffled data. Set a seed of 24 first. Render.
+Change the code so that it shuffles `weight` once across the 100 births, as if weight and weeks were unrelated, and calculates the slope for the shuffled data. Set a seed of 24 first. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -310,7 +308,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrapping-for-the-slope-7
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it shuffles weight across the 100 births once, as if weight and weeks were unrelated, and calculates the slope of the least squares line for the shuffled data. Set a seed of 24 first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Change the code so that it shuffles weight once across the 100 births, as if weight and weeks were unrelated, and calculates the slope for the shuffled data. Set a seed of 24 first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -335,7 +333,7 @@ Our shuffled slope is -0.027, nowhere near 0.335. Each `weight` value is randoml
 
 ### Exercise 8
 
-Change the code so that it shuffles `weight` 1,000 times, calculating the slope for each shuffle, and stores the 1,000 slopes as `weeks_null`. Keep the seed of 24. Below that, show the smallest and the largest of the 1,000 slopes. Render.
+Change the code so that it stores the slopes from 1,000 shuffles as `weeks_null`, keeping the seed of 24. Show the smallest and largest of those slopes. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -343,7 +341,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrapping-for-the-slope-8
 #| echo: false
 learnr2::question(
-  "Change the code so that it shuffles weight 1,000 times, calculating the slope for each shuffle, and stores the 1,000 slopes as weeks_null. Keep the seed of 24. Below that, show the smallest and the largest of the 1,000 slopes. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Change the code so that it stores the slopes from 1,000 shuffles as weeks_null, keeping the seed of 24. Show the smallest and largest of those slopes. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -367,11 +365,11 @@ weeks_null |>
 
 ###
 
-Our 1,000 shuffled slopes run from -0.178 to 0.200. If indeed there were no linear relationship between `weight` and `weeks`, the natural variability of the slopes would produce estimates between approximately -0.15 and +0.15.
+Our 1,000 shuffled slopes run from -0.178 to 0.200. That is the range chance alone produces when there is no relationship between `weight` and `weeks`.
 
 ### Exercise 9
 
-Replace the smallest and largest slopes with the number of shuffled slopes at least as far from zero as the observed slope, 0.335, and the proportion of the 1,000 that number is. Render.
+Instead of the smallest and largest, show how many shuffled slopes are at least as far from zero as the observed 0.335, and what proportion of the 1,000 that is. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -379,7 +377,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrapping-for-the-slope-9
 #| echo: false
 learnr2::question(
-  "Replace the smallest and largest slopes with the number of shuffled slopes at least as far from zero as the observed slope, 0.335, and the proportion of the 1,000 that number is. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Instead of the smallest and largest, show how many shuffled slopes are at least as far from zero as the observed 0.335, and what proportion of the 1,000 that is. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -404,11 +402,11 @@ weeks_null |>
 
 ###
 
-None of the 1,000 shuffles came near 0.335, so the p-value is below 1 in 1,000 and we reject the null hypothesis. Therefore, we believe that the slope observed on the original data is not just due to natural variability and indeed, there is a linear relationship between `weight` of baby and `weeks` gestation for births in the US.
+None of the 1,000 shuffles came near 0.335, so the p-value is below 1 in 1,000 and we reject the null hypothesis. There is a linear relationship between `weight` of baby and `weeks` gestation for births in the US.
 
 ### Exercise 10
 
-Replace the code in that chunk with a linear model predicting `weight` from `mage`, the mother's age, using `births14_100`. Show only the term and the estimate for each coefficient. Render.
+Replace the code in that chunk with a linear model predicting `weight` from `mage`, the mother's age, using `births14_100`. Show just the intercept and slope estimates. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -416,7 +414,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrapping-for-the-slope-10
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a linear model predicting weight from mage, the mother's age, using births14_100. Show only the term and the estimate for each coefficient. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with a linear model predicting weight from mage, the mother's age, using births14_100. Show just the intercept and slope estimates. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -438,7 +436,7 @@ The observed slope is 0.036 pounds of baby per year of the mother's age. The rel
 
 ### Exercise 11
 
-Replace the code in that chunk so that it resamples the 100 births with replacement 1,000 times, calculates the slope of `weight` on `mage` for each resample, and stores the 1,000 slopes as `mage_boot`. Set a seed of 24 first. Print `mage_boot`. Render.
+Replace the code in that chunk so that it resamples the 100 births with replacement 1,000 times and stores the slope of `weight` on `mage` from each resample as `mage_boot`. Set a seed of 24 first. Print `mage_boot`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -446,7 +444,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrapping-for-the-slope-11
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it resamples the 100 births with replacement 1,000 times, calculates the slope of weight on mage for each resample, and stores the 1,000 slopes as mage_boot. Set a seed of 24 first. Print mage_boot. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it resamples the 100 births with replacement 1,000 times and stores the slope of weight on mage from each resample as mage_boot. Set a seed of 24 first. Print mage_boot. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -598,9 +596,34 @@ mage_boot |>
 
 ###
 
-We are 95% confident that for the model describing the population of births, predicting weight of baby from mother's age, a one unit increase in `mage` (in years) is associated with an increase in predicted average baby `weight` of between -0.01 and 0.081 pounds. Our interval, -0.004 to 0.073, tells the same story.
+We are 95% confident that each extra year of the mother's age goes with a change in average baby `weight` of between -0.004 and 0.073 pounds. The interval includes zero, so there might be no relationship at all.
 
 ### Exercise 15
+
+Describe what this graphic shows.
+
+```{r}
+#| label: randomization-and-bootstrapping-for-the-slope-15
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The histogram shows 1,000 bootstrapped slopes of baby weight on mother's age, centered near 0.04. The 95% interval runs from -0.004 to 0.073 pounds per year and includes zero, so the slope might be null.
+
+###
+
+Compare this with `weeks`, whose observed slope of 0.335 was far beyond every shuffled slope. Mother's age has a much weaker relationship with birth weight than weeks of gestation.
+
+### Exercise 16
 
 Commit `analysis.qmd` with the message below, and push.
 
@@ -611,7 +634,7 @@ Simulate slopes for births
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: randomization-and-bootstrapping-for-the-slope-15
+#| label: randomization-and-bootstrapping-for-the-slope-16
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Simulate slopes for births In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -629,11 +652,11 @@ learnr2::question(
 
 ###
 
-The randomization test asks whether the slope could be zero, and the bootstrap asks what values it could plausibly take. We can use bootstrapping to estimate the sampling distribution of the statistic of interest (here, the slope) without the null assumption of no relationship (which was the condition in the randomization test).
+The randomization test asks whether the slope could be zero, and the bootstrap asks what values it could plausibly take. The bootstrap estimates the sampling distribution of the slope without assuming that there is no relationship.
 
 ## The mathematical model and its conditions
 
-When certain technical conditions apply, it is convenient to use mathematical approximations to test and estimate the slope parameter. This section reads the test and the interval for a slope from regression output, checks each against a simulation, and then checks the conditions.
+When certain technical conditions apply, it is convenient to use mathematical approximations to test and estimate the slope parameter.
 
 ### Exercise 1
 
@@ -720,11 +743,11 @@ lm(house_change ~ unemp,
 
 ###
 
-The line is -7.36 - 0.890 × `unemp`, the chapter's own. The row labeled `unemp` includes all relevant information about the slope estimate (i.e., the coefficient of the unemployment variable, the related SE, the T statistic, and the corresponding p-value).
+The line is -7.36 - 0.890 × `unemp`, the chapter's own. The `unemp` row holds everything about the slope: its estimate, standard error, T statistic, and p-value.
 
 ### Exercise 4
 
-Keep only the `unemp` row, and add a column that divides the estimate by its standard error. Render.
+Keep only the `unemp` row, and add a column that computes the T score by hand from the estimate and its standard error. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -732,7 +755,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: the-mathematical-model-and-its-conditions-4
 #| echo: false
 learnr2::question(
-  "Keep only the unemp row, and add a column that divides the estimate by its standard error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Keep only the unemp row, and add a column that computes the T score by hand from the estimate and its standard error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -785,11 +808,11 @@ lm(house_change ~ unemp,
 
 ###
 
-The p-value by hand, 0.296, matches the software's. The data do not provide convincing evidence that a higher unemployment rate has any correspondence with smaller or larger losses for the President's party in the House of Representatives in midterm elections.
+The p-value by hand, 0.296, matches the software's. The data do not provide convincing evidence that a higher unemployment rate goes with larger or smaller losses for the President's party in midterm elections.
 
 ### Exercise 6
 
-Check the mathematical model against a simulation. Replace the code in that chunk with a randomization test of the same slope: shuffle `house_change` 1,000 times across the 29 elections, calculate the slope for each shuffle, and find the two-sided p-value for the observed slope of -0.890. Set a seed of 24 first. Render.
+Check the t-test with a simulation. Replace the code in that chunk with a randomization test of the same slope, using 1,000 shuffles, and find the two-sided p-value for the observed slope of -0.890. Set a seed of 24 first. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -797,7 +820,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: the-mathematical-model-and-its-conditions-6
 #| echo: false
 learnr2::question(
-  "Check the mathematical model against a simulation. Replace the code in that chunk with a randomization test of the same slope: shuffle house_change 1,000 times across the 29 elections, calculate the slope for each shuffle, and find the two-sided p-value for the observed slope of -0.890. Set a seed of 24 first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Check the t-test with a simulation. Replace the code in that chunk with a randomization test of the same slope, using 1,000 shuffles, and find the two-sided p-value for the observed slope of -0.890. Set a seed of 24 first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -820,7 +843,7 @@ midterms_house |>
 
 ###
 
-Our randomization p-value is 0.322, close to the t-distribution's 0.296. If there was no linear relationship between the two variables (i.e., if $\beta_1 = 0$), then we would expect to see linear models as or more extreme than the observed model roughly 30% of the time.
+Our randomization p-value is 0.322, close to the t-distribution's 0.296. If there were no linear relationship, we would see a slope this far from zero roughly 30% of the time.
 
 ### Exercise 7
 
@@ -857,11 +880,11 @@ midterms_house |>
 
 ###
 
-The residuals swing above and below zero every election or few, with no steady drift across 120 years. While the data are collected sequentially, a separate analysis was used to check for any apparent correlation between successive observations, and no such correlation was found.
+The residuals swing above and below zero every election or few, with no steady drift across 120 years. The data are collected sequentially, but a separate analysis found no correlation between successive observations.
 
 ### Exercise 8
 
-`elmhurst` is a random sample of 50 Elmhurst College students, with `family_income` and `gift_aid` both in thousands of dollars. Replace the code in that chunk with a linear model predicting `gift_aid` from `family_income`, using `elmhurst`. Show the whole coefficient table. Render.
+Replace the code in that chunk with a linear model predicting `gift_aid` from `family_income`, using `elmhurst`, a random sample of 50 Elmhurst College students. Show the whole coefficient table. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -869,7 +892,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: the-mathematical-model-and-its-conditions-8
 #| echo: false
 learnr2::question(
-  "elmhurst is a random sample of 50 Elmhurst College students, with family_income and gift_aid both in thousands of dollars. Replace the code in that chunk with a linear model predicting gift_aid from family_income, using elmhurst. Show the whole coefficient table. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with a linear model predicting gift_aid from family_income, using elmhurst, a random sample of 50 Elmhurst College students. Show the whole coefficient table. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -886,11 +909,11 @@ lm(gift_aid ~ family_income, data = elmhurst) |>
 
 ###
 
-The point estimate of the slope of the line is -0.0431, the standard error of this estimate is 0.0108, and the $t$-test statistic is $T = -3.98$. The p-value corresponds exactly to the two-sided test we are interested in: 0.0002.
+The slope is -0.0431 thousand dollars of aid per thousand dollars of income, with a standard error of 0.0108. Its two-sided p-value, 0.0002, is strong evidence that the slope is not zero.
 
 ### Exercise 9
 
-Keep only the `family_income` row, and add three columns: the t cutoff for a 95% confidence interval with 48 degrees of freedom, which is the 50 students minus 2, and the lower and upper ends of the interval, the estimate plus or minus that cutoff times the standard error. Render.
+Keep only the `family_income` row, and add the 95% confidence interval for the slope, worked by hand from the t-distribution with 48 degrees of freedom, the 50 students minus 2. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -898,7 +921,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: the-mathematical-model-and-its-conditions-9
 #| echo: false
 learnr2::question(
-  "Keep only the family_income row, and add three columns: the t cutoff for a 95% confidence interval with 48 degrees of freedom, which is the 50 students minus 2, and the lower and upper ends of the interval, the estimate plus or minus that cutoff times the standard error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Keep only the family_income row, and add the 95% confidence interval for the slope, worked by hand from the t-distribution with 48 degrees of freedom, the 50 students minus 2. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -919,11 +942,11 @@ lm(gift_aid ~ family_income, data = elmhurst) |>
 
 ###
 
-Our interval, (-0.0648, -0.0213), matches the chapter's (-0.0648, -0.0214) except for rounding. We are 95% confident that for an additional one unit (i.e., \$1000 increase) in family income, the university's gift aid is predicted to decrease on average by \$21.40 to \$64.80.
+Our interval runs from -0.0648 to -0.0213, in thousands of dollars. We are 95% confident that each extra \$1,000 of family income goes with \$21.40 to \$64.80 less gift aid, on average.
 
 ### Exercise 10
 
-Check the interval against a simulation. Replace the code in that chunk so that it resamples the 50 students with replacement 1,000 times, calculates the slope of `gift_aid` on `family_income` for each resample, and finds the 95% bootstrap percentile interval. Set a seed of 24 first. Render.
+Check the interval with a simulation. Replace the code in that chunk with a 95% bootstrap percentile interval for the same slope, from 1,000 resamples of the 50 students. Set a seed of 24 first. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -931,7 +954,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: the-mathematical-model-and-its-conditions-10
 #| echo: false
 learnr2::question(
-  "Check the interval against a simulation. Replace the code in that chunk so that it resamples the 50 students with replacement 1,000 times, calculates the slope of gift_aid on family_income for each resample, and finds the 95% bootstrap percentile interval. Set a seed of 24 first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Check the interval with a simulation. Replace the code in that chunk with a 95% bootstrap percentile interval for the same slope, from 1,000 resamples of the 50 students. Set a seed of 24 first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -952,7 +975,7 @@ elmhurst |>
 
 ###
 
-Our bootstrap interval, (-0.0692, -0.0210), nearly matches the t interval, and both exclude zero. One additional reason to worry slightly less about normality is that neither the randomization test nor the bootstrapping procedures require the data to be normal around the line.
+Our bootstrap interval, (-0.0692, -0.0210), nearly matches the t interval, and both exclude zero. Neither the bootstrap nor the randomization test requires the data to be normal around the line.
 
 ### Exercise 11
 
@@ -1021,18 +1044,43 @@ lm(gift_aid ~ family_income, data = elmhurst) |>
 
 ###
 
-The technical conditions are often remembered using the **LINE** mnemonic: **linear** model, **independent** observations, points **normally** distributed around the line, and **equal** variability around it. The linearity, normality, and equality of variance conditions usually can be assessed through residual plots like yours, and the book's four examples below each break one condition.
+The technical conditions are often remembered using the **LINE** mnemonic: **linear** model, **independent** observations, points **normally** distributed around the line, and **equal** variability around it. Residual plots like yours check linearity, normality, and equal variance, and each of the book's examples below breaks one condition.
 
 ![](images/fig-whatCanGoWrong.png){fig-alt="A grid of 2 by 4 scatterplots with fabricated data. The top row of plots contains original x-y data plots with a least squares regression line. The bottom row of plots is a series of residual plot with predicted value on the x-axis and residual on the y-axis. The first column of plots gives an example of points that have a quadratic relationship instead of a linear relationship. The second column of plots gives an example where a single outlying point does not fit the linear model. The third column of points gives an example where the points have increasing variability as the value of x increases. The last column of points gives an example where the points are correlated with one another, possibly as part of a time series."}
 
 ### Exercise 13
+
+In your own words, what do the four letters of LINE stand for?
+
+```{r}
+#| label: the-mathematical-model-and-its-conditions-13
+#| echo: false
+learnr2::question(
+  "In your own words, what do the four letters of LINE stand for?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+LINE names the four conditions for regression inference: a linear model, independent observations, points normally distributed around the line, and equal variability around the line.
+
+###
+
+Independence usually depends on how the data were collected. A random sample, like the 50 Elmhurst students, is the usual reason to trust it.
+
+### Exercise 14
 
 Improve the plot. Add a title, axis labels in thousands of dollars, a subtitle that states what the plot says about the conditions, and a caption giving the number of students and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: the-mathematical-model-and-its-conditions-13
+#| label: the-mathematical-model-and-its-conditions-14
 #| echo: false
 learnr2::question(
   "Improve the plot. Add a title, axis labels in thousands of dollars, a subtitle that states what the plot says about the conditions, and a caption giving the number of students and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -1046,7 +1094,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: the-mathematical-model-and-its-conditions-13-answer
+#| label: the-mathematical-model-and-its-conditions-14-answer
 #| echo: true
 #| fig-alt: "Residual plot of residual gift aid in thousands of dollars against family income in thousands of dollars for 50 Elmhurst College students, with a dashed line at zero. No curve, no outliers, and an even spread: the conditions for the t-test look reasonable."
 lm(gift_aid ~ family_income, data = elmhurst) |>
@@ -1065,6 +1113,27 @@ lm(gift_aid ~ family_income, data = elmhurst) |>
 ###
 
 The trend appears to be linear, the data fall around the line with no obvious outliers, and the variance is roughly constant. Least squares regression can be applied to these data.
+
+### Exercise 15
+
+Describe what this graphic shows.
+
+```{r}
+#| label: the-mathematical-model-and-its-conditions-15
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The plot shows residual gift aid against family income for 50 Elmhurst College students. The points scatter evenly around zero, with no curve and no outliers, so the conditions for the t-test look reasonable.
 
 ###
 
@@ -1133,10 +1202,6 @@ Your answer should look like `https://your-github-username.github.io/regression-
 ###
 
 The technical condition describing the independence of the observations is often the most crucial but also the most difficult to diagnose. It is also extremely difficult to gather a dataset which is a true random sample from the population of interest.
-
-###
-
-Many of the techniques used to deal with technical condition violations are outside the scope of this text, but they are taught in universities in the very next class after this one. If you are working with linear models or are curious to learn more, we recommend that you continue learning about statistical methods applicable to a larger class of datasets.
 
 ## Your Answers
 

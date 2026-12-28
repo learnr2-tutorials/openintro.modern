@@ -38,7 +38,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 27: Applications: Model and infer](https://openintrostat.github.io/ims/inf-model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to fit and read one-predictor and multiple regression models of eBay auction prices for *Mario Kart*, to test and estimate a slope by permutation and by the bootstrap, and to compare two models with cross-validation.
+This tutorial covers [Chapter 27: Applications: Model and infer](https://openintrostat.github.io/ims/inf-model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to fit and read one-predictor and multiple regression models of eBay auction prices for *Mario Kart*, to test and estimate a slope by permutation and by the bootstrap, and to compare two models with cross-validation. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -110,7 +110,7 @@ library(broom)
 
 ## Mathematical approach to linear models
 
-All other characteristics held constant, are longer auctions associated with higher or lower prices? This section answers with the mathematical model: a regression on the game's condition alone, then one that adds three more predictors.
+This section fits a regression of auction price on the game's condition alone, then one that adds three more predictors.
 
 ### Exercise 1
 
@@ -168,11 +168,11 @@ mariokart |>
 
 ###
 
-These are the two bundles from the Linear Regression with a Single Predictor tutorial: a Wii console with Guitar Hero 5 for \$327, and ten Wii games for \$118. The chapter's code keeps only the auctions that sold for under \$100, which leaves exactly its 141.
+These are two bundles, not single games: a Wii console with Guitar Hero 5, and ten Wii games. The chapter keeps only the auctions that sold for under \$100, which leaves exactly its 141.
 
 ### Exercise 3
 
-Replace the code in that chunk so that it creates `mario` from `mariokart`, following the chapter: keep only the auctions under \$100, add `price` as a copy of `total_pr`, make `cond_new` equal to 1 for a new game and 0 for a used one, recode `stock_photo` as 1 for yes and 0 for no, and keep only `price`, `cond_new`, `stock_photo`, `duration`, and `wheels`. Print `mario`. Render.
+Replace the code in that chunk so that it creates and prints `mario`: the auctions under \$100, with five variables, `price`, `duration`, `wheels`, and the 0/1 indicators `cond_new` for a new game and `stock_photo` for a stock photo. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -180,7 +180,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-approach-to-linear-models-3
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it creates mario from mariokart, following the chapter: keep only the auctions under \\$100, add price as a copy of total_pr, make cond_new equal to 1 for a new game and 0 for a used one, recode stock_photo as 1 for yes and 0 for no, and keep only price, cond_new, stock_photo, duration, and wheels. Print mario. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it creates and prints mario: the auctions under \\$100, with five variables, price, duration, wheels, and the 0/1 indicators cond_new for a new game and stock_photo for a stock photo. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -201,9 +201,11 @@ mario <- mariokart |>
 mario
 ```
 
+The rest of this tutorial uses this object. If your numbers differ from ours, replace your code with ours.
+
 ###
 
-The first four rows match the chapter's table, starting with a new game, shown with a stock photo, that sold for \$51.55 over 3 days with one wheel. `cond_new` and `stock_photo` are *indicator variables*, taking only the values 0 and 1, similar to `bankruptcy` in the `loans` dataset.
+`cond_new` and `stock_photo` are *indicator variables*, taking only the values 0 and 1. The first four rows match the chapter's table.
 
 ### Exercise 4
 
@@ -232,7 +234,7 @@ lm(price ~ cond_new, data = mario) |>
 
 ###
 
-The slope is 10.90 with a standard error of 1.26, and its p-value, about $10^{-14}$, means there is strong evidence that the coefficient is different from zero when using this one-variable model. The 10.90 model coefficient predicts a price of an extra \$10.90 for those games that are new versus those that are used.
+The 10.90 model coefficient predicts a price of an extra \$10.90 for those games that are new versus those that are used. Its tiny p-value is strong evidence that the coefficient is different from zero in this one-variable model.
 
 ### Exercise 5
 
@@ -261,7 +263,7 @@ mario |>
 
 ###
 
-The 82 used games averaged \$42.87, the model's intercept, and the 59 new ones \$53.77, which is \$10.90 more. The chapter's footnote writes the line with an intercept of 47.15, a typo: its own table, like your output, gives 42.87.
+The used games averaged \$42.87, the model's intercept, and the new ones \$53.77, which is \$10.90 more. With a single indicator as the predictor, the regression line connects the two group means.
 
 ### Exercise 6
 
@@ -290,7 +292,7 @@ lm(price ~ cond_new + stock_photo + duration + wheels, data = mario) |>
 
 ###
 
-The model has 4 predictors but 5 coefficients (including the intercept). The `wheels` coefficient, 7.29, is the average difference in auction price for each additional Wii wheel (a plastic steering wheel that attaches to the Wii controller) included when holding the other variables constant.
+The `wheels` coefficient, 7.29, is the average difference in auction price for each additional Wii wheel included, holding the other variables constant. A Wii wheel is a plastic steering wheel that attaches to the Wii controller.
 
 ### Exercise 7
 
@@ -321,7 +323,7 @@ lm(price ~ cond_new + stock_photo + duration + wheels, data = mario) |>
 
 ###
 
-The first auction sold for \$51.55 against a fitted \$49.63, a residual of 1.92. The chapter gets 51.55 - 49.62 = 1.93 because it plugs in coefficients rounded to two decimals.
+The first auction sold for \$51.55 against a fitted \$49.63, a residual of 1.92. The chapter's slightly different residual comes from plugging in rounded coefficients.
 
 ### Exercise 8
 
@@ -429,11 +431,11 @@ bind_rows(
 
 ###
 
-Only `cond_new` appears in both models, and its two intervals, 8.41 to 13.4 and 3.05 to 7.21, do not even overlap. The intervals for `stock_photo` and `duration` cross zero, while the one for `wheels` sits well above it.
+Only `cond_new` appears in both models, and its two intervals do not even overlap. The intervals for `stock_photo` and `duration` cross zero, while the one for `wheels` sits well above it.
 
 ### Exercise 11
 
-Improve the plot. Add a dashed line at zero, give the coefficients readable names, show the estimates in dollars, put the legend below the plot with one predictor listed first, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of auctions and the source. Give it a minimal theme. Render.
+Improve the plot. Give the coefficients readable names, show the estimates in dollars, and add a dashed line at zero. Add a title, a subtitle that states the main finding, a caption, and a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -441,7 +443,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: mathematical-approach-to-linear-models-11
 #| echo: false
 learnr2::question(
-  "Improve the plot. Add a dashed line at zero, give the coefficients readable names, show the estimates in dollars, put the legend below the plot with one predictor listed first, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of auctions and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Give the coefficients readable names, show the estimates in dollars, and add a dashed line at zero. Add a title, a subtitle that states the main finding, a caption, and a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -491,6 +493,31 @@ When we use both variables, this particular underlying and unintentional bias is
 
 ### Exercise 12
 
+Describe what this graphic shows.
+
+```{r}
+#| label: mathematical-approach-to-linear-models-12
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows each predictor's coefficient, with its 95% confidence interval, in the one-predictor and four-predictor models. Holding wheels and the rest constant cuts the premium for a new game from \$10.90 to \$5.13.
+
+###
+
+A *confounding variable* is associated with both a predictor and the response. Here `wheels` is associated with both `cond_new` and `price`, so leaving it out made the new-game premium look larger.
+
+### Exercise 13
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -500,7 +527,7 @@ Model Mario Kart prices
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: mathematical-approach-to-linear-models-12
+#| label: mathematical-approach-to-linear-models-13
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Model Mario Kart prices In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -518,11 +545,11 @@ learnr2::question(
 
 ###
 
-Sometimes there are underlying structures or relationships between predictor variables. The mathematical model gave a p-value and a standard error from formulas, and the next section gets them by simulation.
+Sometimes there are underlying structures or relationships between predictor variables. A multiple regression estimates each coefficient while holding the other predictors constant.
 
 ## Computational approach and cross-validation
 
-Previously, using a mathematical model, we investigated the coefficients associated with `cond_new` when predicting `price` in a linear model. This section tests and estimates that slope by permutation and by the bootstrap, then compares the one- and four-predictor models by cross-validation.
+This section tests and estimates the `cond_new` slope by permutation and by the bootstrap, then compares the one- and four-predictor models by cross-validation.
 
 ### Exercise 1
 
@@ -556,7 +583,7 @@ The same 10.9 as the regression table, because **infer** fits the same least squ
 
 ### Exercise 2
 
-Replace the code in that chunk so that it uses **infer** to create 1,000 permuted datasets, in which `price` is shuffled across `cond_new` under the null hypothesis of no relationship, and calculates the slope for each. Set a seed first. Store the result as `null_slopes` and print it. Render.
+Replace the code in that chunk so that it creates `null_slopes`: the slopes of `price` on `cond_new` in 1,000 datasets permuted under the null hypothesis of no relationship. Set a seed first. Use **infer**. Print `null_slopes`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -564,7 +591,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: computational-approach-and-cross-validation-2
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it uses infer to create 1,000 permuted datasets, in which price is shuffled across cond_new under the null hypothesis of no relationship, and calculates the slope for each. Set a seed first. Store the result as null_slopes and print it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it creates null_slopes: the slopes of price on cond_new in 1,000 datasets permuted under the null hypothesis of no relationship. Set a seed first. Use infer. Print null_slopes. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -700,7 +727,7 @@ boot_slopes
 
 ###
 
-A bootstrap sample draws 141 auctions with replacement from the 141 we have, so there is no null hypothesis to impose. Although we know there is a relationship between the condition of the game and its price, we might be more interested in the difference in price, here given by the slope of the linear regression line.
+A bootstrap sample draws 141 auctions with replacement from the 141 we have, so there is no null hypothesis to impose. The spread of the bootstrap slopes shows how much the slope would vary from sample to sample.
 
 ### Exercise 6
 
@@ -773,7 +800,7 @@ boot_slopes |>
 
 ###
 
-Ours runs from \$8.89 to \$12.90: 10.9 plus or minus 1.645 bootstrap standard errors. With its rough standard error of 1.5, the chapter concludes that for games that are new, the average price is higher by between \$8.43 and \$13.37 than games that are used, with 90% confidence.
+We are 90% confident that, on average, a new game sells for \$8.89 to \$12.90 more than a used one. This interval is the observed slope plus or minus 1.645 bootstrap standard errors.
 
 ### Exercise 8
 
@@ -808,16 +835,41 @@ boot_slopes |>
 
 ###
 
-Because there were 1,000 bootstrap resamples, we look for the cutoffs which provide 50 bootstrap slopes on the left, 900 in the middle, and 50 on the right. Our cutoffs are \$8.94 and \$13.00, close to the chapter's \$9 to \$13.10, read from its histogram.
+Because there were 1,000 bootstrap resamples, we look for the cutoffs which provide 50 bootstrap slopes on the left, 900 in the middle, and 50 on the right. Our cutoffs are \$8.94 and \$13.00.
 
 ### Exercise 9
+
+In your own words, how do you find a 90% bootstrap percentile interval from 1,000 bootstrap slopes?
+
+```{r}
+#| label: computational-approach-and-cross-validation-9
+#| echo: false
+learnr2::question(
+  "In your own words, how do you find a 90% bootstrap percentile interval from 1,000 bootstrap slopes?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+You find the cutoffs that leave 50 bootstrap slopes on the left and 50 on the right. The 900 slopes in the middle make up the 90% interval.
+
+###
+
+A percentile interval reads its ends straight from the bootstrap distribution. It needs no standard error and no formula.
+
+### Exercise 10
 
 Replace the interval with a histogram of `boot_slopes`, with dashed vertical lines at the ends of the 90% percentile interval. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: computational-approach-and-cross-validation-9
+#| label: computational-approach-and-cross-validation-10
 #| echo: false
 learnr2::question(
   "Replace the interval with a histogram of boot_slopes, with dashed vertical lines at the ends of the 90% percentile interval. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -831,7 +883,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: computational-approach-and-cross-validation-9-answer
+#| label: computational-approach-and-cross-validation-10-answer
 #| echo: true
 #| fig-alt: "Histogram of 1,000 bootstrap slopes (stat), with count on the y-axis and dashed vertical lines at the 5th and 95th percentiles. The bootstrap slopes are bell-shaped and centered near 11, and the dashed lines sit near 9 and 13, far above 0."
 set.seed(47)
@@ -849,44 +901,11 @@ boot_slopes |>
 
 ###
 
-The bootstrap slopes are bell-shaped and centered on 10.9, while the permuted slopes in Exercise 4 were centered on 0. Both intervals, \$8.89 to \$12.90 and \$8.94 to \$13.00, sit far above zero, which agrees with the permutation test.
-
-### Exercise 10
-
-The chapter next compares the two models by cross-validation. Replace the code in that chunk so that it creates `mario_folds`, which adds to `mario` a `fold` variable that randomly assigns each auction to one of three folds of equal size. Set a seed first. Count the auctions in each fold. Render.
-
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
-
-```{r}
-#| label: computational-approach-and-cross-validation-10
-#| echo: false
-learnr2::question(
-  "The chapter next compares the two models by cross-validation. Replace the code in that chunk so that it creates mario_folds, which adds to mario a fold variable that randomly assigns each auction to one of three folds of equal size. Set a seed first. Count the auctions in each fold. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{r}
-#| label: computational-approach-and-cross-validation-10-answer
-#| echo: true
-set.seed(4)
-mario_folds <- mario |>
-  mutate(fold = sample(rep(1:3, length.out = n())))
-
-mario_folds |>
-  count(fold)
-```
-
-###
-
-Each fold holds 47 of the 141 auctions. We applied 3-fold cross-validation, so 1/3 of the data was removed while 2/3 of the observations were used to build each model.
+The bootstrap slopes are centered on 10.9, while the permuted slopes were centered on 0. Both intervals sit far above zero, which agrees with the permutation test.
 
 ### Exercise 11
 
-Add code so that, for each fold, it fits the regression of `price` on `cond_new` to the other two folds, then predicts the price of each auction in the held-out fold and calculates its residual. Show the cross-validation sum of squared errors (CV SSE): the sum of all 141 squared residuals. Render.
+Replace the code in that chunk so that it creates `mario_folds`: `mario` with a `fold` variable that randomly assigns each auction to one of three equal folds. Set a seed first. Count the auctions in each fold. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -894,7 +913,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: computational-approach-and-cross-validation-11
 #| echo: false
 learnr2::question(
-  "Add code so that, for each fold, it fits the regression of price on cond_new to the other two folds, then predicts the price of each auction in the held-out fold and calculates its residual. Show the cross-validation sum of squared errors (CV SSE): the sum of all 141 squared residuals. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it creates mario_folds: mario with a fold variable that randomly assigns each auction to one of three equal folds. Set a seed first. Count the auctions in each fold. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -909,6 +928,39 @@ set.seed(4)
 mario_folds <- mario |>
   mutate(fold = sample(rep(1:3, length.out = n())))
 
+mario_folds |>
+  count(fold)
+```
+
+###
+
+Each fold holds 47 of the 141 auctions. We applied 3-fold cross-validation, so 1/3 of the data was removed while 2/3 of the observations were used to build each model.
+
+### Exercise 12
+
+Add code that calculates the cross-validation sum of squared errors (CV SSE) for the regression of `price` on `cond_new`: fit it on two folds, predict the held-out fold, and sum all 141 squared residuals. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: computational-approach-and-cross-validation-12
+#| echo: false
+learnr2::question(
+  "Add code that calculates the cross-validation sum of squared errors (CV SSE) for the regression of price on cond_new: fit it on two folds, predict the held-out fold, and sum all 141 squared residuals. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: computational-approach-and-cross-validation-12-answer
+#| echo: true
+set.seed(4)
+mario_folds <- mario |>
+  mutate(fold = sample(rep(1:3, length.out = n())))
+
 map(1:3, \(k) lm(price ~ cond_new, data = filter(mario_folds, fold != k)) |>
       augment(newdata = filter(mario_folds, fold == k))) |>
   list_rbind() |>
@@ -917,16 +969,16 @@ map(1:3, \(k) lm(price ~ cond_new, data = filter(mario_folds, fold != k)) |>
 
 ###
 
-Our CV SSE for the one-predictor model is 7,923, and a different seed would put different auctions in each fold. Each prediction comes from a model built (using the other 2/3) without the observation (which is in the 1/3) being used.
+Our CV SSE for the one-predictor model is 7,923. Each prediction comes from a model built without that auction, using only the other two folds.
 
-### Exercise 12
+### Exercise 13
 
 Change the code so that it does the same for the four-predictor model too, storing every held-out prediction and residual from both models, labeled by model, as `mario_cv`. Show the CV SSE of each model. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: computational-approach-and-cross-validation-12
+#| label: computational-approach-and-cross-validation-13
 #| echo: false
 learnr2::question(
   "Change the code so that it does the same for the four-predictor model too, storing every held-out prediction and residual from both models, labeled by model, as mario_cv. Show the CV SSE of each model. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -938,7 +990,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: computational-approach-and-cross-validation-12-answer
+#| label: computational-approach-and-cross-validation-13-answer
 #| echo: true
 set.seed(4)
 mario_folds <- mario |>
@@ -964,14 +1016,14 @@ mario_cv |>
 
 With four predictors, our CV SSE falls from 7,923 to 3,482. The CV SSE is smaller, by a factor of almost two, for the model with four predictors.
 
-### Exercise 13
+### Exercise 14
 
 Replace the summary with a scatterplot of each auction's cross-validated residual against its predicted price, with one panel per model and the points colored by fold. Add a horizontal line at zero. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: computational-approach-and-cross-validation-13
+#| label: computational-approach-and-cross-validation-14
 #| echo: false
 learnr2::question(
   "Replace the summary with a scatterplot of each auction's cross-validated residual against its predicted price, with one panel per model and the points colored by fold. Add a horizontal line at zero. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -985,7 +1037,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: computational-approach-and-cross-validation-13-answer
+#| label: computational-approach-and-cross-validation-14-answer
 #| echo: true
 #| fig-alt: "Scatterplot of cross-validated residuals against fitted values, colored by fold 1 to 3, with one panel for four predictors and one for one predictor and a horizontal line at 0. With one predictor the points form vertical stripes near 42 and 54 with residuals from about -14 to 22, while with four predictors the fitted values spread from about 36 to 67 and the residuals stay closer to 0."
 set.seed(4)
@@ -1013,19 +1065,19 @@ mario_cv |>
 
 ###
 
-With one predictor, every prediction is one of just a few values, one for used games and one for new games in each fold, so the points form vertical stripes. The residuals give us a sense for how well the model will do at predicting observations which were not a part of the original dataset, e.g., future studies.
+With one predictor, every prediction is one of just a few values, so the points form vertical stripes. The residuals show how well each model predicts auctions that were not used to fit it.
 
-### Exercise 14
+### Exercise 15
 
-Improve the plot. Put the one-predictor panel first, show both axes in dollars, add a title, axis labels, a legend title, a subtitle that states the main finding with each model's CV SSE, and a caption giving the number of auctions and the source. Give it a minimal theme. Render.
+Improve the plot. Put the one-predictor panel first and show both axes in dollars. Add a title, a subtitle that states each model's CV SSE, a caption, and a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: computational-approach-and-cross-validation-14
+#| label: computational-approach-and-cross-validation-15
 #| echo: false
 learnr2::question(
-  "Improve the plot. Put the one-predictor panel first, show both axes in dollars, add a title, axis labels, a legend title, a subtitle that states the main finding with each model's CV SSE, and a caption giving the number of auctions and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Put the one-predictor panel first and show both axes in dollars. Add a title, a subtitle that states each model's CV SSE, a caption, and a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1036,7 +1088,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: computational-approach-and-cross-validation-14-answer
+#| label: computational-approach-and-cross-validation-15-answer
 #| echo: true
 #| fig-alt: "Scatterplot of cross-validated prediction errors against predicted total price, colored by fold 1 to 3, with one panel for one predictor and one for four predictors and a horizontal line at $0. Four predictors cut the CV sum of squared errors from 7,923 to 3,482: the one-predictor errors reach $22, while the four-predictor errors stay within about $15 of zero."
 set.seed(4)
@@ -1076,6 +1128,27 @@ mario_cv |>
 
 The four-predictor errors stay within about \$14 of zero, while the one-predictor errors reach \$22. Using a single valued criterion (CV SSE) allows us to make a decision to choose the model with four predictors.
 
+### Exercise 16
+
+Describe what this graphic shows.
+
+```{r}
+#| label: computational-approach-and-cross-validation-16
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows each auction's cross-validated prediction error against its predicted price, with one panel per model. Four predictors cut the CV sum of squared errors from 7,923 to 3,482.
+
 ###
 
 Each time 1/3 of the data is removed, the resulting model will produce slightly different model coefficients. Cross-validation judges a model by the auctions it never saw, not by how well it fits the ones it did.
@@ -1084,7 +1157,7 @@ Each time 1/3 of the data is removed, the resulting model will produce slightly 
 
 This tutorial covered [Chapter 27: Applications: Model and infer](https://openintrostat.github.io/ims/inf-model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to fit and read one-predictor and multiple regression models of eBay auction prices for *Mario Kart*, to test and estimate a slope by permutation and by the bootstrap, and to compare two models with cross-validation.
 
-This was the book's last chapter. To keep going, reread any part of [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) whose ideas you used here, from [Chapter 8: Linear regression with multiple predictors](https://openintrostat.github.io/ims/model-mlr.html) to [Chapter 25: Inference for regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html), where cross-validation first appears. For one more case study, try the chapter's own R lab, [Multiple linear regression: Grading the professor](https://www.openintro.org/go?id=ims-r-lab-model-infer).
+To keep going, reread [Chapter 8: Linear regression with multiple predictors](https://openintrostat.github.io/ims/model-mlr.html) and [Chapter 25: Inference for regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html), where cross-validation first appears. For one more case study, try the chapter's own R lab, [Multiple linear regression: Grading the professor](https://www.openintro.org/go?id=ims-r-lab-model-infer).
 
 Many sentences in this tutorial come from the chapter, used under the book's [CC BY-SA 3.0 license](https://creativecommons.org/licenses/by-sa/3.0/).
 
@@ -1135,10 +1208,6 @@ learnr2::question(
 ###
 
 Your answer should look like `https://your-github-username.github.io/applications-model-infer/`.
-
-###
-
-Each row of `mariokart` also carries the eBay auction ID and the seller's title, which is how you identified the two bundles.
 
 ###
 

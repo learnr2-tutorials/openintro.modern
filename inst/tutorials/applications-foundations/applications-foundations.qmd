@@ -30,7 +30,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 15: Applications: Foundations](https://openintrostat.github.io/ims/foundations-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to judge whether a difference between two groups in a small randomized experiment could be due to chance alone, by simulating the experiment's random assignment many times, and to tell apart the data, randomization, and bootstrap distributions.
+This tutorial covers [Chapter 15: Applications: Foundations](https://openintrostat.github.io/ims/foundations-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to judge whether a difference between two groups in a small randomized experiment could be due to chance alone, by simulating the experiment's random assignment many times, and to tell apart the data, randomization, and bootstrap distributions. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -384,9 +384,34 @@ malaria |>
 
 ###
 
-The observed infection rates (35.7% for the treatment group versus 100% for the control group) suggest the vaccine may be effective. But with such small samples, perhaps it's common to observe such large differences when we randomly split a group due to chance alone.
+The observed infection rates (35.7% for the treatment group versus 100% for the control group) suggest the vaccine may be effective.
 
 ### Exercise 10
+
+Describe what this graphic shows.
+
+```{r}
+#| label: variability-within-data-10
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows the percent of volunteers who showed signs of infection in the placebo and vaccine groups. All six placebo volunteers showed signs of infection, against 36% of the vaccinated volunteers.
+
+###
+
+With such small samples, though, it may be common to observe such large differences when we randomly split a group due to chance alone.
+
+### Exercise 11
 
 Commit `analysis.qmd` with the message below, and push.
 
@@ -397,7 +422,7 @@ Explore the malaria vaccine data
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: variability-within-data-10
+#| label: variability-within-data-11
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Explore the malaria vaccine data In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -415,11 +440,11 @@ learnr2::question(
 
 ###
 
-This example is a reminder that the observed outcomes in the data sample may not perfectly reflect the true relationships between variables since there is *random noise*. The next section measures how much noise a study of 20 people can produce.
+This example is a reminder that the observed outcomes in the data sample may not perfectly reflect the true relationships between variables since there is *random noise*.
 
 ## Simulating the study
 
-We're going to implement *simulation* under the setting where we will pretend we know that the malaria vaccine being tested does *not* work. Then 11 patients were going to develop an infection *no matter which group they were randomized into*. Ultimately, we want to understand if the large difference we observed in the data is common in these simulations that represent independence.
+Suppose the vaccine does *not* work, so that 11 patients were going to develop an infection *no matter which group they were randomized into*. Simulation shows whether a difference as large as the observed one is common under that independence model.
 
 ### Exercise 1
 
@@ -717,12 +742,37 @@ Our bootstrap mean is 0.652, near the observed 0.643, while the randomization di
 
 ### Exercise 10
 
+In your own words, where is a randomization distribution centered, and where is a bootstrap distribution centered?
+
+```{r}
+#| label: simulating-the-study-10
+#| echo: false
+learnr2::question(
+  "In your own words, where is a randomization distribution centered, and where is a bootstrap distribution centered?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A randomization distribution is centered near 0, because it is simulated assuming the independence model is true. A bootstrap distribution is centered at the sample statistic, because it resamples the observed data.
+
+###
+
+A randomization distribution is used to test a null hypothesis. A bootstrap distribution describes how much a sample statistic varies, so it is used to build confidence intervals.
+
+### Exercise 11
+
 Replace the code in that chunk with a bar plot of `null_dist`: the number of shuffles for each value of the difference, with the bars at least as large as the observed difference in a different color. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: simulating-the-study-10
+#| label: simulating-the-study-11
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk with a bar plot of null_dist: the number of shuffles for each value of the difference, with the bars at least as large as the observed difference in a different color. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -736,7 +786,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: simulating-the-study-10-answer
+#| label: simulating-the-study-11-answer
 #| echo: true
 #| fig-alt: "Bar chart of the count of shuffles at each value of stat, the difference in infection rates, with six bars from about -0.55 to about 0.64, filled by whether stat is at least 0.64. The counts peak just below 0, and only the short bar at the far right is in the TRUE color."
 null_dist |>
@@ -748,14 +798,14 @@ null_dist |>
 
 The bars sit at six of the seven possible differences. The seventh, -0.786, which needs all six placebo patients free of infection, never came up.
 
-### Exercise 11
+### Exercise 12
 
 Improve the plot. Make the bars wider, use grey for the ordinary bars and a strong color for the extreme one, drop the legend, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of volunteers, the number of shuffles, and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: simulating-the-study-11
+#| label: simulating-the-study-12
 #| echo: false
 learnr2::question(
   "Improve the plot. Make the bars wider, use grey for the ordinary bars and a strong color for the extreme one, drop the legend, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of volunteers, the number of shuffles, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -769,7 +819,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: simulating-the-study-11-answer
+#| label: simulating-the-study-12-answer
 #| echo: true
 #| fig-alt: "Bar chart of the number of shuffles at each difference in infection rates, placebo minus vaccine, when the vaccine does nothing, with the ordinary bars in gray and the short bar at the far right in red. Only 12 of 1,000 shuffles matched the observed difference of 64.3 percentage points."
 null_dist |>
@@ -787,6 +837,27 @@ null_dist |>
 ###
 
 When we conduct formal studies, usually we reject the notion that we just happened to observe a rare event. So we conclude the data provide strong evidence that the vaccine provides some protection against malaria in this clinical setting.
+
+### Exercise 13
+
+Describe what this graphic shows.
+
+```{r}
+#| label: simulating-the-study-13
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows how many of 1,000 shuffles gave each difference in infection rates when the vaccine does nothing. Only 12 of 1,000 shuffles matched the observed difference of 64.3 percentage points.
 
 ###
 

@@ -30,7 +30,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 21: Inference for comparing paired means](https://openintrostat.github.io/ims/inference-paired-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn why paired observations are analyzed through their differences, how to test and estimate the mean paired difference by simulation, with a randomization test that shuffles within each pair and a bootstrap interval, and how to check both against the t-distribution, using new-textbook prices at the UCLA Bookstore and on Amazon.
+This tutorial covers [Chapter 21: Inference for comparing paired means](https://openintrostat.github.io/ims/inference-paired-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to analyze paired data through their differences, by simulation and with the t-distribution, using new-textbook prices at the UCLA Bookstore and on Amazon. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -101,7 +101,7 @@ library(infer)
 
 ## Randomization and bootstrap for paired differences
 
-Two sets of observations are *paired* if each observation in one set has a special correspondence or connection with exactly one observation in the other dataset. This section finds the textbooks that have both a UCLA Bookstore price and an Amazon price, tests whether the mean difference could be chance by shuffling within each book, and estimates that difference with the bootstrap.
+Two sets of observations are *paired* if each observation in one set has a special correspondence or connection with exactly one observation in the other dataset. Here each textbook has a UCLA Bookstore price and an Amazon price.
 
 ### Exercise 1
 
@@ -379,7 +379,7 @@ On average, the UCLA Bookstore charged \$3.58 more than Amazon for the same new 
 
 ### Exercise 10
 
-Under the null hypothesis, it does not matter which store a price came from. Replace the code in that chunk so that it sets a random seed and then makes one shuffle of the data under that null hypothesis, randomly swapping, or not, the two prices within each book. Print the shuffled differences. Render.
+Under the null hypothesis, it does not matter which store a price came from. Replace the code in that chunk so that it sets a random seed and makes one shuffle under that null hypothesis, randomly swapping, or not, the two prices within each book. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -387,7 +387,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrap-for-paired-differences-10
 #| echo: false
 learnr2::question(
-  "Under the null hypothesis, it does not matter which store a price came from. Replace the code in that chunk so that it sets a random seed and then makes one shuffle of the data under that null hypothesis, randomly swapping, or not, the two prices within each book. Print the shuffled differences. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Under the null hypothesis, it does not matter which store a price came from. Replace the code in that chunk so that it sets a random seed and makes one shuffle under that null hypothesis, randomly swapping, or not, the two prices within each book. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -450,7 +450,7 @@ If the null hypothesis is true, it will not matter which brand is put on which t
 
 ### Exercise 12
 
-Replace the line that prints `null_dist` with code that calculates the p-value: the proportion of the shuffled means at least as far from zero, in either direction, as the observed mean difference. Render.
+Replace the line that prints `null_dist` with code that calculates the two-sided p-value for the observed mean difference. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -458,7 +458,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrap-for-paired-differences-12
 #| echo: false
 learnr2::question(
-  "Replace the line that prints null_dist with code that calculates the p-value: the proportion of the shuffled means at least as far from zero, in either direction, as the observed mean difference. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the line that prints null_dist with code that calculates the two-sided p-value for the observed mean difference. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -523,11 +523,11 @@ boot_dist |>
 
 ###
 
-Our interval runs from \$0.05 to \$8.28, and the chapter's, from 1,000 resamples, from \$0.25 to \$7.87. The original dataset includes the list of 68 price differences, and each resample also includes 68 price differences (some repeated through the bootstrap resampling process).
+Our interval runs from \$0.05 to \$8.28, so it does not include zero. Each resample includes 68 price differences, like the original data, with some repeated through the bootstrap resampling process.
 
 ### Exercise 14
 
-Replace the percentile interval with a 99% bootstrap SE interval: the observed mean difference plus and minus 2.58 standard errors, where the standard error is the standard deviation of `boot_dist`. Render.
+Replace the percentile interval with a 99% bootstrap SE interval, centered on the observed mean difference. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -535,7 +535,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: randomization-and-bootstrap-for-paired-differences-14
 #| echo: false
 learnr2::question(
-  "Replace the percentile interval with a 99% bootstrap SE interval: the observed mean difference plus and minus 2.58 standard errors, where the standard error is the standard deviation of boot_dist. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the percentile interval with a 99% bootstrap SE interval, centered on the observed mean difference. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -565,11 +565,11 @@ boot_dist |>
 
 ###
 
-Our SE interval runs from -\$0.62 to \$7.78, close to the chapter's (-\$0.65, \$7.81), and unlike the percentile interval it includes zero. The 99% bootstrap SE interval gives potential for UCLA bookstore to be lower, on average, than Amazon (because of the possible negative values for the true mean difference in price).
+Our SE interval runs from -\$0.62 to \$7.78, and unlike the percentile interval it includes zero. So it leaves open the possibility that the UCLA Bookstore is, on average, cheaper than Amazon.
 
 ### Exercise 15
 
-Start a new chunk with a histogram of the 10,000 shuffled means in `null_dist`, with bars 0.25 wide. Add vertical lines at the observed mean difference and at its negative. Render.
+Start a new chunk with a histogram of the 10,000 shuffled means in `null_dist`. Add vertical lines at the observed mean difference and at its negative. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -577,7 +577,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: randomization-and-bootstrap-for-paired-differences-15
 #| echo: false
 learnr2::question(
-  "Start a new chunk with a histogram of the 10,000 shuffled means in null_dist, with bars 0.25 wide. Add vertical lines at the observed mean difference and at its negative. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Start a new chunk with a histogram of the 10,000 shuffled means in null_dist. Add vertical lines at the observed mean difference and at its negative. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -645,6 +645,31 @@ Because the observed statistic is far from the natural variability of the random
 
 ### Exercise 17
 
+Describe what this graphic shows.
+
+```{r}
+#| label: randomization-and-bootstrap-for-paired-differences-17
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The histogram shows the means of 10,000 within-book shuffles, centered on \$0. Red lines mark the observed difference of \$3.58 and its negative, and only 2% of shuffles land that far from \$0.
+
+###
+
+The p-value, 0.021, is the proportion of shuffles at least as far from \$0 as the observed difference. A p-value that small is evidence against the null hypothesis that the two stores charge the same on average.
+
+### Exercise 18
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -654,7 +679,7 @@ Test the mean paired difference by simulation
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: randomization-and-bootstrap-for-paired-differences-17
+#| label: randomization-and-bootstrap-for-paired-differences-18
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Test the mean paired difference by simulation In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -676,11 +701,11 @@ The key to working with paired data (for bootstrapping and mathematical approach
 
 ## Mathematical model for the mean paired difference
 
-Thinking about the differences as a single observation on an observational unit changes the paired setting into the one-sample setting. This section checks the simulations against the t-distribution, and then shows what is lost when the pairing is ignored.
+Thinking about the differences as a single observation on an observational unit changes the paired setting into the one-sample setting.
 
 ### Exercise 1
 
-Start a new chunk that calculates, for `price_diff`, the number of pairs, the mean, the standard deviation, and the standard error: the standard deviation divided by the square root of the number of pairs. Render.
+Start a new chunk that calculates, for `price_diff`, the number of pairs, the mean, the standard deviation, and the standard error of the mean. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -688,7 +713,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-the-mean-paired-difference-1
 #| echo: false
 learnr2::question(
-  "Start a new chunk that calculates, for price_diff, the number of pairs, the mean, the standard deviation, and the standard error: the standard deviation divided by the square root of the number of pairs. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that calculates, for price_diff, the number of pairs, the mean, the standard deviation, and the standard error of the mean. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -708,11 +733,11 @@ textbooks |>
 
 ###
 
-These are the chapter's numbers: 68 pairs, a mean of \$3.58, a standard deviation of \$13.42, and a standard error of \$1.63. Instead of reporting the prices separately for UCLA and Amazon, the summary statistics are given by the mean of the differences, the standard deviation of the differences, and the total number of pairs (i.e., differences).
+These are the chapter's numbers, including a standard error of \$1.63. Instead of reporting the prices separately for UCLA and Amazon, the summary statistics are the mean of the differences, the standard deviation of the differences, and the number of pairs.
 
 ### Exercise 2
 
-Add a column with the bootstrap's estimate of the same standard error: the standard deviation of the means in `boot_dist`. Render.
+Add a column with the bootstrap estimate of the same standard error, from `boot_dist`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -720,7 +745,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-the-mean-paired-difference-2
 #| echo: false
 learnr2::question(
-  "Add a column with the bootstrap's estimate of the same standard error: the standard deviation of the means in boot_dist. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a column with the bootstrap estimate of the same standard error, from boot_dist. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -775,7 +800,7 @@ Nine books appear twice, each used by two cross-listed courses or by two courses
 
 ### Exercise 4
 
-The second condition is large samples and no extreme outliers. Replace the code in that chunk with a histogram of `price_diff`, with bars \$10 wide. Render.
+The second condition is large samples and no extreme outliers. Replace the code in that chunk with a histogram of `price_diff`. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -783,7 +808,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: mathematical-model-for-the-mean-paired-difference-4
 #| echo: false
 learnr2::question(
-  "The second condition is large samples and no extreme outliers. Replace the code in that chunk with a histogram of price_diff, with bars \\$10 wide. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "The second condition is large samples and no extreme outliers. Replace the code in that chunk with a histogram of price_diff. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -808,7 +833,7 @@ Most differences are within \$5 of zero, but a long right tail reaches \$75.20, 
 
 ### Exercise 5
 
-Replace the code in that chunk so that it calculates the T score: the mean difference minus the null value of 0, divided by the standard error. Render.
+Replace the code in that chunk so that it calculates the T score for a null value of 0. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -816,7 +841,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-the-mean-paired-difference-5
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it calculates the T score: the mean difference minus the null value of 0, divided by the standard error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates the T score for a null value of 0. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -839,7 +864,7 @@ The *T score* is a ratio of how the sample mean difference varies from zero as c
 
 ### Exercise 6
 
-Add a column with the p-value: twice the area beyond that T score in one tail of a t-distribution with 67 degrees of freedom. Render.
+Add a column with the two-sided p-value for that T score, from a t-distribution with 67 degrees of freedom. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -847,7 +872,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-the-mean-paired-difference-6
 #| echo: false
 learnr2::question(
-  "Add a column with the p-value: twice the area beyond that T score in one tail of a t-distribution with 67 degrees of freedom. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a column with the two-sided p-value for that T score, from a t-distribution with 67 degrees of freedom. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -871,7 +896,7 @@ When the null hypothesis is true and the conditions are met, T has a t-distribut
 
 ### Exercise 7
 
-Replace the code in that chunk with a one-sample t-test of `price_diff` against a null value of 0, done by a single function built for it. Render.
+Replace the code in that chunk with a one-sample t-test of `price_diff` against a null value of 0, done in one step. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -879,7 +904,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-the-mean-paired-difference-7
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a one-sample t-test of price_diff against a null value of 0, done by a single function built for it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with a one-sample t-test of price_diff against a null value of 0, done in one step. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -900,7 +925,7 @@ The test gives the same T score, 2.20, the same 67 degrees of freedom, and the s
 
 ### Exercise 8
 
-To see what the pairing buys, ignore it. Replace the code in that chunk so that it reshapes `textbooks` so that each price is its own row, labeled by store, and then runs a two-sample t-test comparing the bookstore prices with the Amazon prices as if they came from two independent groups. Render.
+To see what the pairing buys, ignore it. Replace the code in that chunk with a two-sample t-test comparing the bookstore prices with the Amazon prices, as if they came from two independent groups. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -908,7 +933,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-the-mean-paired-difference-8
 #| echo: false
 learnr2::question(
-  "To see what the pairing buys, ignore it. Replace the code in that chunk so that it reshapes textbooks so that each price is its own row, labeled by store, and then runs a two-sample t-test comparing the bookstore prices with the Amazon prices as if they came from two independent groups. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "To see what the pairing buys, ignore it. Replace the code in that chunk with a two-sample t-test comparing the bookstore prices with the Amazon prices, as if they came from two independent groups. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -931,36 +956,32 @@ The estimate is the same \$3.58, but the p-value jumps to 0.707, because the \$5
 
 ### Exercise 9
 
-Replace the code in that chunk so that it finds $t^\star$ for a 95% and for a 99% confidence interval: the cutoffs on a t-distribution with 67 degrees of freedom that leave 2.5% and 0.5% in each tail. Render.
-
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In your own words, what changed when the test ignored the pairing?
 
 ```{r}
 #| label: mathematical-model-for-the-mean-paired-difference-9
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it finds $t^\\star$ for a 95% and for a 99% confidence interval: the cutoffs on a t-distribution with 67 degrees of freedom that leave 2.5% and 0.5% in each tail. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "In your own words, what changed when the test ignored the pairing?",
   type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
   show_text = FALSE
 )
 ```
 
 ###
 
-```{r}
-#| label: mathematical-model-for-the-mean-paired-difference-9-answer
-#| echo: true
-tibble(level = c(0.95, 0.99)) |>
-  mutate(t_star = qt(1 - (1 - level) / 2, df = 67))
-```
+The estimate stayed at \$3.58, but the p-value jumped from 0.0312 to 0.707. The large spread in prices between books hid the small spread within each book.
 
 ###
 
-The cutoffs are 2.00 and 2.65, a little wider than the normal model's 1.96 and 2.58. The margin of error is $t^\star_{df} \times s_{diff}/\sqrt{n_{diff}}$ where $t^\star_{df}$ is calculated from a specified percentile on the t-distribution with *df* degrees of freedom.
+To analyze a paired dataset, we simply analyze the differences. The randomization test, the bootstrap, and the t-model all found a difference once each book's two prices became one difference, while the unpaired test missed it.
 
 ### Exercise 10
 
-Add columns for the lower and upper ends of each confidence interval: the chapter's point estimate, 3.58, plus and minus $t^\star$ times the chapter's standard error, 1.63. Render.
+Replace the code in that chunk so that it finds $t^\star$ for a 95% and for a 99% confidence interval, from a t-distribution with 67 degrees of freedom. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -968,7 +989,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-the-mean-paired-difference-10
 #| echo: false
 learnr2::question(
-  "Add columns for the lower and upper ends of each confidence interval: the chapter's point estimate, 3.58, plus and minus $t^\\star$ times the chapter's standard error, 1.63. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it finds $t^\\star$ for a 95% and for a 99% confidence interval, from a t-distribution with 67 degrees of freedom. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -980,6 +1001,35 @@ learnr2::question(
 #| label: mathematical-model-for-the-mean-paired-difference-10-answer
 #| echo: true
 tibble(level = c(0.95, 0.99)) |>
+  mutate(t_star = qt(1 - (1 - level) / 2, df = 67))
+```
+
+###
+
+The cutoffs are 2.00 and 2.65, a little wider than the normal model's 1.96 and 2.58. The margin of error is $t^\star_{df} \times s_{diff}/\sqrt{n_{diff}}$ where $t^\star_{df}$ is calculated from a specified percentile on the t-distribution with *df* degrees of freedom.
+
+### Exercise 11
+
+Add columns for the lower and upper ends of each confidence interval, using the chapter's point estimate, 3.58, and standard error, 1.63. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: mathematical-model-for-the-mean-paired-difference-11
+#| echo: false
+learnr2::question(
+  "Add columns for the lower and upper ends of each confidence interval, using the chapter's point estimate, 3.58, and standard error, 1.63. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: mathematical-model-for-the-mean-paired-difference-11-answer
+#| echo: true
+tibble(level = c(0.95, 0.99)) |>
   mutate(t_star = qt(1 - (1 - level) / 2, df = 67),
          lower = 3.58 - t_star * 1.63,
          upper = 3.58 + t_star * 1.63)
@@ -989,17 +1039,17 @@ tibble(level = c(0.95, 0.99)) |>
 
 We are 95% confident that the UCLA Bookstore is, on average, between \$0.32 and \$6.84 more expensive than Amazon for UCLA course books. The 99% interval, -\$0.74 to \$7.90, includes zero, which agrees with a p-value of 0.031: below 0.05 but above 0.01.
 
-### Exercise 11
+### Exercise 12
 
-Replace the code in that chunk with a histogram of the bootstrapped means in `boot_dist`, with bars 0.25 wide and density on the y-axis. Lay over it the t-model for the mean difference: a t-distribution with 67 degrees of freedom, centered at 3.58 and scaled by the standard error, 1.63. Add dashed vertical lines at the 95% interval, 0.33 and 6.83. Render.
+Replace the code in that chunk with a density histogram of the bootstrap means in `boot_dist`. Lay over it the t-model for the mean difference: 67 degrees of freedom, centered at 3.58, with standard error 1.63. Add dashed lines at the 95% interval, 0.33 and 6.83. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: mathematical-model-for-the-mean-paired-difference-11
+#| label: mathematical-model-for-the-mean-paired-difference-12
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a histogram of the bootstrapped means in boot_dist, with bars 0.25 wide and density on the y-axis. Lay over it the t-model for the mean difference: a t-distribution with 67 degrees of freedom, centered at 3.58 and scaled by the standard error, 1.63. Add dashed vertical lines at the 95% interval, 0.33 and 6.83. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk with a density histogram of the bootstrap means in boot_dist. Lay over it the t-model for the mean difference: 67 degrees of freedom, centered at 3.58, with standard error 1.63. Add dashed lines at the 95% interval, 0.33 and 6.83. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1010,7 +1060,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-the-mean-paired-difference-11-answer
+#| label: mathematical-model-for-the-mean-paired-difference-12-answer
 #| echo: true
 #| fig-alt: "Density histogram of bootstrap mean differences (stat), with a t curve centered at 3.58 laid over it and dashed vertical lines at 0.33 and 6.83. The t curve follows the histogram closely, though the histogram leans a little to the right, and 0 sits just outside the left dashed line."
 boot_dist |>
@@ -1024,14 +1074,14 @@ boot_dist |>
 
 The t curve follows the bootstrap histogram closely, though the histogram leans a little to the right, pulled by the few books with very large differences. Zero sits just outside the left dashed line.
 
-### Exercise 12
+### Exercise 13
 
 Improve the plot. Give the bars a light fill with white outlines, make the curve thicker and colored, add a solid vertical line at zero, show the x-axis in dollars, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of resamples and books and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: mathematical-model-for-the-mean-paired-difference-12
+#| label: mathematical-model-for-the-mean-paired-difference-13
 #| echo: false
 learnr2::question(
   "Improve the plot. Give the bars a light fill with white outlines, make the curve thicker and colored, add a solid vertical line at zero, show the x-axis in dollars, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of resamples and books and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -1045,7 +1095,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-the-mean-paired-difference-12-answer
+#| label: mathematical-model-for-the-mean-paired-difference-13-answer
 #| echo: true
 #| fig-alt: "Density histogram of 10,000 bootstrap mean price differences, UCLA Bookstore minus Amazon, with a blue t curve laid over it, dashed lines at the interval ends, and a solid line at $0. Bootstrap and t-model agree: the bookstore charged $0.33 to $6.83 more on average, and $0 sits just outside the interval."
 boot_dist |>
@@ -1069,13 +1119,9 @@ boot_dist |>
 
 The confidence intervals seem to indicate that the UCLA bookstore price is, on average, higher than the Amazon price, as the majority of the confidence interval is positive. A difference of a few dollars on books that cost \$65 on average is real but small.
 
-###
-
-To analyze a paired dataset, we simply analyze the differences. The randomization test, the bootstrap, and the t-model all found a difference once each book's two prices became one difference, while the unpaired test missed it.
-
 ## Summary
 
-This tutorial covered [Chapter 21: Inference for comparing paired means](https://openintrostat.github.io/ims/inference-paired-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned why paired observations are analyzed through their differences, how to test and estimate the mean paired difference by simulation, with a randomization test that shuffles within each pair and a bootstrap interval, and how to check both against the t-distribution, using new-textbook prices at the UCLA Bookstore and on Amazon.
+This tutorial covered [Chapter 21: Inference for comparing paired means](https://openintrostat.github.io/ims/inference-paired-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to analyze paired data through their differences, by simulation and with the t-distribution, using new-textbook prices at the UCLA Bookstore and on Amazon.
 
 Like the two independent sample procedures in the previous tutorial, the paired difference analysis can be done using a t-distribution. The randomization test applied to the paired differences is slightly different, however. Note that when randomizing under the paired setting, each null statistic is created by randomly assigning the group to a numerical outcome **within** the individual observational unit. The procedure for creating a confidence interval for the paired difference is almost identical to the confidence intervals created in the Inference for a Single Mean tutorial.
 
@@ -1133,11 +1179,7 @@ Your answer should look like `https://your-github-username.github.io/comparing-p
 
 ###
 
-There are certainly a handful of cases where Amazon prices are far below the UCLA Bookstore's, which suggests it is worth checking Amazon (and probably other online sites) before purchasing. But in many cases the Amazon price is above what the UCLA Bookstore charges, and most of the time the price isn't that different.
-
-###
-
-In 2010, Amazon prices were almost uniformly lower than those of the UCLA Bookstore's and by a large margin, making the case to use Amazon over the UCLA Bookstore quite compelling at that time. Now we frequently check multiple websites to find the best price.
+In many cases the Amazon price is above what the UCLA Bookstore charges, and most of the time the price isn't that different. But a handful of books are far cheaper on Amazon, so it is worth checking before buying.
 
 ## Your Answers
 

@@ -30,7 +30,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 7: Linear regression with a single predictor](https://openintrostat.github.io/ims/model-slr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to fit a least squares line, to read its slope, intercept, fitted values, and residuals, to measure a linear relationship with the correlation and $R^2$, to use a categorical predictor with two levels, and to judge how much outliers move the line.
+This tutorial covers [Chapter 7: Linear regression with a single predictor](https://openintrostat.github.io/ims/model-slr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to fit a least squares line, to read its slope, intercept, fitted values, and residuals, to measure a linear relationship with the correlation and $R^2$, to use a categorical predictor with two levels, and to judge how much outliers move the line. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -330,7 +330,7 @@ Still 0.691. The correlation value has no units and will not be affected by a li
 
 ### Exercise 8
 
-Start a new chunk that fits a linear model predicting `head_l` from `total_l`, stores it as `possum_fit`, and shows only the term names and the estimates of its coefficients. Render.
+Start a new chunk that fits a linear model predicting `head_l` from `total_l`, stores it as `possum_fit`, and shows just its estimated coefficients. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -338,7 +338,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: fitting-a-line-residuals-and-correlation-8
 #| echo: false
 learnr2::question(
-  "Start a new chunk that fits a linear model predicting head_l from total_l, stores it as possum_fit, and shows only the term names and the estimates of its coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that fits a linear model predicting head_l from total_l, stores it as possum_fit, and shows just its estimated coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -421,7 +421,7 @@ possum_fit |>
 
 ###
 
-*Residuals* are the leftover variation in the data after accounting for the model fit. The first possum's head, 94.1 mm, is above its fitted value of 93.7 mm, so its residual is positive, 0.402, while the second possum's head is below the line, so its residual, -2.63, is negative.
+*Residuals* are the leftover variation in the data after accounting for the model fit. The first possum's head, 94.1 mm, is above its fitted value of 93.7 mm, so its residual, 0.402, is positive.
 
 ### Exercise 11
 
@@ -540,6 +540,31 @@ The slope of 0.573 mm per cm becomes 5.7 mm per 10 cm, a unit a reader can pictu
 
 ### Exercise 14
 
+Describe what this graphic shows.
+
+```{r}
+#| label: fitting-a-line-residuals-and-correlation-14
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows head length against total length for 104 brushtail possums, colored by sex, with a rising regression line. Longer possums tend to have longer heads: each extra 10 cm of body goes with about 5.7 mm more head, on average.
+
+###
+
+The correlation of 0.691 measures how tightly the points cluster around this line. A correlation of 1 or -1 would put every point exactly on it.
+
+### Exercise 15
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -549,7 +574,7 @@ Fit a line to possum lengths
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: fitting-a-line-residuals-and-correlation-14
+#| label: fitting-a-line-residuals-and-correlation-15
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Fit a line to possum lengths In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -573,7 +598,7 @@ The correlation is intended to quantify the strength of a linear trend. Nonlinea
 
 ## Least squares regression and outliers
 
-Fitting linear models by eye is open to criticism since it is based on an individual's preference. This section fits the least squares line to the gift aid of 50 Elmhurst College students in `elmhurst`, measures how well it fits, and then turns to eBay auctions of Mario Kart. Gift aid is financial aid that does not need to be paid back, as opposed to a loan, and all monetary amounts are given in \$1,000s.
+Fitting linear models by eye is open to criticism since it is based on an individual's preference. This section fits the least squares line to the gift aid, in \$1,000s, of 50 Elmhurst College students in `elmhurst`, and then turns to eBay auctions of Mario Kart.
 
 ### Exercise 1
 
@@ -644,7 +669,7 @@ These five numbers are enough to find the line. The slope is $b_1 = (s_y / s_x) 
 
 ### Exercise 3
 
-Replace the code in that chunk so that it fits a linear model predicting `gift_aid` from `family_income` and shows only the term names and the estimates of its coefficients. Render.
+Replace the code in that chunk so that it fits a linear model predicting `gift_aid` from `family_income` and shows just its estimated coefficients. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -652,7 +677,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: least-squares-regression-and-outliers-3
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it fits a linear model predicting gift_aid from family_income and shows only the term names and the estimates of its coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it fits a linear model predicting gift_aid from family_income and shows just its estimated coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -670,7 +695,7 @@ lm(gift_aid ~ family_income, data = elmhurst) |>
 
 ###
 
-The slope describes the estimated difference in the predicted average outcome of *y* if the predictor variable *x* happened to be one unit larger. Both variables are in thousands of dollars, so each extra \$1,000 of family income goes with \$43.10 less aid, on average, though we cannot interpret a causal connection between the variables because these data are observational.
+The slope says that each extra \$1,000 of family income goes with \$43.10 less gift aid, on average. These data are observational, so we cannot interpret a causal connection between the variables.
 
 ### Exercise 4
 
@@ -742,7 +767,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: least-squares-regression-and-outliers-6
 #| echo: false
 learnr2::question(
-  "Replace the variances with the model's $R^2$. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the variances with the model's R squared. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -764,12 +789,37 @@ $R^2$ corresponds exactly to the squared value of the correlation: $(-0.499)^2 =
 
 ### Exercise 7
 
+In your own words, what does $R^2$ measure?
+
+```{r}
+#| label: least-squares-regression-and-outliers-7
+#| echo: false
+learnr2::question(
+  "In your own words, what does R squared measure?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+$R^2$ is the share of the variation in the outcome that the least squares line explains. For the Elmhurst model it is 0.249, so family income explains about 25% of the variation in gift aid.
+
+###
+
+$R^2$ runs from 0 to 1. A line that explains none of the variation has an $R^2$ of 0, and one that passes through every point has an $R^2$ of 1.
+
+### Exercise 8
+
 Replace the code in that chunk with a histogram of `total_pr` from `mariokart`. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: least-squares-regression-and-outliers-7
+#| label: least-squares-regression-and-outliers-8
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk with a histogram of total_pr from mariokart. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -783,7 +833,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: least-squares-regression-and-outliers-7-answer
+#| label: least-squares-regression-and-outliers-8-answer
 #| echo: true
 #| fig-alt: "Histogram of Mario Kart total price. Nearly every auction sits in a tall cluster below 80, with two isolated bars far to the right, one near 120 and one above 300."
 mariokart |>
@@ -795,14 +845,14 @@ mariokart |>
 
 Nearly every auction sold for under \$80, but two sit far off to the right, stretching the axis past \$300. In a regression, *outliers* are observations that fall far from the cloud of points.
 
-### Exercise 8
+### Exercise 9
 
 Replace the histogram with the auctions whose `total_pr` is above \$100, showing their `cond`, `total_pr`, and `title`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: least-squares-regression-and-outliers-8
+#| label: least-squares-regression-and-outliers-9
 #| echo: false
 learnr2::question(
   "Replace the histogram with the auctions whose total_pr is above \\$100, showing their cond, total_pr, and title. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -814,7 +864,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: least-squares-regression-and-outliers-8-answer
+#| label: least-squares-regression-and-outliers-9-answer
 #| echo: true
 mariokart |>
   filter(total_pr > 100) |>
@@ -825,17 +875,17 @@ mariokart |>
 
 The \$327 auction was a whole Wii console bundled with Guitar Hero 5, and the \$118 one was ten Wii games. The help page says auctions were kept only if "there were no other items included in the auction with the exception of racing wheels," yet these two bundles made it in.
 
-### Exercise 9
+### Exercise 10
 
-Replace the code in that chunk so that it fits a linear model predicting `total_pr` from `cond`, using only the auctions under \$100, and shows only the term names and the estimates. Render.
+Replace the code in that chunk so that it fits a linear model predicting `total_pr` from `cond`, using only the auctions under \$100, and shows just the estimated coefficients. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: least-squares-regression-and-outliers-9
+#| label: least-squares-regression-and-outliers-10
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it fits a linear model predicting total_pr from cond, using only the auctions under \\$100, and shows only the term names and the estimates. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it fits a linear model predicting total_pr from cond, using only the auctions under \\$100, and shows just the estimated coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -844,7 +894,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: least-squares-regression-and-outliers-9-answer
+#| label: least-squares-regression-and-outliers-10-answer
 #| echo: true
 mariokart |>
   filter(total_pr < 100) |>
@@ -857,14 +907,14 @@ mariokart |>
 
 The estimated intercept is the value of the outcome variable for the first category (i.e., the category corresponding to an indicator value of 0). R puts the levels in alphabetical order, so `new` came first: new games averaged \$53.80, and used ones \$10.90 less.
 
-### Exercise 10
+### Exercise 11
 
 Change the model so that `used` is the first category of `cond`, as in the book. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: least-squares-regression-and-outliers-10
+#| label: least-squares-regression-and-outliers-11
 #| echo: false
 learnr2::question(
   "Change the model so that used is the first category of cond, as in the book. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -876,7 +926,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: least-squares-regression-and-outliers-10-answer
+#| label: least-squares-regression-and-outliers-11-answer
 #| echo: true
 mariokart |>
   filter(total_pr < 100) |>
@@ -890,14 +940,14 @@ mariokart |>
 
 Now `condnew` is an *indicator variable*, which takes value 1 when the game is new and 0 when the game is used. Used games averaged \$42.90, and the estimated slope is the average change in the outcome variable between the two categories, \$10.90.
 
-### Exercise 11
+### Exercise 12
 
 Fit the same model to all 143 auctions, including the two bundles. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: least-squares-regression-and-outliers-11
+#| label: least-squares-regression-and-outliers-12
 #| echo: false
 learnr2::question(
   "Fit the same model to all 143 auctions, including the two bundles. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -909,7 +959,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: least-squares-regression-and-outliers-11-answer
+#| label: least-squares-regression-and-outliers-12-answer
 #| echo: true
 mariokart |>
   mutate(cond = fct_relevel(cond, "used")) |>
@@ -924,17 +974,17 @@ Two auctions out of 143 cut the gap between new and used from \$10.90 to \$6.62.
 
 ![](images/fig-outlier-plots-1.png){fig-alt="A grid of 2 by 3 scatterplots with fabricated data, all of which contain at least one outlying observation. The top row of plots contains original x-y data plots with a least squares regression line. The bottom row of plots is a series of residual plot with predicted value on the x-axis and residual on the y-axis. The first column of plots gives an example of an outlier in the bivariate model which does not impact the least squares regression line. The second column gives an example of a point which is outlying in both the x and y directions but it is not a model outlier. The third column gives an example of a point that pulls the regression line toward it, impacting the least squares line."}
 
-### Exercise 12
+### Exercise 13
 
 Replace the coefficient table with a table showing the $R^2$ of both models: one fit to all auctions and one fit to the auctions under \$100. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: least-squares-regression-and-outliers-12
+#| label: least-squares-regression-and-outliers-13
 #| echo: false
 learnr2::question(
-  "Replace the coefficient table with a table showing the $R^2$ of both models: one fit to all auctions and one fit to the auctions under \\$100. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the coefficient table with a table showing the R squared of both models: one fit to all auctions and one fit to the auctions under \\$100. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -943,7 +993,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: least-squares-regression-and-outliers-12-answer
+#| label: least-squares-regression-and-outliers-13-answer
 #| echo: true
 bind_rows(
   all = lm(total_pr ~ cond, data = mariokart) |>
@@ -959,14 +1009,14 @@ bind_rows(
 
 With the two bundles, condition explains 1.6% of the variation in price, and without them, 35.1%. A good practice for dealing with outlying observations is to produce two analyses: one with and one without the outlying observations.
 
-### Exercise 13
+### Exercise 14
 
 Replace the table with a scatterplot of `total_pr` against an indicator equal to 1 for new games and 0 for used ones, for the auctions under \$100. Jitter the points a little horizontally, and add the least squares line. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: least-squares-regression-and-outliers-13
+#| label: least-squares-regression-and-outliers-14
 #| echo: false
 learnr2::question(
   "Replace the table with a scatterplot of total_pr against an indicator equal to 1 for new games and 0 for used ones, for the auctions under \\$100. Jitter the points a little horizontally, and add the least squares line. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -980,7 +1030,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: least-squares-regression-and-outliers-13-answer
+#| label: least-squares-regression-and-outliers-14-answer
 #| echo: true
 #| fig-alt: "Scatterplot of Mario Kart total price against condition coded 0 for used and 1 for new, with points jittered horizontally and a least squares line. The line rises from about 43 at 0 to about 54 at 1, the two group averages."
 mariokart |>
@@ -995,14 +1045,14 @@ mariokart |>
 
 To incorporate the game condition variable into a regression equation, we must convert the categories into a numerical form. Once condition is 0 or 1, the least squares line runs from the used mean at 0 to the new mean at 1.
 
-### Exercise 14
+### Exercise 15
 
 Improve the scatterplot. Label the x-axis ticks with the condition names, show prices in dollars, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of auctions and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: least-squares-regression-and-outliers-14
+#| label: least-squares-regression-and-outliers-15
 #| echo: false
 learnr2::question(
   "Improve the scatterplot. Label the x-axis ticks with the condition names, show prices in dollars, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of auctions and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -1016,7 +1066,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: least-squares-regression-and-outliers-14-answer
+#| label: least-squares-regression-and-outliers-15-answer
 #| echo: true
 #| fig-alt: "Jittered scatterplot of total price, auction plus shipping, for 141 eBay auctions of Mario Kart Wii under 100 dollars, by condition, Used (0) or New (1), with a least squares line joining the two groups. New copies sold for about 10.90 dollars more than used ones."
 mariokart |>
@@ -1040,9 +1090,30 @@ mariokart |>
 
 The slope of this line is the \$10.90 difference between conditions, and its intercept is the used average. The intercept and slope interpretations do not change when modeling categorical variables with two levels.
 
+### Exercise 16
+
+Describe what this graphic shows.
+
+```{r}
+#| label: least-squares-regression-and-outliers-16
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
 ###
 
-Points that fall horizontally away from the center of the cloud tend to pull harder on the line, so we call them points with *high leverage* or *leverage points*, like the point on the right of plot E. The two bundles sit at 0 or 1 like every other auction, so they are not leverage points, but they still moved the line.
+The graphic shows the total price of 141 eBay auctions of Mario Kart Wii, used or new, with a line joining the two group averages. New copies sold for about \$10.90 more than used ones.
+
+###
+
+Points that fall horizontally away from the center of the cloud tend to pull harder on the line, so we call them points with *high leverage*, like the point on the right of plot E. The two bundles sit at 0 or 1 like every other auction, so they are not leverage points.
 
 ![](images/fig-outlier-plots-2.png){fig-alt="A grid of 2 by 3 scatterplots with fabricated data, all of which contain at least one outlying observation. The top row of plots contains original x-y data plots with a least squares regression line. The bottom row of plots is a series of residual plot with predicted value on the x-axis and residual on the y-axis. The first column of plots gives an example of a small cloud of points that drags the regression line toward it. The second column gives an example of a point which is outlying enough in both the x and y direction that it changes a model which has no linearity into what seems like a strong positive relationship. The third column gives an example of a point that is far in both the x and y directions but is in-line with the regression model and has very little impact on the least squares regression line."}
 
@@ -1111,7 +1182,6 @@ A regression line, unlike a correlation, depends on which variable predicts whic
 ###
 
 Linear regression is simply a modeling framework. The truth is almost always much more complex than a simple line.
-
 
 ## Your Answers
 

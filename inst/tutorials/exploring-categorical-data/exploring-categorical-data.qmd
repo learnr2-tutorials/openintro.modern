@@ -31,7 +31,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 4: Exploring categorical data](https://openintrostat.github.io/ims/explore-categorical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to summarize one or two categorical variables with contingency tables and bar plots, to read row and column proportions, and to compare a numerical variable across groups.
+This tutorial covers [Chapter 4: Exploring categorical data](https://openintrostat.github.io/ims/explore-categorical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to summarize one or two categorical variables with contingency tables and bar plots, to read row and column proportions, and to compare a numerical variable across groups. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -103,7 +103,7 @@ library(ggridges)
 
 ## Contingency tables and bar plots
 
-We will examine the relationship between `homeownership`, which for the `loans` data can take a value of `rent`, `mortgage` (owns but has a mortgage), or `own`, and `application_type`, which indicates whether the loan application was made with a partner or whether it was an individual application.
+This section examines the relationship between two categorical variables: `homeownership`, whether a borrower rents, has a mortgage, or owns outright, and `application_type`, whether the loan application was made with a partner or alone.
 
 ### Exercise 1
 
@@ -160,7 +160,7 @@ loans_full_schema |>
 
 ###
 
-Loans from Lending Club are typically for small items or for cash, not for homes, so `homeownership` describes the borrower, not the loan. The levels arrive in capitals and in alphabetical order, while the book writes them in lowercase from no ownership to full ownership: rent, mortgage, own.
+Loans from Lending Club are typically for small items or for cash, not for homes, so `homeownership` describes the borrower, not the loan. The levels arrive in capitals and in alphabetical order, while the book orders them rent, mortgage, own.
 
 ### Exercise 3
 
@@ -219,13 +219,15 @@ loans <- loans_full_schema |>
 loans
 ```
 
+The rest of this section uses this object. If your numbers differ from ours, replace your code with ours.
+
 ###
 
 We will refer to this modified dataset as `loans`. Recoding a categorical variable changes its labels and order, never its counts.
 
 ### Exercise 5
 
-Start a new chunk that counts the loans in each combination of `application_type` and `homeownership`, then spreads the result into a table with one row per `application_type` and one column per level of `homeownership`. Render.
+Start a new chunk that makes a table of loan counts with one row per `application_type` and one column per level of `homeownership`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -233,7 +235,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: contingency-tables-and-bar-plots-5
 #| echo: false
 learnr2::question(
-  "Start a new chunk that counts the loans in each combination of application_type and homeownership, then spreads the result into a table with one row per application_type and one column per level of homeownership. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that makes a table of loan counts with one row per application_type and one column per level of homeownership. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -284,11 +286,11 @@ loans |>
 
 ###
 
-A *bar plot* is a common way to display a single categorical variable, and converting its counts into proportions shows that 47.9% of the 10,000 borrowers have a mortgage, 38.6% rent, and 13.5% own outright. The bars appear in the order rent, mortgage, own because that is the order of the levels you set.
+A *bar plot* is a common way to display a single categorical variable. The tallest bar, mortgage, holds 47.9% of the 10,000 borrowers, and the bars follow the order of the levels you set.
 
 ### Exercise 7
 
-Replace the code in that chunk with a stacked bar plot: the count of loans at each level of `homeownership`, with each bar filled by `application_type`. Render.
+Replace the code in that chunk with a stacked bar plot: the count of loans at each level of `homeownership`, with each bar split by `application_type`. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -296,7 +298,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: contingency-tables-and-bar-plots-7
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a stacked bar plot: the count of loans at each level of homeownership, with each bar filled by application_type. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk with a stacked bar plot: the count of loans at each level of homeownership, with each bar split by application_type. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -350,7 +352,7 @@ loans |>
 
 ###
 
-This *dodged bar plot* most clearly displays that within each level of homeownership, individual applications are more common than joint applications. When two groups are of very different sizes, as we see in the group `own` relative to either of the other two groups, it is difficult to discern if there is an association between the variables.
+This *dodged bar plot* most clearly displays that within each level of homeownership, individual applications are more common than joint applications. When groups differ greatly in size, as `own` does from the other two, it is hard to see whether the variables are associated.
 
 ### Exercise 9
 
@@ -414,19 +416,44 @@ loans |>
 
 ###
 
-Here the value 0.906 indicates that 90.6% of renters applied as individuals for the loan, against 80.2% of mortgage holders and 86.5% of owners. Row proportions and column proportions answer different questions.
+Here the value 0.906 indicates that 90.6% of renters applied as individuals for the loan. Row proportions and column proportions answer different questions.
 
 ### Exercise 11
 
-Replace the code in that chunk so that it uses `email` to calculate, for each email `format`, the proportion of messages that are `spam`. Label the formats `"text"` and `"HTML"`. Render.
-
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In your own words, what is the difference between row proportions and column proportions?
 
 ```{r}
 #| label: contingency-tables-and-bar-plots-11
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it uses email to calculate, for each email format, the proportion of messages that are spam. Label the formats \"text\" and \"HTML\". Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "In your own words, what is the difference between row proportions and column proportions?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+Row proportions divide each count by its row total, so each row sums to 1: 0.411 of individual applicants rent. Column proportions divide each count by its column total: 0.906 of renters applied as individuals.
+
+###
+
+Row and column proportions can also be thought of as *conditional proportions* as they tell us about the proportion of observations in a given level of a categorical variable conditional on the level of another categorical variable.
+
+### Exercise 12
+
+Replace the code in that chunk so that it uses `email` to calculate the proportion of messages that are `spam` for each `format`, plain text or HTML. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: contingency-tables-and-bar-plots-12
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that it uses email to calculate the proportion of messages that are spam for each format, plain text or HTML. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -435,7 +462,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: contingency-tables-and-bar-plots-11-answer
+#| label: contingency-tables-and-bar-plots-12-answer
 #| echo: true
 email |>
   mutate(format = if_else(format == 1, "HTML", "text")) |>
@@ -444,19 +471,19 @@ email |>
 
 ###
 
-A higher fraction of plain text emails are spam (209/1195 = 17.5%) than compared to HTML emails (158/2726 = 5.8%). Usually it is most useful to "condition" on the explanatory variable, here the format.
+A higher fraction of plain text emails are spam, 17.5%, than HTML emails, 5.8%. Usually it is most useful to "condition" on the explanatory variable, here the format.
 
-### Exercise 12
+### Exercise 13
 
-Replace the code in that chunk with a stacked bar plot of `homeownership` filled by `application_type`, with every bar stretched to the same height to show the proportion of each `application_type` within each level of `homeownership`. Render.
+Replace the code in that chunk with a stacked bar plot of `homeownership` and `application_type` in which every bar reaches the same height, so that it shows proportions instead of counts. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: contingency-tables-and-bar-plots-12
+#| label: contingency-tables-and-bar-plots-13
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a stacked bar plot of homeownership filled by application_type, with every bar stretched to the same height to show the proportion of each application_type within each level of homeownership. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk with a stacked bar plot of homeownership and application_type in which every bar reaches the same height, so that it shows proportions instead of counts. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -467,7 +494,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: contingency-tables-and-bar-plots-12-answer
+#| label: contingency-tables-and-bar-plots-13-answer
 #| echo: true
 #| fig-alt: "Filled bar chart of the proportion of loans by homeownership, with fill showing application type, individual or joint, each bar reaching 1. The joint share differs across groups, about 0.2 for mortgage, under 0.15 for own, and under 0.1 for rent."
 loans |>
@@ -479,14 +506,14 @@ loans |>
 
 This is a *standardized bar plot*, also known as a *filled bar plot*. Since the proportions of joint and individual loans vary across the groups, we can conclude that the two variables are associated for this sample.
 
-### Exercise 13
+### Exercise 14
 
 Improve the standardized bar plot: show the y-axis as percentages, and add a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of loans. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: contingency-tables-and-bar-plots-13
+#| label: contingency-tables-and-bar-plots-14
 #| echo: false
 learnr2::question(
   "Improve the standardized bar plot: show the y-axis as percentages, and add a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of loans. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -500,7 +527,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: contingency-tables-and-bar-plots-13-answer
+#| label: contingency-tables-and-bar-plots-14-answer
 #| echo: true
 #| fig-alt: "Filled bar chart of the share of 10,000 Lending Club loans by homeownership, rent, mortgage, and own, with fill showing application type, individual or joint. Joint applications are twice as common among borrowers with a mortgage, about 20%, as among renters, about 10%."
 loans |>
@@ -520,7 +547,32 @@ loans |>
 
 The major downside of the standardized version is that we lose all sense of how many cases each of the bars represents. The 1,353 owners look as weighty as the 4,789 mortgage holders.
 
-### Exercise 14
+### Exercise 15
+
+Describe what this graphic shows.
+
+```{r}
+#| label: contingency-tables-and-bar-plots-15
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows, for borrowers who rent, have a mortgage, or own, the share of the 10,000 Lending Club loans that were individual or joint applications. Joint applications are twice as common among borrowers with a mortgage, about 20%, as among renters, about 10%.
+
+###
+
+A standardized bar plot shows the same proportions as the table of column proportions, one bar for each level of `homeownership`. The table gives exact values, and the plot makes the differences easier to see.
+
+### Exercise 16
 
 Commit `analysis.qmd` with the message below, and push.
 
@@ -531,7 +583,7 @@ Summarize homeownership and application type
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: contingency-tables-and-bar-plots-14
+#| label: contingency-tables-and-bar-plots-16
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Summarize homeownership and application type In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -553,7 +605,7 @@ The chapter also shows mosaic plots, pie charts, and waffle charts of the same d
 
 ## Comparing numerical data across groups
 
-We will revisit the `county` dataset and compare the median household income for counties that gained population from 2010 to 2017 versus counties that had no gain.
+This section returns to `county` and compares the median household income of counties that gained population from 2010 to 2017 with that of counties that had no gain.
 
 ### Exercise 1
 
@@ -615,7 +667,7 @@ We are missing 2017 population data from 3 of the counties, all in Alaska, so th
 
 ### Exercise 3
 
-Replace the code in that chunk so that it counts the counties whose `pop_change` is negative, zero, and positive, labeled `"loss"`, `"no change"`, and `"gain"`. Render.
+Replace the code in that chunk so that it counts the counties whose `pop_change` is negative, zero, and positive. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -623,7 +675,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: comparing-numerical-data-across-groups-3
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it counts the counties whose pop_change is negative, zero, and positive, labeled \"loss\", \"no change\", and \"gain\". Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it counts the counties whose pop_change is negative, zero, and positive. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -647,7 +699,7 @@ Of the 3,139 counties with 2017 population data, in 1,541 the population increas
 
 ### Exercise 4
 
-Replace the code in that chunk so that it drops the counties with a missing `pop_change` or `median_hh_income`, adds a variable `change` equal to `"gain"` when `pop_change` is positive and `"no gain"` otherwise, stores the result as `county_change`, and counts the counties in each `change` group. Render.
+Replace the code in that chunk so that it drops counties with a missing `pop_change` or `median_hh_income`, adds a variable `change` recording whether each county gained population, and stores the result as `county_change`. Count the counties in each `change` group. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -655,7 +707,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: comparing-numerical-data-across-groups-4
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it drops the counties with a missing pop_change or median_hh_income, adds a variable change equal to \"gain\" when pop_change is positive and \"no gain\" otherwise, stores the result as county_change, and counts the counties in each change group. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it drops counties with a missing pop_change or median_hh_income, adds a variable change recording whether each county gained population, and stores the result as county_change. Count the counties in each change group. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -673,6 +725,8 @@ county_change <- county |>
 county_change |>
   count(change)
 ```
+
+The rest of this section uses this object. If your numbers differ from ours, replace your code with ours.
 
 ###
 
@@ -818,7 +872,7 @@ county_change |>
 
 ###
 
-The side-by-side box plots are especially useful for comparing centers and spreads, while the hollow histograms are more useful for seeing distribution shape, skew, modes, and potential anomalies. The gain group's box is wider: its IQR is \$16,241 against \$13,031.
+The side-by-side box plots are especially useful for comparing centers and spreads, while the hollow histograms are more useful for seeing distribution shape, skew, modes, and potential anomalies. The gain group's box is wider: the middle half of its incomes spans \$16,241, against \$13,031.
 
 ### Exercise 9
 
@@ -889,7 +943,7 @@ county_change |>
 
 ###
 
-Most metro counties grew, 829 of 1,165, while most non-metro counties did not, 1,261 of 1,971. Growth and metro status are associated, so the income gap might belong to either one.
+Most metro counties grew, 829 of 1,165, while most non-metro counties did not. Growth and metro status are associated, so the income gap might belong to either one.
 
 ### Exercise 11
 
@@ -1009,17 +1063,38 @@ county_change |>
 
 ###
 
-The non-metro counties with no gain fill the most crowded panel, 1,261 of the 3,136 counties. Adding a fourth variable, `median_edu`, the median education level in the county, the book finds that regardless of the location or change in population, there is an increase in median household income from individuals with only a HS diploma, to individuals with some college, to individuals with a Bachelor's degree.
+The non-metro counties with no gain fill the most crowded panel, 1,261 of the 3,136 counties.
+
+### Exercise 14
+
+Describe what this graphic shows.
+
+```{r}
+#| label: comparing-numerical-data-across-groups-14
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
 
 ###
 
-Mastery of this content will be crucial for understanding the methods and techniques introduced in the rest of the book. Two-way tables of counts return later in the book as the basis of a hypothesis test.
+The graphic shows histograms of median household income for 3,136 US counties, in four panels for population gain or no gain and metro or not. Metro counties earn more whether or not they grew, and growing counties earn more either way.
+
+###
+
+Adding a fourth variable, `median_edu`, the median education level in the county, the book finds that regardless of the location or change in population, median household income rises from counties where the median is a high school diploma, to some college, to a Bachelor's degree.
 
 ## Summary
 
 This tutorial covered [Chapter 4: Exploring categorical data](https://openintrostat.github.io/ims/explore-categorical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to summarize one or two categorical variables with contingency tables and bar plots, to read row and column proportions, and to compare a numerical variable across groups.
 
-Fluently working with categorical variables is an important skill for data analysts. In this tutorial we have introduced different visualizations and numerical summaries applied to categorical variables. The graphical visualizations are even more descriptive when two variables are presented simultaneously. We presented bar plots and estimations of conditional proportions.
+Fluently working with categorical variables is an important skill for data analysts. We presented bar plots and estimations of conditional proportions, which are even more descriptive when two variables are presented simultaneously.
 
 For more on choosing among bar plots, read the "[Visualizing amounts](https://clauswilke.com/dataviz/visualizing-amounts.html)" and "[Visualizing proportions](https://clauswilke.com/dataviz/visualizing-proportions.html)" chapters of Claus Wilke's *Fundamentals of Data Visualization*, by the author of **ggridges**.
 
@@ -1075,11 +1150,7 @@ Your answer should look like `https://your-github-username.github.io/exploring-c
 
 ###
 
-Row and column proportions can also be thought of as *conditional proportions* as they tell us about the proportion of observations in a given level of a categorical variable conditional on the level of another categorical variable.
-
-###
-
-Before settling on one form for a table, it is important to consider each to ensure that the most useful table is constructed. However, sometimes it simply isn't clear which, if either, is more useful.
+Before settling on row or column proportions, consider each to ensure that the most useful table is constructed. However, sometimes it simply isn't clear which, if either, is more useful.
 
 ## Your Answers
 

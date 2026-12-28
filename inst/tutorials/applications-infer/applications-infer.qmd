@@ -29,7 +29,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 23: Applications: Infer](https://openintrostat.github.io/ims/inference-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to carry a real experiment on redundant adjectives through the computational methods of inference, a bootstrap confidence interval for one mean, a randomization test for paired means, and randomization tests for two independent means, checking each against the $t$-distribution.
+This tutorial covers [Chapter 23: Applications: Infer](https://openintrostat.github.io/ims/inference-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to carry a real experiment on redundant adjectives through the computational methods of inference, a bootstrap confidence interval for one mean, a randomization test for paired means, and randomization tests for two independent means, checking each against the $t$-distribution. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -285,7 +285,7 @@ There are a total of 44 subjects in the study (22 English and 22 Spanish speaker
 
 ### Exercise 5
 
-The file does not say which display each question used. Following the authors' own analysis script, the chapter treats questions 1 to 10 as the 4-item displays and questions 11 to 20 as the 16-item displays. Replace the count with a new column, `items`, that records 4 or 16 for each question, and then count the rows for each combination of `language` and `items`. Render.
+Replace the count with a new column, `items`, that records the display size: 4 for questions 1 to 10 and 16 for questions 11 to 20, as the chapter does. Count the rows for each `language` and `items`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -293,7 +293,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: a-confidence-interval-for-one-mean-5
 #| echo: false
 learnr2::question(
-  "The file does not say which display each question used. Following the authors' own analysis script, the chapter treats questions 1 to 10 as the 4-item displays and questions 11 to 20 as the 16-item displays. Replace the count with a new column, items, that records 4 or 16 for each question, and then count the rows for each combination of language and items. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the count with a new column, items, that records the display size: 4 for questions 1 to 10 and 16 for questions 11 to 20, as the chapter does. Count the rows for each language and items. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -319,7 +319,7 @@ Each subject was asked 10 questions for each type of image (with a different lay
 
 ### Exercise 6
 
-Replace the count so that the code creates `redundant`, a tibble with one row for each speaker and display size: `language`, `subject`, `items`, and `redundant_perc`, the percentage of that speaker's 10 answers that used a redundant adjective. Print `redundant`. Render.
+Replace the count so that the code creates `redundant`, with one row for each speaker and display size and a column `redundant_perc`, the percentage of that speaker's 10 answers that used a redundant adjective. Print `redundant`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -327,7 +327,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: a-confidence-interval-for-one-mean-6
 #| echo: false
 learnr2::question(
-  "Replace the count so that the code creates redundant, a tibble with one row for each speaker and display size: language, subject, items, and redundant_perc, the percentage of that speaker's 10 answers that used a redundant adjective. Print redundant. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the count so that the code creates redundant, with one row for each speaker and display size and a column redundant_perc, the percentage of that speaker's 10 answers that used a redundant adjective. Print redundant. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -347,6 +347,8 @@ redundant <- read_csv("data/redundant_adjectives.csv", show_col_types = FALSE) |
 
 redundant
 ```
+
+The rest of this tutorial uses this object. If your numbers differ from ours, replace your code with ours.
 
 ###
 
@@ -411,7 +413,7 @@ redundant |>
 
 ###
 
-English speakers used a redundant adjective in 37.3% of 4-item displays and 80.5% of 16-item displays, Spanish speakers in 2.7% and 61.4%. English speakers are more likely than Spanish speakers to use redundant adjectives, and in both languages, subjects are more likely to use a redundant adjective when there are more items in the image (i.e., in a denser display).
+English speakers are more likely than Spanish speakers to use redundant adjectives, 37.3% against 2.7% with 4 items. In both languages, subjects are more likely to use a redundant adjective when there are more items in the image (i.e., in a denser display).
 
 ### Exercise 9
 
@@ -476,7 +478,7 @@ boot_eng_4
 
 ###
 
-Each row is the mean of one resample of the original data, drawn with replacement, using the same sample size as the original data. With bootstrapping, the analyst is not forcing the null hypothesis to be true (or false, for that matter), but instead, they are replicating the variability seen in taking repeated samples from a population.
+Each row is the mean of one resample of the original data, drawn with replacement, using the same sample size as the original data. With bootstrapping, the analyst is not forcing the null hypothesis to be true, but is instead replicating the variability seen in taking repeated samples from a population.
 
 ### Exercise 11
 
@@ -509,7 +511,7 @@ Our interval, 19.1% to 56.4%, matches the chapter's because we used the same see
 
 ### Exercise 12
 
-The chapter's recap describes a second bootstrap interval, the bootstrap standard error (SE) interval, given by the original observed statistic plus or minus some multiple (e.g., 2) of SEs. Replace the code in that chunk so that it calculates the observed mean for English speakers with 4-item displays, the standard deviation of the bootstrap means as the SE, and the interval from the mean minus 2 SEs to the mean plus 2 SEs. Render.
+Replace the code in that chunk so that it calculates a second kind of bootstrap interval for the same mean, the bootstrap standard error (SE) interval: the observed mean plus or minus 2 SEs. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -517,7 +519,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: a-confidence-interval-for-one-mean-12
 #| echo: false
 learnr2::question(
-  "The chapter's recap describes a second bootstrap interval, the bootstrap standard error (SE) interval, given by the original observed statistic plus or minus some multiple (e.g., 2) of SEs. Replace the code in that chunk so that it calculates the observed mean for English speakers with 4-item displays, the standard deviation of the bootstrap means as the SE, and the interval from the mean minus 2 SEs to the mean plus 2 SEs. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates a second kind of bootstrap interval for the same mean, the bootstrap standard error (SE) interval: the observed mean plus or minus 2 SEs. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -542,7 +544,7 @@ The SE interval, 17.1% to 57.4%, is a little wider than the percentile interval 
 
 ### Exercise 13
 
-Check the bootstrap against the mathematical model. Replace the code in that chunk with a 95% confidence interval for the same mean from the $t$-distribution, done by a single function built for it. Render.
+Check the bootstrap against the mathematical model. Replace the code in that chunk with a 95% confidence interval for the same mean from the $t$-distribution. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -550,7 +552,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: a-confidence-interval-for-one-mean-13
 #| echo: false
 learnr2::question(
-  "Check the bootstrap against the mathematical model. Replace the code in that chunk with a 95% confidence interval for the same mean from the $t$-distribution, done by a single function built for it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Check the bootstrap against the mathematical model. Replace the code in that chunk with a 95% confidence interval for the same mean from the $t$-distribution. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -568,7 +570,7 @@ redundant |>
 
 ###
 
-The $t$-interval, 15.7% to 58.8% on 21 degrees of freedom, is wider still, and its normality condition is shaky with 22 values in two clumps at 0 and 100. When there is a difference in the conclusions, it is often the case that the computational method relies on fewer technical conditions and is therefore more appropriate to use.
+The $t$-interval, 15.7% to 58.8%, is wider still, and its normality condition is shaky for data in two clumps. When there is a difference in the conclusions, the computational method often relies on fewer technical conditions and is therefore more appropriate to use.
 
 ### Exercise 14
 
@@ -691,7 +693,7 @@ An important feature of randomization tests is that the data are permuted in suc
 
 ### Exercise 1
 
-Start a new chunk that keeps only the English speakers in `redundant` and reshapes them so that each speaker is one row, with their 4-item and 16-item percentages in two columns, `perc_4` and `perc_16`. Add a column `diff`, the 16-item percentage minus the 4-item percentage. Render.
+Start a new chunk that counts how many English speakers had each value of `diff`, the change in a speaker's `redundant_perc` from the 4-item to the 16-item display. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -699,7 +701,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: testing-paired-and-independent-means-1
 #| echo: false
 learnr2::question(
-  "Start a new chunk that keeps only the English speakers in redundant and reshapes them so that each speaker is one row, with their 4-item and 16-item percentages in two columns, perc_4 and perc_16. Add a column diff, the 16-item percentage minus the 4-item percentage. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that counts how many English speakers had each value of diff, the change in a speaker's redundant_perc from the 4-item to the 16-item display. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -714,16 +716,17 @@ redundant |>
   filter(language == "English") |>
   pivot_wider(id_cols = subject, names_from = items,
               names_prefix = "perc_", values_from = redundant_perc) |>
-  mutate(diff = perc_16 - perc_4)
+  mutate(diff = perc_16 - perc_4) |>
+  count(diff)
 ```
 
 ###
 
-The English speaking participants were each evaluated on both the 4 item and the 16 item displays. Therefore, the variable of interest is the difference in redundant percentage.
+The English speaking participants were each evaluated on both the 4 item and the 16 item displays, so the variable of interest is the difference in redundant percentage. Eleven speakers did not change at all, and all 11 who did used more redundant adjectives with 16 items.
 
 ### Exercise 2
 
-Change the code so that it ends by counting how many speakers had each value of `diff`. Render.
+Replace the count with the mean of `diff`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -731,7 +734,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: testing-paired-and-independent-means-2
 #| echo: false
 learnr2::question(
-  "Change the code so that it ends by counting how many speakers had each value of diff. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the count with the mean of diff. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -747,39 +750,6 @@ redundant |>
   pivot_wider(id_cols = subject, names_from = items,
               names_prefix = "perc_", values_from = redundant_perc) |>
   mutate(diff = perc_16 - perc_4) |>
-  count(diff)
-```
-
-###
-
-Eleven speakers did not change at all, and all 11 who did used more redundant adjectives with 16 items, by 70 to 100 points. No English speaker went the other way.
-
-### Exercise 3
-
-Replace the count with the mean of `diff`. Render.
-
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
-
-```{r}
-#| label: testing-paired-and-independent-means-3
-#| echo: false
-learnr2::question(
-  "Replace the count with the mean of diff. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{r}
-#| label: testing-paired-and-independent-means-3-answer
-#| echo: true
-redundant |>
-  filter(language == "English") |>
-  pivot_wider(id_cols = subject, names_from = items,
-              names_prefix = "perc_", values_from = redundant_perc) |>
-  mutate(diff = perc_16 - perc_4) |>
   summarize(mean_diff = mean(diff))
 ```
 
@@ -787,14 +757,14 @@ redundant |>
 
 The mean difference is 43.18 percentage points, the chapter's $\bar{x}_{diff}$. Although the redundancy percentages seem higher in the 16 item task, a hypothesis test will tell us whether the differences observed in the data could be due to natural variability.
 
-### Exercise 4
+### Exercise 3
 
 Replace the mean so that the code creates `null_eng`, the mean differences from 1,000 shuffles under the null hypothesis that display size makes no difference, shuffling each speaker's two percentages between the displays. Set the seed to 74 first. Print `null_eng`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: testing-paired-and-independent-means-4
+#| label: testing-paired-and-independent-means-3
 #| echo: false
 learnr2::question(
   "Replace the mean so that the code creates null_eng, the mean differences from 1,000 shuffles under the null hypothesis that display size makes no difference, shuffling each speaker's two percentages between the displays. Set the seed to 74 first. Print null_eng. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -806,7 +776,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: testing-paired-and-independent-means-4-answer
+#| label: testing-paired-and-independent-means-3-answer
 #| echo: true
 set.seed(74)
 null_eng <- redundant |>
@@ -826,14 +796,14 @@ null_eng
 
 The computational method for a paired difference shuffles the observed percentage across the two groups (4 item vs 16 item) but **within** a single participant. Swapping a speaker's two percentages flips the sign of their difference, so each shuffle is a random choice of plus or minus for each of the 22 differences.
 
-### Exercise 5
+### Exercise 4
 
 Replace the line that prints `null_eng` with one that calculates the mean, the smallest, and the largest of the 1,000 shuffled mean differences. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: testing-paired-and-independent-means-5
+#| label: testing-paired-and-independent-means-4
 #| echo: false
 learnr2::question(
   "Replace the line that prints null_eng with one that calculates the mean, the smallest, and the largest of the 1,000 shuffled mean differences. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -845,7 +815,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: testing-paired-and-independent-means-5-answer
+#| label: testing-paired-and-independent-means-4-answer
 #| echo: true
 null_eng |>
   summarize(mean = mean(stat), min = min(stat), max = max(stat))
@@ -853,16 +823,16 @@ null_eng |>
 
 ###
 
-The distribution is centered at 0, since the structure of randomly assigning redundancy percentages to each item display will balance the data out such that the average of any differences will be zero. Our shuffles ranged from -43.18 to 36.8: none reached the observed 43.18, and one matched it in the other direction.
+The distribution is centered at 0, since randomly assigning each speaker's two percentages to the displays balances the differences out. Our shuffles ranged from -43.18 to 36.8, so none reached the observed 43.18 and one matched it in the other direction.
 
-### Exercise 6
+### Exercise 5
 
 Replace that line with one that calculates the p-value: the proportion of shuffles whose mean difference is at least as far from 0 as the observed 43.18, in either direction. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: testing-paired-and-independent-means-6
+#| label: testing-paired-and-independent-means-5
 #| echo: false
 learnr2::question(
   "Replace that line with one that calculates the p-value: the proportion of shuffles whose mean difference is at least as far from 0 as the observed 43.18, in either direction. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -874,7 +844,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: testing-paired-and-independent-means-6-answer
+#| label: testing-paired-and-independent-means-5-answer
 #| echo: true
 null_eng |>
   summarize(p_value = mean(abs(stat) >= 43.18))
@@ -882,19 +852,19 @@ null_eng |>
 
 ###
 
-Our p-value is 0.001, one shuffle in 1,000, and the chapter reports a p-value that is approximately 0. With all 11 nonzero differences positive, the observed 43.18 is the most extreme mean a shuffle can produce, so the exact p-value is 2 in $2^{11}$, about 0.001.
+Our p-value is 0.001, one shuffle in 1,000, and the chapter reports a p-value that is approximately 0. Since all 11 nonzero differences are positive, no shuffle can produce a mean further from 0 than the observed one.
 
-### Exercise 7
+### Exercise 6
 
-Check the randomization test against the mathematical model. Replace the code in that chunk with a paired $t$-test of `diff` against a null value of 0, done by a single function built for it. Render.
+Check the randomization test against the mathematical model. Replace the code in that chunk with a paired $t$-test of `diff` against a null value of 0. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: testing-paired-and-independent-means-7
+#| label: testing-paired-and-independent-means-6
 #| echo: false
 learnr2::question(
-  "Check the randomization test against the mathematical model. Replace the code in that chunk with a paired $t$-test of diff against a null value of 0, done by a single function built for it. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Check the randomization test against the mathematical model. Replace the code in that chunk with a paired $t$-test of diff against a null value of 0. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -903,7 +873,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: testing-paired-and-independent-means-7-answer
+#| label: testing-paired-and-independent-means-6-answer
 #| echo: true
 redundant |>
   filter(language == "English") |>
@@ -917,14 +887,14 @@ redundant |>
 
 The $t$-test gives T = 4.48 on 21 degrees of freedom and a p-value of 0.0002. With such a small p-value, we reject the null hypothesis and conclude that the data provide convincing evidence of a difference in mean redundant adjective usage percentages across different displays for English speakers.
 
-### Exercise 8
+### Exercise 7
 
 Now compare the languages. Replace the code in that chunk with the observed difference in mean `redundant_perc`, English minus Spanish, for the 4-item displays only. Use **infer**. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: testing-paired-and-independent-means-8
+#| label: testing-paired-and-independent-means-7
 #| echo: false
 learnr2::question(
   "Now compare the languages. Replace the code in that chunk with the observed difference in mean redundant_perc, English minus Spanish, for the 4-item displays only. Use infer. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -936,7 +906,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: testing-paired-and-independent-means-8-answer
+#| label: testing-paired-and-independent-means-7-answer
 #| echo: true
 redundant |>
   filter(items == 4) |>
@@ -946,19 +916,19 @@ redundant |>
 
 ###
 
-English speakers were 34.5 points more redundant than Spanish speakers with 4 items. The English speakers are independent from the Spanish speakers, but since the same subjects were shown the two types of displays, we can't combine data from the two display types (4 objects and 16 objects) together while maintaining independence of observations.
+English speakers were 34.5 points more redundant than Spanish speakers with 4 items. Since the same subjects were shown both types of displays, we can't combine data from the two display types while maintaining independence of observations.
 
-### Exercise 9
+### Exercise 8
 
-Change the code so that, after setting the seed to 74, it shuffles the language labels among the 44 speakers 1,000 times, calculates the difference in means for each shuffle, and returns the two-sided p-value for the observed difference of 34.5. Render.
+Change the code so that it finds the two-sided p-value for that difference from 1,000 shuffles of the language labels, with the seed set to 74 first. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: testing-paired-and-independent-means-9
+#| label: testing-paired-and-independent-means-8
 #| echo: false
 learnr2::question(
-  "Change the code so that, after setting the seed to 74, it shuffles the language labels among the 44 speakers 1,000 times, calculates the difference in means for each shuffle, and returns the two-sided p-value for the observed difference of 34.5. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Change the code so that it finds the two-sided p-value for that difference from 1,000 shuffles of the language labels, with the seed set to 74 first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -967,7 +937,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: testing-paired-and-independent-means-9-answer
+#| label: testing-paired-and-independent-means-8-answer
 #| echo: true
 set.seed(74)
 redundant |>
@@ -983,14 +953,14 @@ redundant |>
 
 Our p-value is 0.002: 2 of 1,000 shuffles were as far from 0 as 34.5. Here, the randomization process is slightly different than the paired setting (because the English and Spanish speakers do not have a natural pairing across the two groups).
 
-### Exercise 10
+### Exercise 9
 
 Change the code to run the same test for the 16-item displays, where the observed difference is 19.1. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: testing-paired-and-independent-means-10
+#| label: testing-paired-and-independent-means-9
 #| echo: false
 learnr2::question(
   "Change the code to run the same test for the 16-item displays, where the observed difference is 19.1. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -1002,7 +972,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: testing-paired-and-independent-means-10-answer
+#| label: testing-paired-and-independent-means-9-answer
 #| echo: true
 set.seed(74)
 redundant |>
@@ -1016,16 +986,16 @@ redundant |>
 
 ###
 
-Our p-value is 0.114 and the chapter's is 0.102, because computer rounding makes the chapter's code miss six shuffles that tie the observed 19.09. Either way, the data provide convincing evidence of a difference in mean redundant adjective usage percentages between languages in 4 item displays (small p-value) but not in 16 item displays (not small p-value).
+Our p-value is 0.114 and the chapter's is 0.102, because computer rounding makes the chapter's code miss six shuffles that tie the observed difference. Either way, the data provide convincing evidence of a difference between languages in 4 item displays but not in 16 item displays.
 
-### Exercise 11
+### Exercise 10
 
 Check both language comparisons against the mathematical model. Replace the code in that chunk with a two-sample $t$-test, English minus Spanish, for each display size, with the two results stacked in one table and labeled by display size. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: testing-paired-and-independent-means-11
+#| label: testing-paired-and-independent-means-10
 #| echo: false
 learnr2::question(
   "Check both language comparisons against the mathematical model. Replace the code in that chunk with a two-sample $t$-test, English minus Spanish, for each display size, with the two results stacked in one table and labeled by display size. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -1037,7 +1007,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: testing-paired-and-independent-means-11-answer
+#| label: testing-paired-and-independent-means-10-answer
 #| echo: true
 bind_rows(
   "4 items" = redundant |>
@@ -1052,16 +1022,16 @@ bind_rows(
 
 ###
 
-The $t$-tests give p-values of 0.003 and 0.094, against our 0.002 and 0.114 by simulation, the same conclusions. For a difference of means when the data are not paired, each sample mean must separately satisfy the one-sample conditions for the $t$-distribution, and the data in the groups must also be independent.
+The $t$-tests give p-values of 0.003 and 0.094, the same conclusions as our simulations. For unpaired data, each sample mean must separately satisfy the one-sample conditions for the $t$-distribution, and the groups must also be independent.
 
-### Exercise 12
+### Exercise 11
 
 Replace the code in that chunk with a bar plot of the mean `redundant_perc` for each display size and language: one bar for each language, side by side, within each display size. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: testing-paired-and-independent-means-12
+#| label: testing-paired-and-independent-means-11
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk with a bar plot of the mean redundant_perc for each display size and language: one bar for each language, side by side, within each display size. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -1075,7 +1045,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: testing-paired-and-independent-means-12-answer
+#| label: testing-paired-and-independent-means-11-answer
 #| echo: true
 #| fig-alt: "Side-by-side bar chart of mean redundant adjective percentage by display size, 4 or 16 items, with fill showing language, English or Spanish. Usage is higher with 16 items in both languages, and the gap between languages is wide with 4 items, about 37 versus 3, and narrower with 16, about 80 versus 61."
 redundant |>
@@ -1089,14 +1059,14 @@ redundant |>
 
 Usage rises from 4 to 16 items in both languages, and the gap between languages is wide with 4 items and narrower with 16. Treating `items` as a category keeps the axis from inventing display sizes between 4 and 16.
 
-### Exercise 13
+### Exercise 12
 
 Improve the plot. Show the y-axis as percentages, label each bar with its value, move the legend below the plot, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of speakers and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: testing-paired-and-independent-means-13
+#| label: testing-paired-and-independent-means-12
 #| echo: false
 learnr2::question(
   "Improve the plot. Show the y-axis as percentages, label each bar with its value, move the legend below the plot, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of speakers and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -1110,7 +1080,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: testing-paired-and-independent-means-13-answer
+#| label: testing-paired-and-independent-means-12-answer
 #| echo: true
 #| fig-alt: "Side-by-side bar chart of mean redundant adjective use by number of items in the display, with fill showing language: 37.3% English and 2.7% Spanish with 4 items, 80.5% English and 61.4% Spanish with 16. English speakers were more redundant with 4 items (p = 0.002), but the gap was not clear with 16 (p = 0.114)."
 redundant |>
@@ -1135,6 +1105,27 @@ redundant |>
 ###
 
 This is the chapter's bar chart, with the test results in the subtitle. The results suggest that language patterns around redundant adjective usage might be more similar for denser displays than sparser displays across English and Spanish speakers.
+
+### Exercise 13
+
+Describe what this graphic shows.
+
+```{r}
+#| label: testing-paired-and-independent-means-13
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows the mean percentage of redundant color adjectives for English and Spanish speakers with 4-item and 16-item displays. English speakers were more redundant with 4 items (p = 0.002), but the gap was not clear with 16 (p = 0.114).
 
 ###
 
@@ -1170,7 +1161,7 @@ Your answer should look like `https://github.com/your-github-username/applicatio
 
 ###
 
-Your page has one bootstrap interval and the bar chart behind three tests, all built from the 88-row `redundant`. Make a conclusion based on the p-value, and write the conclusion in context and in plain language so anyone can understand the result.
+The researchers found that in both languages, the subjects used more redundant color adjectives in denser displays where it would be more efficient.
 
 ### Exercise 2
 
@@ -1199,10 +1190,6 @@ Your answer should look like `https://your-github-username.github.io/application
 ###
 
 In Spanish, the adjective comes after the noun (e.g., "el triángulo azul"), so the incremental value of the additional adjective might be different. The study's title credits word order for the difference between the languages.
-
-###
-
-The researchers found that in both languages, the subjects used more redundant color adjectives in denser displays where it would be more efficient. Your bar chart shows it.
 
 ## Your Answers
 

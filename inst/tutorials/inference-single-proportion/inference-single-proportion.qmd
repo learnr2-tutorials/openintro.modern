@@ -29,7 +29,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 16: Inference for a single proportion](https://openintrostat.github.io/ims/inference-one-prop.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to test a claim about a single proportion by simulating under the null hypothesis, to check the success-failure condition, and to build normal-model confidence intervals and hypothesis tests that you compare against simulation, using a medical consultant's surgery record and two polls of payday loan borrowers.
+This tutorial covers [Chapter 16: Inference for a single proportion](https://openintrostat.github.io/ims/inference-one-prop.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will test a claim about a single proportion by simulation, check the success-failure condition, and build normal-model confidence intervals and tests that you compare against simulation. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -190,7 +190,7 @@ A simple random sample of 826 payday loan borrowers was surveyed to better under
 
 ## Bootstrap test for a proportion
 
-Because the nature of the research question at hand focuses on only a single variable, there is not a way to randomize the variable across a different (explanatory) variable. So this section tests the medical consultant's claim by simulating studies in a world where her complication rate is the US rate of 10%.
+With only a single variable, there is no explanatory variable to randomize across. So this section tests the medical consultant's claim by simulating studies in a world where her complication rate is the US rate of 10%.
 
 ### Exercise 1
 
@@ -313,7 +313,7 @@ The sample proportion, 3/62 = 0.0484, is half the US rate. The null hypothesis i
 
 ### Exercise 5
 
-Replace the code in that chunk so that it simulates one study under the null hypothesis: 62 clients, each with a 10% chance of a complication. Calculate the proportion of simulated clients with a complication. Set a seed first, so that every render gives the same simulation. Render.
+Replace the code in that chunk so that it simulates one study under the null hypothesis: 62 clients, each with a 10% chance of a complication. Calculate the proportion of simulated clients with a complication. Set a seed first. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -321,7 +321,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: bootstrap-test-for-a-proportion-5
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it simulates one study under the null hypothesis: 62 clients, each with a 10% chance of a complication. Calculate the proportion of simulated clients with a complication. Set a seed first, so that every render gives the same simulation. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it simulates one study under the null hypothesis: 62 clients, each with a 10% chance of a complication. Calculate the proportion of simulated clients with a complication. Set a seed first. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -342,7 +342,7 @@ read_csv("data/medical_consultant.csv", show_col_types = FALSE) |>
 
 ###
 
-Sampling a marble from the bag (with 10% red marbles) is one way of simulating whether a patient has a complication *if the true complication rate is 10%*. Our simulated study had 6 complications (0.0968), and the chapter's had 5 (0.081).
+Sampling a marble from the bag (with 10% red marbles) is one way of simulating whether a patient has a complication *if the true complication rate is 10%*. Our simulated study had 6 complications, a proportion of 0.0968.
 
 ### Exercise 6
 
@@ -436,11 +436,11 @@ null_dist |>
 
 ###
 
-Supposing the null hypothesis is true, we can compute the p-value by identifying the probability of observing a test statistic that favors the alternative hypothesis at least as strongly as the observed test statistic. In our simulation, 1,247 of 10,000 studies had 3 or fewer complications, and in the chapter's, 1,170 did.
+Supposing the null hypothesis is true, we can compute the p-value by identifying the probability of observing a test statistic that favors the alternative hypothesis at least as strongly as the observed test statistic. In our simulation, 1,247 of 10,000 studies had 3 or fewer complications.
 
 ### Exercise 9
 
-Replace the code in that chunk so that it calculates the same p-value with **infer**'s own tool for the job. The alternative hypothesis is that the consultant's rate is less than 10%. Render.
+Replace the code in that chunk so that it calculates the same p-value in a single step, for the alternative hypothesis that the consultant's rate is less than 10%. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -448,7 +448,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: bootstrap-test-for-a-proportion-9
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it calculates the same p-value with infer's own tool for the job. The alternative hypothesis is that the consultant's rate is less than 10%. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates the same p-value in a single step, for the alternative hypothesis that the consultant's rate is less than 10%. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -469,7 +469,7 @@ Our p-value is 0.125 and the chapter's is 0.117. Neither is exact because the si
 
 ### Exercise 10
 
-Replace the code in that chunk with a histogram of `null_dist`, with one bar for each possible proportion and a dashed line at the observed 3/62. Render.
+Replace the code in that chunk with a histogram of `null_dist`, with one bar for each possible proportion and a line at the observed 3/62. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -477,7 +477,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: bootstrap-test-for-a-proportion-10
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a histogram of null_dist, with one bar for each possible proportion and a dashed line at the observed 3/62. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk with a histogram of null_dist, with one bar for each possible proportion and a line at the observed 3/62. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -503,7 +503,7 @@ The distribution is lopsided: it stops at zero on the left but stretches to 0.27
 
 ### Exercise 11
 
-Improve the plot. Shade the bars at or below the observed proportion in a different color, show the x-axis as percentages, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of surgeries, the number of simulations, and the source. Give it a minimal theme. Render.
+Improve the plot. Shade the bars at or below the observed proportion. Add a title, axis labels, a subtitle that states the main finding, and a caption with the number of surgeries and the source. Use a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -511,7 +511,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: bootstrap-test-for-a-proportion-11
 #| echo: false
 learnr2::question(
-  "Improve the plot. Shade the bars at or below the observed proportion in a different color, show the x-axis as percentages, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of surgeries, the number of simulations, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Shade the bars at or below the observed proportion. Add a title, axis labels, a subtitle that states the main finding, and a caption with the number of surgeries and the source. Use a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -545,6 +545,31 @@ There is not enough evidence to reject the null hypothesis in favor of the alter
 
 ### Exercise 12
 
+Describe what this graphic shows.
+
+```{r}
+#| label: bootstrap-test-for-a-proportion-12
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows the complication rates from 10,000 studies of 62 surgeries simulated at the US rate of 10%. 12.5% of them had 3 or fewer complications, so the consultant's record could easily be chance.
+
+###
+
+A small p-value would have been evidence against the null hypothesis. A large one, like this, means only that the data cannot tell the consultant's rate apart from 10%.
+
+### Exercise 13
+
 Commit `analysis.qmd` and the `data` directory with the message below, and push.
 
 ```default
@@ -554,7 +579,7 @@ Simulate the consultant's null distribution
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: bootstrap-test-for-a-proportion-12
+#| label: bootstrap-test-for-a-proportion-13
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd and the data directory with the message below, and push. Simulate the consultant's null distribution In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -576,7 +601,7 @@ The bootstrap simulation for hypothesis testing has a fantastic advantage that i
 
 ## Mathematical model for a proportion
 
-When the observations are independent and the sample size is sufficiently large, the normal model will describe the sampling distribution of the sample proportion quite well, and when the observations violate the conditions, the normal model can be inaccurate. This section checks those conditions, then builds a confidence interval and a hypothesis test from the normal model, each checked against a simulation.
+When the observations are independent and the sample size is sufficiently large, the normal model will describe the sampling distribution of the sample proportion quite well. This section checks those conditions, then builds a confidence interval and a hypothesis test from the normal model.
 
 ### Exercise 1
 
@@ -611,7 +636,7 @@ The *success-failure condition* says we should expect to see at least 10 success
 
 ### Exercise 2
 
-Add the p-value the normal model would give anyway: the standard error of the proportion using the null value of 10%, the Z score of the observed proportion, and the area of the standard normal curve below that Z score. Render.
+Add the one-sided p-value that the normal model would give anyway, using the null value of 10% for the standard error. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -619,7 +644,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-a-proportion-2
 #| echo: false
 learnr2::question(
-  "Add the p-value the normal model would give anyway: the standard error of the proportion using the null value of 10%, the Z score of the observed proportion, and the area of the standard normal curve below that Z score. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add the one-sided p-value that the normal model would give anyway, using the null value of 10% for the standard error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -733,7 +758,7 @@ read_csv("data/payday_regulation.csv", show_col_types = FALSE) |>
 
 ###
 
-Seventy percent of 826 is 578.2, so the published 70% was rounded from 578 supporters, a proportion of 0.6998. The chapter also uses 578 to check its conditions.
+Seventy percent of 826 is 578.2, so the published 70% was rounded from 578 supporters.
 
 ### Exercise 6
 
@@ -802,7 +827,7 @@ Our bootstrap interval runs from 0.667 to 0.731. A confidence interval provides 
 
 ### Exercise 8
 
-Replace the code in that chunk so that it calculates the number of borrowers, the proportion who support regulation, and the standard error of that proportion from the formula, using the sample proportion. Render.
+Replace the code in that chunk so that it calculates a 95% confidence interval from the normal model, using the sample proportion for the standard error. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -810,7 +835,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-a-proportion-8
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it calculates the number of borrowers, the proportion who support regulation, and the standard error of that proportion from the formula, using the sample proportion. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates a 95% confidence interval from the normal model, using the sample proportion for the standard error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -824,16 +849,18 @@ learnr2::question(
 read_csv("data/payday_regulation.csv", show_col_types = FALSE) |>
   summarize(n = n(),
             p_hat = mean(support == "yes")) |>
-  mutate(se = sqrt(p_hat * (1 - p_hat) / n))
+  mutate(se = sqrt(p_hat * (1 - p_hat) / n),
+         lower = p_hat - 1.96 * se,
+         upper = p_hat + 1.96 * se)
 ```
 
 ###
 
-The formula gives 0.0159, the chapter's 0.016, and the standard deviation of our 10,000 bootstrap proportions was 0.0161. The value of the standard error depends heavily on the sample size.
+The formula's standard error, 0.0159, gives an interval that nearly matches the bootstrap's. We are 95% confident that the true proportion of payday borrowers who supported regulation at the time of the poll was between 0.668 and 0.731.
 
 ### Exercise 9
 
-Add the lower and upper ends of a 95% confidence interval: the sample proportion plus and minus 1.96 standard errors. Render.
+Replace the code in that chunk with a table of the 90%, 95%, and 99% confidence intervals, showing the z-star value and the margin of error for each. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -841,7 +868,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: mathematical-model-for-a-proportion-9
 #| echo: false
 learnr2::question(
-  "Add the lower and upper ends of a 95% confidence interval: the sample proportion plus and minus 1.96 standard errors. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with a table of the 90%, 95%, and 99% confidence intervals, showing the z-star value and the margin of error for each. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -851,39 +878,6 @@ learnr2::question(
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-9-answer
-#| echo: true
-read_csv("data/payday_regulation.csv", show_col_types = FALSE) |>
-  summarize(n = n(),
-            p_hat = mean(support == "yes")) |>
-  mutate(se = sqrt(p_hat * (1 - p_hat) / n),
-         lower = p_hat - 1.96 * se,
-         upper = p_hat + 1.96 * se)
-```
-
-###
-
-The formula's interval, 0.668 to 0.731, matches the bootstrap's 0.667 to 0.731. We are 95% confident that the true proportion of payday borrowers who supported regulation at the time of the poll was between 0.668 and 0.731.
-
-### Exercise 10
-
-Replace the code in that chunk with a table of three confidence intervals, at the 90%, 95%, and 99% levels. For each level, show the z-star value from the normal distribution, the margin of error, and the lower and upper ends. Render.
-
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
-
-```{r}
-#| label: mathematical-model-for-a-proportion-10
-#| echo: false
-learnr2::question(
-  "Replace the code in that chunk with a table of three confidence intervals, at the 90%, 95%, and 99% levels. For each level, show the z-star value from the normal distribution, the margin of error, and the lower and upper ends. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{r}
-#| label: mathematical-model-for-a-proportion-10-answer
 #| echo: true
 read_csv("data/payday_regulation.csv", show_col_types = FALSE) |>
   summarize(n = n(),
@@ -899,16 +893,16 @@ read_csv("data/payday_regulation.csv", show_col_types = FALSE) |>
 
 ###
 
-The margin of error grows from 0.026 at 90% to 0.041 at 99%, as z-star grows from 1.64 to 2.58. We select z-star so that the area between -z-star and z-star in the normal model corresponds to the confidence level.
+The margin of error grows with the confidence level, from 0.026 at 90% to 0.041 at 99%. We select z-star so that the area between -z-star and z-star in the normal model corresponds to the confidence level.
 
 ![](images/fig-choosingZForCI.png){fig-alt="A normal curve with 99% of the area between negative z star and positive z star. The area between negative z star and positive z star increases as z star becomes larger. If the confidence level is 99 percent, we choose z star such that 99 percent of the normal curve is between negative z star and positive z star, which corresponds to 0.5 percent in the lower tail and 0.5 percent in the upper tail. The z star value is 2.58."}
 
-### Exercise 11
+### Exercise 10
 
 In the bash Terminal, run `head data/payday_credit_check.csv`. CP/CR.
 
 ```{r}
-#| label: mathematical-model-for-a-proportion-11
+#| label: mathematical-model-for-a-proportion-10
 #| echo: false
 learnr2::question(
   "In the bash Terminal, run head data/payday_credit_check.csv. CP/CR.",
@@ -934,16 +928,16 @@ borrower,support
 
 ###
 
-One possible regulation for payday lenders is that they would be required to do a credit check and evaluate debt payments against the borrower's finances. The chapter reports that 51% of 826 borrowers supported it, and 51% of 826 is 421.26, so the file has 421 supporters.
+One possible regulation for payday lenders is that they would be required to do a credit check and evaluate debt payments against the borrower's finances. The chapter reports that 51% of the 826 borrowers supported it, so the file has 421 supporters.
 
-### Exercise 12
+### Exercise 11
 
 Replace the code in that chunk so that it reads `data/payday_credit_check.csv` and calculates the number of borrowers, the proportion who support the credit-check regulation, and the number of supporters and of non-supporters we would expect if the null value of 50% were true. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: mathematical-model-for-a-proportion-12
+#| label: mathematical-model-for-a-proportion-11
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it reads data/payday_credit_check.csv and calculates the number of borrowers, the proportion who support the credit-check regulation, and the number of supporters and of non-supporters we would expect if the null value of 50% were true. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -955,7 +949,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-a-proportion-12-answer
+#| label: mathematical-model-for-a-proportion-11-answer
 #| echo: true
 read_csv("data/payday_credit_check.csv", show_col_types = FALSE) |>
   summarize(n = n(),
@@ -968,14 +962,14 @@ read_csv("data/payday_credit_check.csv", show_col_types = FALSE) |>
 
 The question is whether a majority supports the regulation, so the null value is 50%, and the alternative is that more than 50% do. In a hypothesis test, the success-failure condition is checked using the null proportion, and 413 expected supporters and 413 expected non-supporters pass easily.
 
-### Exercise 13
+### Exercise 12
 
 Simulate first. Replace the code in that chunk with the p-value from 10,000 studies simulated under the null hypothesis that 50% of borrowers support the regulation, with a seed set first. The alternative is that more than 50% do. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: mathematical-model-for-a-proportion-13
+#| label: mathematical-model-for-a-proportion-12
 #| echo: false
 learnr2::question(
   "Simulate first. Replace the code in that chunk with the p-value from 10,000 studies simulated under the null hypothesis that 50% of borrowers support the regulation, with a seed set first. The alternative is that more than 50% do. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -987,7 +981,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-a-proportion-13-answer
+#| label: mathematical-model-for-a-proportion-12-answer
 #| echo: true
 set.seed(16)
 read_csv("data/payday_credit_check.csv", show_col_types = FALSE) |>
@@ -1002,17 +996,17 @@ read_csv("data/payday_credit_check.csv", show_col_types = FALSE) |>
 
 In our simulation, 29.8% of polls from an evenly split population showed at least 421 supporters out of 826. The general ideas of confidence intervals and hypothesis tests remain the same, but the strategy or technique used to generate the interval or p-value change.
 
-### Exercise 14
+### Exercise 13
 
-Now the formula. Replace the code in that chunk so that it calculates the number of borrowers, the sample proportion, the standard error using the null value of 50%, the Z score of the sample proportion, and the area of the standard normal curve above that Z score. Render.
+Now the formula. Replace the code in that chunk so that it calculates the Z score of the sample proportion and its one-sided p-value from the normal model, using the null value of 50% for the standard error. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: mathematical-model-for-a-proportion-14
+#| label: mathematical-model-for-a-proportion-13
 #| echo: false
 learnr2::question(
-  "Now the formula. Replace the code in that chunk so that it calculates the number of borrowers, the sample proportion, the standard error using the null value of 50%, the Z score of the sample proportion, and the area of the standard normal curve above that Z score. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Now the formula. Replace the code in that chunk so that it calculates the Z score of the sample proportion and its one-sided p-value from the normal model, using the null value of 50% for the standard error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1021,7 +1015,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-a-proportion-14-answer
+#| label: mathematical-model-for-a-proportion-13-answer
 #| echo: true
 read_csv("data/payday_credit_check.csv", show_col_types = FALSE) |>
   summarize(n = n(),
@@ -1033,21 +1027,21 @@ read_csv("data/payday_credit_check.csv", show_col_types = FALSE) |>
 
 ###
 
-When the null hypothesis is true and the conditions are met, Z has a standard normal distribution. Our Z of 0.557 gives a p-value of 0.289, the shaded tail below, close to the simulation's 0.298 and the chapter's 0.2776.
+When the null hypothesis is true and the conditions are met, Z has a standard normal distribution. Our Z of 0.557 gives a p-value of 0.289, the shaded tail below, close to the simulation's 0.298.
 
 ![](images/fig-normTail-51.png){fig-alt="A normal curve centered at 0.5 with a standard deviation of 0.017. The area to the right of 0.51 is shaded."}
 
-### Exercise 15
+### Exercise 14
 
-Replace the code in that chunk with a histogram of the 10,000 simulated proportions from Exercise 13, on a density scale, with the normal curve that the null hypothesis implies drawn over it and a dashed line at the observed proportion. Render.
+Replace the code in that chunk with a histogram of the 10,000 simulated proportions from Exercise 12, with the normal curve that the null hypothesis implies drawn over it and a line at the observed proportion. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: mathematical-model-for-a-proportion-15
+#| label: mathematical-model-for-a-proportion-14
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a histogram of the 10,000 simulated proportions from Exercise 13, on a density scale, with the normal curve that the null hypothesis implies drawn over it and a dashed line at the observed proportion. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk with a histogram of the 10,000 simulated proportions from Exercise 12, with the normal curve that the null hypothesis implies drawn over it and a line at the observed proportion. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1058,7 +1052,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-a-proportion-15-answer
+#| label: mathematical-model-for-a-proportion-14-answer
 #| echo: true
 #| fig-alt: "Density histogram of 10,000 simulated proportions supporting the regulation (stat) if borrowers were evenly split, with a normal curve centered at 0.5 and a dashed vertical line at the observed 0.51. The normal curve traces the bell-shaped histogram almost exactly, and the dashed line sits close to the center."
 set.seed(16)
@@ -1077,17 +1071,17 @@ read_csv("data/payday_credit_check.csv", show_col_types = FALSE) |>
 
 The normal curve traces the simulated histogram almost exactly, unlike the consultant's lopsided null distribution. The success-failure condition separates the two cases: 413 expected successes and failures here, against 6.2 expected complications for the consultant.
 
-### Exercise 16
+### Exercise 15
 
-Improve the plot. Shade the bars at or above the observed proportion in a different color, show the x-axis as percentages, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of borrowers, the number of simulations, and the source. Give it a minimal theme. Render.
+Improve the plot. Shade the bars at or above the observed proportion. Add a title, axis labels, a subtitle that states the main finding, and a caption with the number of borrowers and the source. Use a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: mathematical-model-for-a-proportion-16
+#| label: mathematical-model-for-a-proportion-15
 #| echo: false
 learnr2::question(
-  "Improve the plot. Shade the bars at or above the observed proportion in a different color, show the x-axis as percentages, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of borrowers, the number of simulations, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Shade the bars at or above the observed proportion. Add a title, axis labels, a subtitle that states the main finding, and a caption with the number of borrowers and the source. Use a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1098,7 +1092,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: mathematical-model-for-a-proportion-16-answer
+#| label: mathematical-model-for-a-proportion-15-answer
 #| echo: true
 #| fig-alt: "Density histogram of 10,000 simulated proportions supporting a credit-check rule if borrowers were evenly split, with a normal curve, a dashed line at the observed 51%, and the bars at or above it in blue. Simulation and normal model agree on a p-value near 0.3: no clear majority support."
 set.seed(16)
@@ -1128,13 +1122,9 @@ read_csv("data/payday_credit_check.csv", show_col_types = FALSE) |>
 
 The poll does not provide convincing evidence that a majority of payday loan borrowers support regulations around credit checks and evaluation of debt payments. We cannot claim that exactly 50% of people support the regulation, but we cannot claim a majority in either direction.
 
-###
-
-The consultant's 62 surgeries failed the success-failure condition and the normal model understated her p-value, while the polls of 826 borrowers passed and the formula matched the simulation.
-
 ## Summary
 
-This tutorial covered [Chapter 16: Inference for a single proportion](https://openintrostat.github.io/ims/inference-one-prop.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to test a claim about a single proportion by simulating under the null hypothesis, to check the success-failure condition, and to build normal-model confidence intervals and hypothesis tests that you compared against simulation, using a medical consultant's surgery record and two polls of payday loan borrowers.
+This tutorial covered [Chapter 16: Inference for a single proportion](https://openintrostat.github.io/ims/inference-one-prop.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You tested a claim about a single proportion by simulation, checked the success-failure condition, and built normal-model confidence intervals and tests that you compared against simulation.
 
 Building on the foundational ideas from the previous few tutorials, this tutorial focused exclusively on the single population proportion as the parameter of interest. Note that it is not possible to do a randomization test with only one variable, so to do computational hypothesis testing, we applied a bootstrapping framework. The bootstrap confidence interval and the mathematical framework for both hypothesis testing and confidence intervals are similar to those applied to other data structures and parameters. When using the mathematical model, keep in mind the success-failure conditions. Additionally, know that bootstrapping is always more accurate with larger samples.
 
@@ -1193,10 +1183,6 @@ Your answer should look like `https://your-github-username.github.io/inference-s
 ###
 
 An exact p-value can be generated using the binomial distribution, but that method will not be covered in this text. Simulation gets close to that exact answer.
-
-###
-
-While this book is scoped to well-constrained statistical problems, do remember that this is just the first book in what is a large library of statistical methods that are suitable for a very wide range of data and contexts.
 
 ## Your Answers
 

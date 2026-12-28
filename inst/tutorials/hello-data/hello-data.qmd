@@ -30,7 +30,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 1: Hello data](https://openintrostat.github.io/ims/data-hello.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the vocabulary of data (cases, variables, and their types), how to spot an association between two variables, and why a randomized experiment can show cause and effect when an observational study cannot.
+This tutorial covers [Chapter 1: Hello data](https://openintrostat.github.io/ims/data-hello.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the vocabulary of data (cases, variables, and their types), how to spot an association between two variables, and why a randomized experiment can show cause and effect when an observational study cannot. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -193,7 +193,7 @@ stent365 |>
 
 ###
 
-Researchers randomly assigned 224 patients to the treatment group, who received a stent plus medical management, and 227 to the control group, who received the same medical management without a stent. Random assignment organizes the participants in a study into groups that are roughly equal on all aspects, which is what allows an experiment to show cause and effect.
+Researchers randomly assigned 224 patients to the treatment group, who received a stent, and 227 to the control group, who did not. Random assignment makes the groups roughly equal on all aspects, which is what allows an experiment to show cause and effect.
 
 ### Exercise 4
 
@@ -313,7 +313,7 @@ stent365 |>
 
 ###
 
-These two summary statistics are useful in looking for differences in the groups, and we are in for a surprise: an additional 8% of patients in the treatment group had a stroke. Turning each group's row into its own column lines the two proportions up in one row, where their difference, 0.0775, is a single subtraction.
+An additional 8% of patients in the treatment group had a stroke, a surprising result. Turning each group's row into its own column lines the two proportions up in one row, where their difference, 0.0775, is a single subtraction.
 
 ### Exercise 8
 
@@ -346,7 +346,7 @@ Researchers studied the effect of stents at two time points: 30 days after enrol
 
 ### Exercise 9
 
-Replace the code in that chunk so that it stacks `stent30` and `stent365` into one tibble named `stent`, with a `time` column recording `"30 days"` or `"365 days"`, and then calculates the proportion of patients who had a stroke for each combination of `time` and `group`. Render.
+Replace the code in that chunk so that it stacks `stent30` and `stent365` into one tibble named `stent`, with a `time` column for the time point, and calculates the proportion of patients who had a stroke for each `time` and `group`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -354,7 +354,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: case-study-using-stents-to-prevent-strokes-9
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it stacks stent30 and stent365 into one tibble named stent, with a time column recording \"30 days\" or \"365 days\", and then calculates the proportion of patients who had a stroke for each combination of time and group. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it stacks stent30 and stent365 into one tibble named stent, with a time column for the time point, and calculates the proportion of patients who had a stroke for each time and group. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -371,6 +371,8 @@ stent |>
   summarize(prop_stroke = mean(outcome == "stroke"),
             .by = c(time, group))
 ```
+
+The rest of this section uses this object. If your numbers differ from ours, replace your code with ours.
 
 ###
 
@@ -460,6 +462,31 @@ Do not generalize the results of this study to all patients and all stents. The 
 
 ### Exercise 12
 
+Describe what this graphic shows.
+
+```{r}
+#| label: case-study-using-stents-to-prevent-strokes-12
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows the percentage of patients who had a stroke in each group, 30 days and 365 days after enrollment. Patients who received a stent had more strokes, not fewer: 15% against 6% at 30 days, and 20% against 12% at 365 days.
+
+###
+
+The stent study is an *experiment* because the researchers decided, at random, which patients received a stent. In an observational study, researchers only record what happens.
+
+### Exercise 13
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -469,7 +496,7 @@ Analyze the stent experiment
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: case-study-using-stents-to-prevent-strokes-12
+#| label: case-study-using-stents-to-prevent-strokes-13
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Analyze the stent experiment In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -487,7 +514,7 @@ learnr2::question(
 
 ###
 
-Even if stents did nothing, the two stroke rates would rarely be equal, just as 100 coin flips rarely give exactly 50 heads. So the question is: if in fact stents have no effect, how likely is it that we observe such a large difference?
+Even if stents did nothing, the two stroke rates would rarely be equal, just as 100 coin flips rarely give exactly 50 heads. So the real question is how likely a difference this large would be if stents had no effect.
 
 ## Data basics
 
@@ -577,7 +604,7 @@ loan50 |>
 
 ###
 
-The first loan is for $22,000 at 10.90% interest, to a borrower in New Jersey with an income of $59,000. A data frame where each row is a case, each column is a variable, and each cell is a single value is commonly referred to as *tidy data*, a term from Hadley Wickham's paper "[Tidy Data](https://doi.org/10.18637/jss.v059.i10)."
+The first loan is for \$22,000 at 10.90% interest. A data frame where each row is a case, each column is a variable, and each cell is a single value is called *tidy data*, a term from Hadley Wickham's paper "[Tidy Data](https://doi.org/10.18637/jss.v059.i10)."
 
 ### Exercise 4
 
@@ -640,12 +667,37 @@ You can count states but not average them, which makes `state` a *categorical* v
 
 ### Exercise 6
 
+In your own words, what is the difference between a numerical variable and a categorical variable?
+
+```{r}
+#| label: data-basics-6
+#| echo: false
+learnr2::question(
+  "In your own words, what is the difference between a numerical variable and a categorical variable?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A numerical variable has values that it makes sense to add, subtract, or average, like `interest_rate`. A categorical variable records which category, or level, a case falls in, like `state`, so you can count its values but not average them.
+
+###
+
+A variable's type decides how to summarize it. A numerical variable gets a mean or a median, and a categorical one gets a count or a proportion for each level.
+
+### Exercise 7
+
 `grade` takes the values A through G and represents the quality of the loan and its likelihood of being repaid. Replace the code in that chunk so that it prints the levels of `grade`: every value it is allowed to take, not just the ones that appear. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: data-basics-6
+#| label: data-basics-7
 #| echo: false
 learnr2::question(
   "grade takes the values A through G and represents the quality of the loan and its likelihood of being repaid. Replace the code in that chunk so that it prints the levels of grade: every value it is allowed to take, not just the ones that appear. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -657,7 +709,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: data-basics-6-answer
+#| label: data-basics-7-answer
 #| echo: true
 levels(loan50$grade)
 ```
@@ -666,14 +718,14 @@ levels(loan50$grade)
 
 `grade` has eight levels, not seven: A through G, plus an empty one, `""`. Its levels have a natural order, which makes it an *ordinal* variable, while a categorical variable without an order, like `state`, is *nominal*.
 
-### Exercise 7
+### Exercise 8
 
 Replace the code in that chunk so that it counts the loans with each `term`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: data-basics-7
+#| label: data-basics-8
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it counts the loans with each term. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -685,7 +737,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: data-basics-7-answer
+#| label: data-basics-8-answer
 #| echo: true
 loan50 |>
   count(term)
@@ -693,18 +745,18 @@ loan50 |>
 
 ###
 
-`term` is always set as a whole number of months, which makes it *discrete*, though only two values appear: 36 loans run 36 months and 14 run 60. `interest_rate`, `state`, `grade`, and `term` cover all four types of variable.
+`term` is always a whole number of months, which makes it a *discrete* numerical variable, and only two values appear here, 36 and 60. `interest_rate`, `state`, `grade`, and `term` cover all four types of variable.
 
 ![](images/fig-variables.png){fig-alt="Types of variables are broken down into numerical (which can be discrete or continuous) and categorical (which can be ordinal or nominal)."}
 
-### Exercise 8
+### Exercise 9
 
 Start a new chunk that prints `county`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: data-basics-8
+#| label: data-basics-9
 #| echo: false
 learnr2::question(
   "Start a new chunk that prints county. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -716,7 +768,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: data-basics-8-answer
+#| label: data-basics-9-answer
 #| echo: true
 county
 ```
@@ -725,14 +777,14 @@ county
 
 Each of the 3,142 rows is a county, described by 15 variables covering population, poverty, housing, income, and education. Unlike `loan50`, it is not a sample: it includes every county.
 
-### Exercise 9
+### Exercise 10
 
 Replace the code in that chunk so that it counts the missing values in each column of `county`, with one row per column. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: data-basics-9
+#| label: data-basics-10
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it counts the missing values in each column of county, with one row per column. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -744,7 +796,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: data-basics-9-answer
+#| label: data-basics-10-answer
 #| echo: true
 county |>
   summarize(across(everything(), \(x) sum(is.na(x)))) |>
@@ -755,14 +807,14 @@ county |>
 
 No column is missing more than three values except `smoking_ban`, which is missing 580. The help page says the smoking ban data "were from a variety of sources."
 
-### Exercise 10
+### Exercise 11
 
 Replace the code in that chunk so that it keeps `name`, `state`, `homeownership`, `multi_unit`, `pop_change`, and `median_hh_income`, drops every county with a missing value in any of them, and stores the result as `county_clean`. Print `county_clean`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: data-basics-10
+#| label: data-basics-11
 #| echo: false
 learnr2::question(
   "Replace the code in that chunk so that it keeps name, state, homeownership, multi_unit, pop_change, and median_hh_income, drops every county with a missing value in any of them, and stores the result as county_clean. Print county_clean. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -774,7 +826,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: data-basics-10-answer
+#| label: data-basics-11-answer
 #| echo: true
 county_clean <- county |>
   select(name, state, homeownership, multi_unit, pop_change, median_hh_income) |>
@@ -787,14 +839,14 @@ county_clean
 
 `county_clean` has 3,137 counties, 5 fewer than `county`. Three Alaska areas have no 2017 population, so their population change cannot be computed.
 
-### Exercise 11
+### Exercise 12
 
 `homeownership` is the percent of homes occupied by their owners, and `multi_unit` is the percent of housing units in structures like apartments and condos. Start a new chunk with a scatterplot of `homeownership` against `multi_unit`, using `county_clean`. Add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of counties. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: data-basics-11
+#| label: data-basics-12
 #| echo: false
 learnr2::question(
   "homeownership is the percent of homes occupied by their owners, and multi_unit is the percent of housing units in structures like apartments and condos. Start a new chunk with a scatterplot of homeownership against multi_unit, using county_clean. Add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of counties. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -808,7 +860,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: data-basics-11-answer
+#| label: data-basics-12-answer
 #| echo: true
 #| fig-alt: "Scatterplot of homeownership rate against the percent of housing units in multi-unit structures for 3,137 US counties. Counties with more apartments and condos have lower homeownership: most counties cluster below 25% multi-unit and near 75% homeownership, and the few counties above 75% multi-unit have homeownership below 40%."
 county_clean |>
@@ -826,14 +878,14 @@ county_clean |>
 
 Counties with more multi-unit housing tend to have lower homeownership, a *negative association*. When two variables show some connection with one another, they are called *associated* variables.
 
-### Exercise 12
+### Exercise 13
 
 One county sits alone at 0% homeownership. Start a new chunk that shows the three counties in `county_clean` with the lowest homeownership rates, along with their `state`, `homeownership`, and `multi_unit`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: data-basics-12
+#| label: data-basics-13
 #| echo: false
 learnr2::question(
   "One county sits alone at 0% homeownership. Start a new chunk that shows the three counties in county_clean with the lowest homeownership rates, along with their state, homeownership, and multi_unit. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -845,7 +897,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: data-basics-12-answer
+#| label: data-basics-13-answer
 #| echo: true
 county_clean |>
   slice_min(homeownership, n = 3) |>
@@ -856,14 +908,14 @@ county_clean |>
 
 Kalawao County, Hawaii, a former settlement for people with Hansen's disease, is now a national historical park with 88 residents, none of whom own their home. The Bronx and Manhattan fit the trend: nearly all their housing is in multi-unit buildings.
 
-### Exercise 13
+### Exercise 14
 
 `pop_change` is the percent change in population from 2010 to 2017, and `median_hh_income` is in US dollars. Replace the code in that chunk with a scatterplot of `pop_change` against `median_hh_income`, using `county_clean`. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: data-basics-13
+#| label: data-basics-14
 #| echo: false
 learnr2::question(
   "pop_change is the percent change in population from 2010 to 2017, and median_hh_income is in US dollars. Replace the code in that chunk with a scatterplot of pop_change against median_hh_income, using county_clean. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -877,7 +929,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: data-basics-13-answer
+#| label: data-basics-14-answer
 #| echo: true
 #| fig-alt: "Scatterplot of pop_change against median_hh_income for US counties. Most counties cluster near 0 population change, and population change tends to rise with income, though many counties break the trend."
 county_clean |>
@@ -889,14 +941,14 @@ county_clean |>
 
 Counties with higher median household incomes tend to have grown faster, a *positive association*, though many counties break the trend. Two variables with no evident relationship are called *independent*, and a pair of variables is either associated or independent, not both.
 
-### Exercise 14
+### Exercise 15
 
 Improve the scatterplot. Add a trend line, show income in dollars, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of counties. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: data-basics-14
+#| label: data-basics-15
 #| echo: false
 learnr2::question(
   "Improve the scatterplot. Add a trend line, show income in dollars, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of counties. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -910,7 +962,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: data-basics-14-answer
+#| label: data-basics-15-answer
 #| echo: true
 #| fig-alt: "Scatterplot of population change in percent from 2010 to 2017 against median household income for 3,137 US counties, with a straight trend line. Counties with higher median household incomes tended to grow faster, with the line rising from below 0% at the lowest incomes to about 10% above $100,000."
 county_clean |>
@@ -930,6 +982,27 @@ county_clean |>
 
 If we suspect income drives growth, income is the *explanatory variable*, on the x-axis, and population change is the *response variable*. But the act of labeling the variables in this way does nothing to guarantee that a causal relationship exists.
 
+### Exercise 16
+
+Describe what this graphic shows.
+
+```{r}
+#| label: data-basics-16
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic plots population change from 2010 to 2017 against median household income for 3,137 US counties. Counties with higher median household incomes tended to grow faster, with the trend line rising from below 0% to about 10%.
+
 ###
 
 The county data is an *observational study*: researchers merely observe the data that arise, so it can show associations but cannot by itself show a causal connection. The stent study could show that stents cause harm only because it was a randomized experiment.
@@ -938,7 +1011,7 @@ The county data is an *observational study*: researchers merely observe the data
 
 This tutorial covered [Chapter 1: Hello data](https://openintrostat.github.io/ims/data-hello.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned the vocabulary of data (cases, variables, and their types), how to spot an association between two variables, and why a randomized experiment can show cause and effect when an observational study cannot.
 
-This tutorial introduced you to the world of data. Data can be organized in many ways but tidy data, where each row represents an observation and each column represents a variable, lends itself most easily to statistical analysis. Many of the ideas from this tutorial will be revisited as we move on to doing end-to-end data analyses. In the next tutorial you're going to learn about how we can design studies to collect the data we need to make conclusions with the desired scope of inference.
+This tutorial introduced you to the world of data. Data can be organized in many ways but tidy data, where each row represents an observation and each column represents a variable, lends itself most easily to statistical analysis.
 
 For more on organizing data, read Hadley Wickham's "[Tidy Data](https://doi.org/10.18637/jss.v059.i10)." For the stent study itself, read the original [article](https://doi.org/10.1056/NEJMoa1105335) in the *New England Journal of Medicine*.
 

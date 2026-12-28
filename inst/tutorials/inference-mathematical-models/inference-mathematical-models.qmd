@@ -30,7 +30,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 13: Inference with mathematical models](https://openintrostat.github.io/ims/foundations-mathematical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn how the Central Limit Theorem lets a normal model stand in for a simulated distribution, how to measure a statistic's variability with its standard error, and how to use the normal model for hypothesis tests and confidence intervals, using an experiment on opportunity cost and a clinical trial of brain stents.
+This tutorial covers [Chapter 13: Inference with mathematical models](https://openintrostat.github.io/ims/foundations-mathematical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will check a normal model against a simulated distribution, measure a statistic's variability with its standard error, and use the normal model for a hypothesis test and a confidence interval. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -68,7 +68,7 @@ analysis_files
 
 ###
 
-In many cases (indeed, with sample proportions), the variability of the statistic can be described by the computational method (as in previous chapters) or by a mathematical formula (as in this chapter). This tutorial does both: simulate first, then check against the formula.
+In many cases (indeed, with sample proportions), the variability of the statistic can be described by the computational method (as in previous chapters) or by a mathematical formula (as in this chapter).
 
 ### Exercise 2
 
@@ -101,7 +101,7 @@ library(infer)
 
 ## Central Limit Theorem and the normal distribution
 
-The bell-shaped curve similarity is not a coincidence, but rather, is guaranteed by mathematical theory. This section builds a null distribution by permutation, as in the Hypothesis Testing with Randomization tutorial, and checks its shape and spread against the normal model.
+This section builds a null distribution by permutation, as in the Hypothesis Testing with Randomization tutorial, and checks its shape and spread against the normal model.
 
 ### Exercise 1
 
@@ -221,7 +221,7 @@ Counting buyers instead of non-buyers flips the sign, from 0.20 to -0.20. The ch
 
 ### Exercise 5
 
-Replace the code in that chunk so that it sets a random seed, then creates `null_dist`: 10,000 differences in the proportion who did not buy the video, treatment minus control, each from a random permutation of the `group` labels under the null hypothesis that the reminder made no difference. Print `null_dist`. Render.
+Replace the code in that chunk so that it sets a random seed and creates `null_dist`: 10,000 differences in the proportion who did not buy the video, treatment minus control, each from a random shuffle of the `group` labels. Print `null_dist`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -229,7 +229,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: central-limit-theorem-and-the-normal-distribution-5
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it sets a random seed, then creates null_dist: 10,000 differences in the proportion who did not buy the video, treatment minus control, each from a random permutation of the group labels under the null hypothesis that the reminder made no difference. Print null_dist. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it sets a random seed and creates null_dist: 10,000 differences in the proportion who did not buy the video, treatment minus control, each from a random shuffle of the group labels. Print null_dist. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -256,7 +256,7 @@ A *sampling distribution* is the distribution of all possible values of a *sampl
 
 ### Exercise 6
 
-Start a new chunk with a histogram of the simulated differences in `null_dist`. Make each bar 2/75 wide. Render.
+Start a new chunk with a histogram of the simulated differences in `null_dist`, with each bar 2/75 wide. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -264,7 +264,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: central-limit-theorem-and-the-normal-distribution-6
 #| echo: false
 learnr2::question(
-  "Start a new chunk with a histogram of the simulated differences in null_dist. Make each bar 2/75 wide. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Start a new chunk with a histogram of the simulated differences in null_dist, with each bar 2/75 wide. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -320,7 +320,7 @@ Point estimates vary from sample to sample, and we quantify this variability wit
 
 ### Exercise 8
 
-Now check the simulation against a formula. Replace the code in that chunk so that it calculates `p`, the proportion of all 150 students who did not buy the video, and then the standard error: the square root of p(1 − p)(1/75 + 1/75). Render.
+Now check the simulation against a formula. Replace the code in that chunk so that it calculates the standard error from the formula for a difference in proportions, using the proportion of all 150 students who did not buy the video. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -328,7 +328,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: central-limit-theorem-and-the-normal-distribution-8
 #| echo: false
 learnr2::question(
-  "Now check the simulation against a formula. Replace the code in that chunk so that it calculates p, the proportion of all 150 students who did not buy the video, and then the standard error: the square root of p(1 − p)(1/75 + 1/75). Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Now check the simulation against a formula. Replace the code in that chunk so that it calculates the standard error from the formula for a difference in proportions, using the proportion of all 150 students who did not buy the video. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -350,15 +350,40 @@ The formula gives 0.0781, matching the simulation's 0.0780. The chapter takes $S
 
 ### Exercise 9
 
-The chapter practices normal probabilities on SAT scores, which follow a normal model with mean 1500 and standard deviation 300. Replace the code in that chunk with a small table of two SAT scores, Nel's 1800 and Edward's 1400, that calculates each score's Z score and its percentile under that normal model. Render.
-
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In your own words, what is a standard error?
 
 ```{r}
 #| label: central-limit-theorem-and-the-normal-distribution-9
 #| echo: false
 learnr2::question(
-  "The chapter practices normal probabilities on SAT scores, which follow a normal model with mean 1500 and standard deviation 300. Replace the code in that chunk with a small table of two SAT scores, Nel's 1800 and Edward's 1400, that calculates each score's Z score and its percentile under that normal model. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "In your own words, what is a standard error?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+A standard error measures how much a point estimate varies from sample to sample. It is the standard deviation of the statistic, here 0.078 for the difference in proportions.
+
+###
+
+The standard error shrinks as the sample grows, because a larger sample gives a more stable estimate.
+
+### Exercise 10
+
+SAT scores follow a normal model with mean 1500 and standard deviation 300. Replace the code in that chunk with a table of the Z score and the percentile of Nel's 1800 and Edward's 1400. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: central-limit-theorem-and-the-normal-distribution-10
+#| echo: false
+learnr2::question(
+  "SAT scores follow a normal model with mean 1500 and standard deviation 300. Replace the code in that chunk with a table of the Z score and the percentile of Nel's 1800 and Edward's 1400. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -367,7 +392,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: central-limit-theorem-and-the-normal-distribution-9-answer
+#| label: central-limit-theorem-and-the-normal-distribution-10-answer
 #| echo: true
 tibble(score = c(1800, 1400)) |>
   mutate(z = (score - 1500) / 300,
@@ -376,18 +401,18 @@ tibble(score = c(1800, 1400)) |>
 
 ###
 
-The *Z score* of an observation is defined as the number of standard deviations it falls above or below the mean. Nel's percentile, 0.841, is the shaded area below, and Edward's is 0.369, not the chapter's 0.3707, because the chapter rounds his Z score to -0.33.
+The *Z score* of an observation is defined as the number of standard deviations it falls above or below the mean. Nel's percentile, 0.841, is the shaded area below.
 
 ![](images/fig-satBelow1800.png){fig-alt="Nel's SAT score of 1800 is plotted on a normal curve with mean of 1500 and standard deviation of 300. The scores lower than Nel's are shaded in blue and represent roughly 84% of the distribution."}
 
-### Exercise 10
+### Exercise 11
 
 Back to `null_dist`. Replace the code in that chunk so that it calculates the proportion of the simulated differences that fall within 1, 2, and 3 standard errors of zero, using the chapter's SE of 0.078. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: central-limit-theorem-and-the-normal-distribution-10
+#| label: central-limit-theorem-and-the-normal-distribution-11
 #| echo: false
 learnr2::question(
   "Back to null_dist. Replace the code in that chunk so that it calculates the proportion of the simulated differences that fall within 1, 2, and 3 standard errors of zero, using the chapter's SE of 0.078. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -399,7 +424,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: central-limit-theorem-and-the-normal-distribution-10-answer
+#| label: central-limit-theorem-and-the-normal-distribution-11-answer
 #| echo: true
 null_dist |>
   summarize(within_1 = mean(abs(stat) <= 0.078),
@@ -409,19 +434,19 @@ null_dist |>
 
 ###
 
-70.1% of the simulated differences fall within one SE of zero, 96.0% within two, and 99.8% within three. The simulation can only produce differences that are odd multiples of 1/75, so the first number differs from what a smooth curve gives.
+70.1% of the simulated differences fall within one SE of zero, 96.0% within two, and 99.8% within three.
 
-### Exercise 11
+### Exercise 12
 
-Replace the code in that chunk so that it calculates the same three proportions from the normal model instead: the area under a standard normal curve between -1 and 1, between -2 and 2, and between -3 and 3. Render.
+Replace the code in that chunk so that it calculates the same three proportions from a standard normal curve instead. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: central-limit-theorem-and-the-normal-distribution-11
+#| label: central-limit-theorem-and-the-normal-distribution-12
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it calculates the same three proportions from the normal model instead: the area under a standard normal curve between -1 and 1, between -2 and 2, and between -3 and 3. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates the same three proportions from a standard normal curve instead. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -430,7 +455,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: central-limit-theorem-and-the-normal-distribution-11-answer
+#| label: central-limit-theorem-and-the-normal-distribution-12-answer
 #| echo: true
 tibble(sds = 1:3) |>
   mutate(area = pnorm(sds) - pnorm(-sds))
@@ -438,21 +463,21 @@ tibble(sds = 1:3) |>
 
 ###
 
-The normal model gives 68.3%, 95.4%, and 99.7%, close to the simulation's 70.1%, 96.0%, and 99.8%. The *68-95-99.7 rule* is a useful general rule for the probability of falling within 1, 2, and 3 standard deviations of the mean in the normal distribution.
+The normal model gives 68.3%, 95.4%, and 99.7%, close to the simulation. The *68-95-99.7 rule* is a useful general rule for the probability of falling within 1, 2, and 3 standard deviations of the mean in the normal distribution.
 
 ![](images/fig-er6895997.png){fig-alt="A normal curve showing the area within one standard deviation of the mean (which is 0.68), the area within two standard deviations of the mean (which is 0.95), and the are within three standard deviations of the mean (which is 0.997)."}
 
-### Exercise 12
+### Exercise 13
 
-Replace the code in that chunk with the histogram of `null_dist` from before, with bars 2/75 wide, but with density instead of counts on the y-axis. Lay over it a normal curve with mean 0 and standard deviation 0.078. Render.
+Replace the code in that chunk with the histogram of `null_dist` from before, and lay over it a normal curve with mean 0 and standard deviation 0.078. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: central-limit-theorem-and-the-normal-distribution-12
+#| label: central-limit-theorem-and-the-normal-distribution-13
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with the histogram of null_dist from before, with bars 2/75 wide, but with density instead of counts on the y-axis. Lay over it a normal curve with mean 0 and standard deviation 0.078. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk with the histogram of null_dist from before, and lay over it a normal curve with mean 0 and standard deviation 0.078. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -463,7 +488,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: central-limit-theorem-and-the-normal-distribution-12-answer
+#| label: central-limit-theorem-and-the-normal-distribution-13-answer
 #| echo: true
 #| fig-alt: "Histogram of the simulated null distribution of differences in proportions on a density scale, with a normal curve of mean 0 and standard deviation 0.078 laid over it. The curve closely traces the bell-shaped histogram centered at 0."
 null_dist |>
@@ -478,17 +503,17 @@ The curve and the bars agree almost everywhere. While the mean (center) and stan
 
 ![](images/fig-twoSampleNormalsStacked.png){fig-alt="Two normal curves plotted on the same axis. One is a standard normal curve with a mean at zero and a standard deviation of one. The other has a mean of 19 with a standard deviation of four."}
 
-### Exercise 13
+### Exercise 14
 
-Improve the plot. Give the bars a light fill with white outlines, make the curve thicker and colored, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of simulations and students and the source. Give it a minimal theme. Render.
+Improve the plot. Add a title, axis labels, a subtitle that states the main finding, and a caption with the number of simulations and students and the source. Use a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: central-limit-theorem-and-the-normal-distribution-13
+#| label: central-limit-theorem-and-the-normal-distribution-14
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give the bars a light fill with white outlines, make the curve thicker and colored, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of simulations and students and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Add a title, axis labels, a subtitle that states the main finding, and a caption with the number of simulations and students and the source. Use a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -499,7 +524,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: central-limit-theorem-and-the-normal-distribution-13-answer
+#| label: central-limit-theorem-and-the-normal-distribution-14-answer
 #| echo: true
 #| fig-alt: "Histogram of 10,000 permuted differences in the proportion of 150 students not buying the video, treatment minus control, on a density scale, with a blue normal curve over it. A normal curve with mean 0 and SE 0.078 matches the simulated null distribution."
 null_dist |>
@@ -520,7 +545,32 @@ null_dist |>
 
 Distributions of many variables are nearly normal, but none are exactly normal. Thus, the normal distribution, while not perfect for any single problem, is very useful for a variety of problems.
 
-### Exercise 14
+### Exercise 15
+
+Describe what this graphic shows.
+
+```{r}
+#| label: central-limit-theorem-and-the-normal-distribution-15
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows a histogram of 10,000 differences in proportions from permuting the 150 students, centered at zero. A normal curve with mean 0 and SE 0.078 matches the bars almost everywhere.
+
+###
+
+The Central Limit Theorem is what guarantees this bell shape, so long as the sample is large enough and the observations are independent.
+
+### Exercise 16
 
 Commit `analysis.qmd` with the message below, and push.
 
@@ -531,7 +581,7 @@ Compare a null distribution to the normal model
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: central-limit-theorem-and-the-normal-distribution-14
+#| label: central-limit-theorem-and-the-normal-distribution-16
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Compare a null distribution to the normal model In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -553,11 +603,11 @@ Because the mean and standard deviation describe a normal distribution exactly, 
 
 ## The normal model for tests and intervals
 
-The approach for using the normal model in the context of inference is very similar to the practice of applying the model to individual observations that are nearly normal. This section uses the normal model for a hypothesis test with the opportunity cost data and a confidence interval with the stent data, checking each against simulation.
+This section uses the normal model for a hypothesis test with the opportunity cost data and a confidence interval with the stent data, and checks each against simulation.
 
 ### Exercise 1
 
-Start a new chunk that calculates the observed difference in the proportion who did not buy the video, treatment minus control, and its Z score: the difference minus the null value of 0, divided by the SE of 0.078. Render.
+Start a new chunk that calculates the observed difference in the proportion who did not buy the video, treatment minus control, and its Z score, using the SE of 0.078. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -565,7 +615,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: the-normal-model-for-tests-and-intervals-1
 #| echo: false
 learnr2::question(
-  "Start a new chunk that calculates the observed difference in the proportion who did not buy the video, treatment minus control, and its Z score: the difference minus the null value of 0, divided by the SE of 0.078. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that calculates the observed difference in the proportion who did not buy the video, treatment minus control, and its Z score, using the SE of 0.078. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -647,11 +697,11 @@ null_dist |>
 
 ###
 
-Our simulation gives 0.007 and the chapter's gave 0.006, both close to the normal model's 0.0052. The randomization approach and the normal distribution approach provide almost identical p-values and conclusions in the opportunity cost case study.
+Our simulation gives 0.007, close to the normal model's 0.0052. The randomization approach and the normal distribution approach provide almost identical p-values and conclusions in the opportunity cost case study.
 
 ### Exercise 4
 
-Replace the code in that chunk so that it finds the two Z values that cut off the middle 95% of a standard normal curve: the 2.5th and the 97.5th percentiles. Render.
+Replace the code in that chunk so that it finds the two Z values that cut off the middle 95% of a standard normal curve. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -659,7 +709,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: the-normal-model-for-tests-and-intervals-4
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it finds the two Z values that cut off the middle 95% of a standard normal curve: the 2.5th and the 97.5th percentiles. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it finds the two Z values that cut off the middle 95% of a standard normal curve. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -676,11 +726,11 @@ tibble(percentile = c(0.025, 0.975)) |>
 
 ###
 
-The cutoffs are -1.96 and 1.96, and the area between these two Z scores is $0.9750 - 0.0250 = 0.9500.$ This is where "1.96" comes from in the 95% confidence interval formula.
+The cutoffs are -1.96 and 1.96, and the area between them is 0.95. This is where "1.96" comes from in the 95% confidence interval formula.
 
 ### Exercise 5
 
-Replace the code in that chunk so that it calculates a 95% confidence interval for the opportunity cost difference: the point estimate, 0.20, plus and minus 1.96 times the SE, 0.078. Render.
+Replace the code in that chunk so that it calculates a 95% confidence interval for the opportunity cost difference from the normal model, using the point estimate of 0.20 and the SE of 0.078. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -688,7 +738,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: the-normal-model-for-tests-and-intervals-5
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it calculates a 95% confidence interval for the opportunity cost difference: the point estimate, 0.20, plus and minus 1.96 times the SE, 0.078. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates a 95% confidence interval for the opportunity cost difference from the normal model, using the point estimate of 0.20 and the SE of 0.078. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -738,7 +788,7 @@ Each of the 451 rows is one patient, with the `group` the patient was assigned t
 
 ### Exercise 7
 
-Replace the code in that chunk so that it calculates, for each `group`, the number of patients, the number who had a stroke, the number who did not, and the proportion who had a stroke. Render.
+Replace the code in that chunk so that it counts, for each `group`, the patients who had a stroke and those who did not, along with the proportion who had one. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -746,7 +796,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: the-normal-model-for-tests-and-intervals-7
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it calculates, for each group, the number of patients, the number who had a stroke, the number who did not, and the proportion who had a stroke. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it counts, for each group, the patients who had a stroke and those who did not, along with the proportion who had one. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -866,7 +916,7 @@ A point estimate is our best guess for the value of the parameter, so it makes s
 
 ### Exercise 11
 
-Start a new chunk that calculates a 95% confidence interval from the normal model: the point estimate, 33/224 − 13/227, plus and minus 1.96 times the standard deviation of `boot_dist`. Render.
+Start a new chunk that calculates a 95% confidence interval from the normal model, using the observed difference and the standard deviation of `boot_dist` as its standard error. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -874,7 +924,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: the-normal-model-for-tests-and-intervals-11
 #| echo: false
 learnr2::question(
-  "Start a new chunk that calculates a 95% confidence interval from the normal model: the point estimate, 33/224 − 13/227, plus and minus 1.96 times the standard deviation of boot_dist. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that calculates a 95% confidence interval from the normal model, using the observed difference and the standard deviation of boot_dist as its standard error. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -894,7 +944,7 @@ boot_dist |>
 
 ###
 
-Our interval runs from 0.034 to 0.146, and the chapter's, with SE = 0.028, from 0.035 to 0.145. When the sampling distribution of a point estimate can reasonably be modeled as normal, the point estimate we observe will be within 1.96 standard errors of the true value of interest about 95% of the time.
+Our interval runs from 0.034 to 0.146. When the sampling distribution of a point estimate can reasonably be modeled as normal, the point estimate we observe will be within 1.96 standard errors of the true value of interest about 95% of the time.
 
 ### Exercise 12
 
@@ -923,11 +973,11 @@ boot_dist |>
 
 ###
 
-The percentile interval, 0.034 to 0.147, nearly matches the normal one, because the bootstrap distribution is nearly normal. We are 95% confident that implanting a stent in a stroke patient's brain increased the risk of stroke within 30 days by a rate of 0.035 to 0.145.
+The percentile interval nearly matches the normal one, because the bootstrap distribution is nearly normal. We are 95% confident that implanting a stent in a stroke patient's brain increased the risk of stroke within 30 days by a rate of 0.035 to 0.145.
 
 ### Exercise 13
 
-Replace the code in that chunk with a histogram of `boot_dist`, with bars 0.01 wide and density on the y-axis. Lay over it a normal curve with the chapter's point estimate, 0.090, as its mean and the chapter's SE, 0.028, as its standard deviation, and add dashed vertical lines at the chapter's interval, 0.035 and 0.145. Render.
+Replace the code in that chunk with a histogram of `boot_dist`. Lay over it a normal curve with the chapter's point estimate, 0.090, and SE, 0.028, and mark the chapter's interval, 0.035 to 0.145. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -935,7 +985,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: the-normal-model-for-tests-and-intervals-13
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a histogram of boot_dist, with bars 0.01 wide and density on the y-axis. Lay over it a normal curve with the chapter's point estimate, 0.090, as its mean and the chapter's SE, 0.028, as its standard deviation, and add dashed vertical lines at the chapter's interval, 0.035 and 0.145. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the code in that chunk with a histogram of boot_dist. Lay over it a normal curve with the chapter's point estimate, 0.090, and SE, 0.028, and mark the chapter's interval, 0.035 to 0.145. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -962,7 +1012,7 @@ Zero lies well to the left of the dashed lines. Since the interval does not cont
 
 ### Exercise 14
 
-Improve the plot. Give the bars a light fill with white outlines, make the curve thicker and colored, add a solid vertical line at zero, show the x-axis as percentage points, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of resamples and patients and the source. Give it a minimal theme. Render.
+Improve the plot. Add a line at zero, a title, axis labels, a subtitle that states the main finding, and a caption with the number of resamples and patients and the source. Use a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -970,7 +1020,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: the-normal-model-for-tests-and-intervals-14
 #| echo: false
 learnr2::question(
-  "Improve the plot. Give the bars a light fill with white outlines, make the curve thicker and colored, add a solid vertical line at zero, show the x-axis as percentage points, and add a title, axis labels, a subtitle that states the main finding, and a caption giving the number of resamples and patients and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the plot. Add a line at zero, a title, axis labels, a subtitle that states the main finding, and a caption with the number of resamples and patients and the source. Use a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1007,13 +1057,34 @@ About 1-in-20 properly constructed 95% confidence intervals will fail to capture
 
 ![](images/fig-95PercentCI.png){fig-alt="A series of 25 horizontal lines are drawn, representing each of 25 different samples. Each vertical line starts at the value of the lower bound of the confidence interval and ends at the value of the upper bound of the confidence interval which was created from that particular sample. In the center of the line is a solid dot at the observed proportion of successes for that particular sample. A dashed vertical line runs through the horizontal lines at p = 0.3 (which is the true value of the population proportion). 24 of the 25 horizontal lines cross the vertical line at 0.3, but one of the horizontal lines is completely lower than 0.3. The line that does not cross 0.3 is colored red because the confidence interval from that particular sample would not have captured the true population proportion."}
 
+### Exercise 15
+
+Describe what your finished stent plot shows.
+
+```{r}
+#| label: the-normal-model-for-tests-and-intervals-15
+#| echo: false
+learnr2::question(
+  "Describe what your finished stent plot shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
 ###
 
-Statistical techniques are like a carpenter's tools. When used responsibly, they can produce amazing and precise results.
+The graphic shows 10,000 bootstrap differences in stroke rate, treatment minus control, with a normal curve laid over them. Both put the 95% interval from 3.5 to 14.5 percentage points, well above zero.
+
+###
+
+Patients were randomly assigned to the two groups, so the interval supports a causal conclusion: the stent raised the risk of stroke within 30 days.
 
 ## Summary
 
-This tutorial covered [Chapter 13: Inference with mathematical models](https://openintrostat.github.io/ims/foundations-mathematical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned how the Central Limit Theorem lets a normal model stand in for a simulated distribution, how to measure a statistic's variability with its standard error, and how to use the normal model for hypothesis tests and confidence intervals, using an experiment on opportunity cost and a clinical trial of brain stents.
+This tutorial covered [Chapter 13: Inference with mathematical models](https://openintrostat.github.io/ims/foundations-mathematical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You checked a normal model against a simulated distribution, measured a statistic's variability with its standard error, and used the normal model for a hypothesis test and a confidence interval.
 
 We can summarise the process of using the normal model as follows:
 
@@ -1079,10 +1150,6 @@ Your answer should look like `https://your-github-username.github.io/inference-m
 ###
 
 Confidence intervals provide an interval estimate for and attempt to capture *population parameters*. Your page's second plot shows one such interval, not a range for individual patients.
-
-###
-
-The normal distribution is quite powerful in that it describes the variability of many different statistics, and we will encounter the normal distribution throughout the remainder of the book.
 
 ## Your Answers
 

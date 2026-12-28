@@ -38,7 +38,7 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 9: Logistic regression](https://openintrostat.github.io/ims/model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to model the probability of a two-level outcome with logistic regression, to move between the logit and probability scales, and to choose among models with AIC, using a field experiment on discrimination in hiring.
+This tutorial covers [Chapter 9: Logistic regression](https://openintrostat.github.io/ims/model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to model the probability of a two-level outcome with logistic regression, to move between the logit and probability scales, and to choose among models with AIC, using a field experiment on discrimination in hiring. Open this tutorial in Chrome or Edge, so that its voice questions work.
 
 ### Exercise 1
 
@@ -195,7 +195,7 @@ resume |>
 
 ###
 
-The race counts are equal, 2,435 each, but 3,746 resumes carry women's names and only 1,124 men's. A footnote in the chapter says typically four resumes were sent to each job, one for each inferred race/sex combination, which the race counts fit and the sex counts do not.
+The race counts are equal, 2,435 each, but 3,746 resumes carry women's names and only 1,124 men's. The chapter says four resumes were typically sent to each job, one for each race and sex combination, which the sex counts do not fit.
 
 ### Exercise 4
 
@@ -293,7 +293,7 @@ The chapter keeps the outcome and 8 attributes that were randomly assigned, sett
 
 ### Exercise 7
 
-Change the code so that `sex` reads `man` and `woman`, with `woman` as the first level; `race` reads `Black` and `White`; and the five 0/1 variables (`received_callback`, `college_degree`, `honors`, `military`, and `has_email_address`) are categorical rather than numbers. Keep printing `resume_data`. Render.
+Change the code so that `sex` reads `man` and `woman`, with `woman` first, and `race` reads `Black` and `White`. Make the five 0/1 variables categorical rather than numbers. Keep printing `resume_data`. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -301,7 +301,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: modelling-the-probability-of-an-event-7
 #| echo: false
 learnr2::question(
-  "Change the code so that sex reads man and woman, with woman as the first level; race reads Black and White; and the five 0/1 variables (received_callback, college_degree, honors, military, and has_email_address) are categorical rather than numbers. Keep printing resume_data. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Change the code so that sex reads man and woman, with woman first, and race reads Black and White. Make the five 0/1 variables categorical rather than numbers. Keep printing resume_data. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -360,7 +360,7 @@ Resumes listing any type of honors, such as employee of the month, got callbacks
 
 ### Exercise 9
 
-Add a column with the logit of each callback rate: the natural log of the rate divided by one minus the rate. Render.
+Add a column with the logit of each callback rate. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -368,7 +368,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: modelling-the-probability-of-an-event-9
 #| echo: false
 learnr2::question(
-  "Add a column with the logit of each callback rate: the natural log of the rate divided by one minus the rate. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a column with the logit of each callback rate. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -388,13 +388,13 @@ resume_data |>
 
 ###
 
-The *logit transformation* turns 7.6% into -2.50 and 16.3% into -1.63, both near the lower left of this curve. Without it, the left hand side of the model could only take values between 0 and 1, but the right hand side could take values well outside of the range from 0 to 1.
+The *logit transformation*, $\log(p / (1 - p))$, turns 7.6% into -2.50 and 16.3% into -1.63, both near the lower left of this curve. Without it, the left hand side of the model could only take values between 0 and 1, but the right hand side could take values well outside that range.
 
 ![](images/fig-logit-transformation.png){fig-alt="A scatterplot with a superimposed line connecting values of p from -5 to +6 (on the x-axis) with their logit transformed value (on the y-axis)."}
 
 ### Exercise 10
 
-Replace the code in that chunk with a logistic regression of `received_callback` on `honors`, using `resume_data`. Show only the term and the estimate for each coefficient. Render.
+Replace the code in that chunk with a logistic regression of `received_callback` on `honors`, using `resume_data`. Show its estimated coefficients. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -402,7 +402,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: modelling-the-probability-of-an-event-10
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk with a logistic regression of received_callback on honors, using resume_data. Show only the term and the estimate for each coefficient. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk with a logistic regression of received_callback on honors, using resume_data. Show its estimated coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -420,7 +420,7 @@ glm(received_callback ~ honors, data = resume_data, family = binomial) |>
 
 ###
 
-The intercept, -2.50, is the logit for resumes without honors, and -2.50 + 0.867 = -1.63 is the logit with honors, so a model with one two-level predictor reproduces the two rates. The chapter reports the same fit: -2.4998 + 0.8668 × `honors`.
+The intercept, -2.50, is the logit for resumes without honors, and -2.50 + 0.867 = -1.63 is the logit with honors. A model with one two-level predictor reproduces the two rates exactly.
 
 ### Exercise 11
 
@@ -539,6 +539,31 @@ While the precise choice of a logit function isn't intuitive, it is based on the
 
 ### Exercise 14
 
+Describe what this graphic shows.
+
+```{r}
+#| label: modelling-the-probability-of-an-event-14
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+The graphic shows the S-shaped logit curve, which turns any logit into a probability between 0 and 1. Resumes without honors got a 7.6% callback rate and resumes with honors 16.3%, and both sit on the lower left of the curve.
+
+###
+
+The ratio $p / (1 - p)$ is the *odds* of a callback, so the logit is also called the *log odds*.
+
+### Exercise 15
+
 Commit `analysis.qmd` with the message below, and push.
 
 ```default
@@ -548,7 +573,7 @@ Model callbacks with honors
 In the bash Terminal, run `git log --oneline -3`. CP/CR.
 
 ```{r}
-#| label: modelling-the-probability-of-an-event-14
+#| label: modelling-the-probability-of-an-event-15
 #| echo: false
 learnr2::question(
   "Commit analysis.qmd with the message below, and push. Model callbacks with honors In the bash Terminal, run git log --oneline -3. CP/CR.",
@@ -566,15 +591,15 @@ learnr2::question(
 
 ###
 
-So far the model gives two probabilities, one for each value of `honors`. The larger goal is to examine which resume characteristics correspond to higher or lower callback rates.
+Honors, like every attribute on these resumes, was randomly assigned. So the jump from 7.6% to 16.3% is an effect of listing honors, not of who chose to list them.
 
 ## Logistic model with many variables
 
-While knowing whether a resume listed honors provides some signal when predicting whether the employer would call, we would like to account for many different variables at once to understand how each of the different resume characteristics affected the chance of a callback. This section fits that model, trims it, and uses it to compare two applicants who differ only in their names.
+Honors give some signal about a callback, but we would like to account for many different variables at once. This section fits that model, trims it, and uses it to compare two applicants who differ only in their names.
 
 ### Exercise 1
 
-Start a new chunk with a logistic regression of `received_callback` on all eight other variables in `resume_data`. Show only the term and the estimate for each coefficient. Render.
+Start a new chunk with a logistic regression of `received_callback` on all eight other variables in `resume_data`. Show its estimated coefficients. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -582,7 +607,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: logistic-model-with-many-variables-1
 #| echo: false
 learnr2::question(
-  "Start a new chunk with a logistic regression of received_callback on all eight other variables in resume_data. Show only the term and the estimate for each coefficient. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk with a logistic regression of received_callback on all eight other variables in resume_data. Show its estimated coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -602,7 +627,7 @@ glm(received_callback ~ job_city + college_degree + years_experience + honors +
 
 ###
 
-Every estimate is on the logit scale: `raceWhite`, at 0.442, raises the logit of a callback, and `job_cityChicago`, at -0.440, lowers it by about as much. `sexman`, at -0.182, says men's names did a little worse, but women's names went mostly to secretarial and clerical jobs, so that comparison is partly between kinds of jobs.
+Every estimate is on the logit scale: `raceWhite`, at 0.442, raises the logit of a callback, and `job_cityChicago`, at -0.440, lowers it by about as much. `sexman` is negative, but women's names went mostly to secretarial and clerical jobs, so that comparison is partly between kinds of jobs.
 
 ### Exercise 2
 
@@ -670,15 +695,40 @@ Dropping `college_degree` lowers the AIC from 2677.25 to 2675.55, and with AIC, 
 
 ### Exercise 4
 
-Replace the code in that chunk so that, for the model without `college_degree`, it shows only the term and the estimate for each coefficient. Render.
-
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In your own words, what does AIC tell you about a model?
 
 ```{r}
 #| label: logistic-model-with-many-variables-4
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that, for the model without college_degree, it shows only the term and the estimate for each coefficient. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "In your own words, what does AIC tell you about a model?",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
+###
+
+AIC measures the quality of a model relative to other models, with a penalty for each extra variable, and lower is better. It says nothing about the overall quality of a model.
+
+###
+
+AIC is analogous to how we used adjusted $R^2$ in multiple regression. AIC is a popular model selection method used in many disciplines, and is praised for its emphasis on model uncertainty and parsimony.
+
+### Exercise 5
+
+Replace the code in that chunk so that, for the model without `college_degree`, it shows its estimated coefficients. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: logistic-model-with-many-variables-5
+#| echo: false
+learnr2::question(
+  "Replace the code in that chunk so that, for the model without college_degree, it shows its estimated coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -687,7 +737,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: logistic-model-with-many-variables-4-answer
+#| label: logistic-model-with-many-variables-5-answer
 #| echo: true
 glm(received_callback ~ job_city + years_experience + honors +
       military + has_email_address + race + sex,
@@ -700,14 +750,14 @@ glm(received_callback ~ job_city + years_experience + honors +
 
 The `raceWhite` estimate barely moves, from 0.442 to 0.443. The predictors in the experiment were thoughtfully laid out so that the coefficient estimates would typically not be much influenced by which other predictors were in the model.
 
-### Exercise 5
+### Exercise 6
 
 Replace the model in that chunk with one that has `race` as its only predictor. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: logistic-model-with-many-variables-5
+#| label: logistic-model-with-many-variables-6
 #| echo: false
 learnr2::question(
   "Replace the model in that chunk with one that has race as its only predictor. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -719,7 +769,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: logistic-model-with-many-variables-5-answer
+#| label: logistic-model-with-many-variables-6-answer
 #| echo: true
 glm(received_callback ~ race, data = resume_data, family = binomial) |>
   tidy() |>
@@ -730,44 +780,9 @@ glm(received_callback ~ race, data = resume_data, family = binomial) |>
 
 Even alone, `raceWhite` is 0.438, because random assignment kept race unrelated to everything else on the resume. In most observational data, it's common for point estimates to change a little, and sometimes a lot, depending on which other variables are included in the model.
 
-### Exercise 6
-
-Replace the code in that chunk so that, from the model without `college_degree`, it calculates the predicted probability of a callback for the chapter's example applicant: a job in Chicago, 14 years of experience, no honors, no military experience, an email address, and a first name that implies a White man. Render.
-
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
-
-```{r}
-#| label: logistic-model-with-many-variables-6
-#| echo: false
-learnr2::question(
-  "Replace the code in that chunk so that, from the model without college_degree, it calculates the predicted probability of a callback for the chapter's example applicant: a job in Chicago, 14 years of experience, no honors, no military experience, an email address, and a first name that implies a White man. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
-  type = "reflection",
-  show_text = FALSE
-)
-```
-
-###
-
-```{r}
-#| label: logistic-model-with-many-variables-6-answer
-#| echo: true
-glm(received_callback ~ job_city + years_experience + honors +
-      military + has_email_address + race + sex,
-    data = resume_data, family = binomial) |>
-  augment(newdata = tibble(job_city = "Chicago", years_experience = 14,
-                           honors = "0", military = "0",
-                           has_email_address = "1",
-                           race = "White", sex = "man"),
-          type.predict = "response")
-```
-
-###
-
-The model gives 0.0835, the chapter's answer for this applicant. Every predictor needs a value, because the probability depends on all of them at once.
-
 ### Exercise 7
 
-Add a second applicant who is identical except for a first name that implies a Black man. Render.
+Replace the code in that chunk so that, from the model without `college_degree`, it calculates the predicted probability of a callback for the chapter's example applicant: a job in Chicago, 14 years of experience, no honors, no military experience, an email address, and a first name that implies a White man. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -775,7 +790,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: logistic-model-with-many-variables-7
 #| echo: false
 learnr2::question(
-  "Add a second applicant who is identical except for a first name that implies a Black man. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that, from the model without college_degree, it calculates the predicted probability of a callback for the chapter's example applicant: a job in Chicago, 14 years of experience, no honors, no military experience, an email address, and a first name that implies a White man. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -792,17 +807,17 @@ glm(received_callback ~ job_city + years_experience + honors +
   augment(newdata = tibble(job_city = "Chicago", years_experience = 14,
                            honors = "0", military = "0",
                            has_email_address = "1",
-                           race = c("White", "Black"), sex = "man"),
+                           race = "White", sex = "man"),
           type.predict = "response")
 ```
 
 ###
 
-Only the name changed, and the probability fell from 0.0835 to 0.0553. The model results suggest that prospective employers favor resumes where the first name is typically interpreted to be White.
+The model gives 0.0835, the chapter's answer for this applicant. Every predictor needs a value, because the probability depends on all of them at once.
 
 ### Exercise 8
 
-Add a column with the number of applications each applicant would need to send, on average, to get one callback. Render.
+Add a second applicant who is identical except for a first name that implies a Black man. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
@@ -810,7 +825,7 @@ In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 #| label: logistic-model-with-many-variables-8
 #| echo: false
 learnr2::question(
-  "Add a column with the number of applications each applicant would need to send, on average, to get one callback. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Add a second applicant who is identical except for a first name that implies a Black man. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -828,6 +843,41 @@ glm(received_callback ~ job_city + years_experience + honors +
                            honors = "0", military = "0",
                            has_email_address = "1",
                            race = c("White", "Black"), sex = "man"),
+          type.predict = "response")
+```
+
+###
+
+Only the name changed, and the probability fell from 0.0835 to 0.0553. The model results suggest that prospective employers favor resumes where the first name is typically interpreted to be White.
+
+### Exercise 9
+
+Add a column with the number of applications each applicant would need to send, on average, to get one callback. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+
+```{r}
+#| label: logistic-model-with-many-variables-9
+#| echo: false
+learnr2::question(
+  "Add a column with the number of applications each applicant would need to send, on average, to get one callback. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{r}
+#| label: logistic-model-with-many-variables-9-answer
+#| echo: true
+glm(received_callback ~ job_city + years_experience + honors +
+      military + has_email_address + race + sex,
+    data = resume_data, family = binomial) |>
+  augment(newdata = tibble(job_city = "Chicago", years_experience = 14,
+                           honors = "0", military = "0",
+                           has_email_address = "1",
+                           race = c("White", "Black"), sex = "man"),
           type.predict = "response") |>
   mutate(applications = 1 / .fitted)
 ```
@@ -836,14 +886,14 @@ glm(received_callback ~ job_city + years_experience + honors +
 
 About 12 applications per callback for the White applicant, about 18 for the Black one. Applicants who are perceived as Black need to apply to 50% more employers to receive a callback than someone who is perceived as White based on their first name for jobs like those in the study.
 
-### Exercise 9
+### Exercise 10
 
 The chapter's last section imagines a large company that is 20% women and 80% men, where 10% of each sex is prejudiced against the other, and 5 random colleagues review each person up for promotion. Replace the code in that chunk with a small table that shows, for each sex, the proportion of reviewers who are biased against a person of that sex. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: logistic-model-with-many-variables-9
+#| label: logistic-model-with-many-variables-10
 #| echo: false
 learnr2::question(
   "The chapter's last section imagines a large company that is 20% women and 80% men, where 10% of each sex is prejudiced against the other, and 5 random colleagues review each person up for promotion. Replace the code in that chunk with a small table that shows, for each sex, the proportion of reviewers who are biased against a person of that sex. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -855,7 +905,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: logistic-model-with-many-variables-9-answer
+#| label: logistic-model-with-many-variables-10-answer
 #| echo: true
 tibble(sex = c("woman", "man"),
        share = c(0.2, 0.8)) |>
@@ -866,14 +916,14 @@ tibble(sex = c("woman", "man"),
 
 A woman's reviewers are 8% biased against her, a man's only 2%, even though each sex is equally prejudiced. Even in a hypothetical setting where each demographic has the same degree of prejudice against the other demographic, the smaller group experiences the negative effects more frequently.
 
-### Exercise 10
+### Exercise 11
 
 Replace that table with one for companies whose share of women is 10%, 20%, 30%, 40%, and 50%, still with 10% of each sex prejudiced. Show the proportion of biased reviewers for women and for men, and the ratio of the two. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
 
 ```{r}
-#| label: logistic-model-with-many-variables-10
+#| label: logistic-model-with-many-variables-11
 #| echo: false
 learnr2::question(
   "Replace that table with one for companies whose share of women is 10%, 20%, 30%, 40%, and 50%, still with 10% of each sex prejudiced. Show the proportion of biased reviewers for women and for men, and the ratio of the two. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -885,7 +935,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: logistic-model-with-many-variables-10-answer
+#| label: logistic-model-with-many-variables-11-answer
 #| echo: true
 tibble(share_women = c(0.1, 0.2, 0.3, 0.4, 0.5)) |>
   mutate(against_women = (1 - share_women) * 0.10,
@@ -897,14 +947,14 @@ tibble(share_women = c(0.1, 0.2, 0.3, 0.4, 0.5)) |>
 
 At 10% women, a woman meets a biased reviewer nine times as often as a man does, and at 50% the rates are equal. The greater the imbalance in the population groups, the more the smaller group is disproportionately impacted.
 
-### Exercise 11
+### Exercise 12
 
 Back to the resumes. Replace the code in that chunk with a line plot of the predicted probability of a callback against years of experience, from 1 to 25 years, with one line for each `race`. Use the model without `college_degree`, and otherwise the chapter's example applicant: a man applying in Chicago, with no honors, no military experience, and an email address. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: logistic-model-with-many-variables-11
+#| label: logistic-model-with-many-variables-12
 #| echo: false
 learnr2::question(
   "Back to the resumes. Replace the code in that chunk with a line plot of the predicted probability of a callback against years of experience, from 1 to 25 years, with one line for each race. Use the model without college_degree, and otherwise the chapter's example applicant: a man applying in Chicago, with no honors, no military experience, and an email address. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -918,7 +968,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: logistic-model-with-many-variables-11-answer
+#| label: logistic-model-with-many-variables-12-answer
 #| echo: true
 #| fig-alt: "Line chart of predicted callback probability against years of experience, 1 to 25, with one line for each race, Black and White. Both lines curve gently upward, and the White line sits above the Black line throughout, from about 0.065 against 0.043 at 1 year to about 0.10 against 0.068 at 25."
 glm(received_callback ~ job_city + years_experience + honors +
@@ -935,16 +985,16 @@ glm(received_callback ~ job_city + years_experience + honors +
 
 ###
 
-The gap between the lines widens in percentage points as experience grows, but the ratio stays near 1.5: 0.065 against 0.043 at 1 year, 0.093 against 0.062 at 20. The lines curve slightly upward because they are pieces of the logit curve, not straight lines.
+The gap between the lines widens in percentage points as experience grows, but the ratio stays near 1.5. The lines curve slightly upward because they are pieces of the logit curve, not straight lines.
 
-### Exercise 12
+### Exercise 13
 
 Improve the plot. Start the y-axis at zero and show it as percentages, move the legend below the plot, and add a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of resumes and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
 ```{r}
-#| label: logistic-model-with-many-variables-12
+#| label: logistic-model-with-many-variables-13
 #| echo: false
 learnr2::question(
   "Improve the plot. Start the y-axis at zero and show it as percentages, move the legend below the plot, and add a title, axis labels, a legend title, a subtitle that states the main finding, and a caption giving the number of resumes and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
@@ -958,7 +1008,7 @@ learnr2::question(
 ###
 
 ```{r}
-#| label: logistic-model-with-many-variables-12-answer
+#| label: logistic-model-with-many-variables-13-answer
 #| echo: true
 #| fig-alt: "Line chart of predicted callback probability against years of experience for men applying in Chicago, with lines colored by race implied by name, Black and White, rising from about 6.5% and 4.3% at 1 year to about 10% and 7% at 25. A White-sounding name gets about 50% more callbacks at every level of experience."
 glm(received_callback ~ job_city + years_experience + honors +
@@ -986,9 +1036,30 @@ glm(received_callback ~ job_city + years_experience + honors +
 
 What we have quantified in this section is alarming and disturbing. It is only possible to say that discrimination is happening, even if we cannot say which particular callbacks --- or non-callbacks --- represent discrimination.
 
+### Exercise 14
+
+Describe what this graphic shows.
+
+```{r}
+#| label: logistic-model-with-many-variables-14
+#| echo: false
+learnr2::question(
+  "Describe what this graphic shows.",
+  type = "reflection",
+  allow_audio = TRUE,
+  allow_text = FALSE,
+  max_seconds = 45,
+  show_text = FALSE
+)
+```
+
 ###
 
-AIC is analogous to how we used adjusted $R^2$ in multiple regression. AIC is a popular model selection method used in many disciplines, and is praised for its emphasis on model uncertainty and parsimony.
+The graphic shows the predicted callback probability for men applying in Chicago, by years of experience, for White and Black names. Both lines rise with experience, and a White-sounding name gets about 50% more callbacks at every level of experience.
+
+###
+
+Each line holds every other attribute of the resume fixed, so the gap between them comes from the name alone. The names were randomly assigned, so we can read that gap as an effect of the race a name implies.
 
 ## Summary
 

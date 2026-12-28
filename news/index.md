@@ -2,6 +2,14 @@
 
 ## openintro.modern (development version)
 
+- Every tutorial now has three voice questions. Exercises after each one
+  are renumbered, so answers saved in a browser under the old numbers no
+  longer line up.
+
+- Prompts state the goal in plain words, without function names, column
+  names, or rounding instructions. Knowledge drops are at most two
+  sentences.
+
 - The README has a new section, Suggested paths, for instructors. It
   restates the four one-semester paths that the book’s preface suggests,
   as tutorials.

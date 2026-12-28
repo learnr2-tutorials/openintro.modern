@@ -79,7 +79,8 @@ type code into exercise chunks there, so do not copy their structure.
   to 3) has exactly one, on the dataset whose help page teaches
   something, such as `?stent365`, which misstates when the outcomes were
   measured. Later tutorials have none.
-- **Voice questions:** every tutorial has three
+- **Voice questions:** every tutorial has up to three, fewer where the
+  tutorial is already near the 35-exercise limit,
   (`allow_audio = TRUE, allow_text = FALSE, max_seconds = 45`), usually
   one after each topic’s finished plot and one on a recent knowledge
   drop. The Introduction tells students to open the tutorial in Chrome

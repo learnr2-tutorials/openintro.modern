@@ -30,7 +30,7 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
-This tutorial is based on [Chapter 18: Inference for two-way tables](https://openintrostat.github.io/ims/inference-tables.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+This tutorial is based on [Chapter 18: Inference for two-way tables](https://openintrostat.github.io/ims/inference-tables.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. It comes from [learnr2-tutorials](https://github.com/learnr2-tutorials), a collection of tutorials based on books, and is part of the [openintro.modern](https://github.com/learnr2-tutorials/openintro.modern) package.
 
 ## Introduction
 

@@ -1,6 +1,6 @@
 Package: openintro.modern
 Title: Tutorials for Introduction to Modern Statistics
-Version: 0.1.1.9002
+Version: 0.1.2
 Authors@R:
     c(
     person(given = "David",

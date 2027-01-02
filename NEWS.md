@@ -1,4 +1,4 @@
-# openintro.modern (development version)
+# openintro.modern 0.1.2
 
 * All 27 tutorials follow the newest rules in making-tutorials:
     - Each tutorial stands on its own, with no mention of other tutorials.

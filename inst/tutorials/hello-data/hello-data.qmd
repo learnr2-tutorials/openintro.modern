@@ -30,7 +30,7 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
-This tutorial is based on [Chapter 1: Hello data](https://openintrostat.github.io/ims/data-hello.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. It comes from [learnr2-tutorials](https://github.com/learnr2-tutorials), a collection of **[learnr2](https://ppbds.github.io/learnr2/)** tutorials based on books, and is part of the **[openintro.modern](https://github.com/learnr2-tutorials/openintro.modern)** package.
+This tutorial is based on [Chapter 1: Hello data](https://openintrostat.github.io/ims/data-hello.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. It comes from [learnr2-tutorials](https://github.com/learnr2-tutorials), a collection of [**learnr2**](https://ppbds.github.io/learnr2/) tutorials based on books, and is part of the [**openintro.modern**](https://github.com/learnr2-tutorials/openintro.modern) package.
 
 ## Introduction
 
@@ -118,7 +118,7 @@ Statistics is the study of how best to collect, analyze, and draw conclusions fr
 
 ### Exercise 3
 
-Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[usdata](https://openintrostat.github.io/usdata/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
+Add a chunk to `analysis.qmd` that loads the [**tidyverse**](https://www.tidyverse.org/), [**openintro**](https://openintrostat.github.io/openintro/), and [**usdata**](https://openintrostat.github.io/usdata/), with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`.
 

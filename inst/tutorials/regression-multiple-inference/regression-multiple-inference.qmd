@@ -44,7 +44,7 @@ penguins_cv <- penguins |>
 learnr2::student_info()
 ```
 
-This tutorial is based on [Chapter 25: Inference for linear regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. It comes from [learnr2-tutorials](https://github.com/learnr2-tutorials), a collection of **[learnr2](https://ppbds.github.io/learnr2/)** tutorials based on books, and is part of the **[openintro.modern](https://github.com/learnr2-tutorials/openintro.modern)** package.
+This tutorial is based on [Chapter 25: Inference for linear regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. It comes from [learnr2-tutorials](https://github.com/learnr2-tutorials), a collection of [**learnr2**](https://ppbds.github.io/learnr2/) tutorials based on books, and is part of the [**openintro.modern**](https://github.com/learnr2-tutorials/openintro.modern) package.
 
 ## Introduction
 
@@ -92,7 +92,7 @@ With several predictors, each coefficient's test asks whether that variable is a
 
 ### Exercise 2
 
-Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, **[broom](https://broom.tidymodels.org/)**, and **[palmerpenguins](https://allisonhorst.github.io/palmerpenguins/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
+Add a chunk to `analysis.qmd` that loads the [**tidyverse**](https://www.tidyverse.org/), [**openintro**](https://openintrostat.github.io/openintro/), [**broom**](https://broom.tidymodels.org/), and [**palmerpenguins**](https://allisonhorst.github.io/palmerpenguins/), with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
 In the R Terminal, run `show_file("analysis.qmd")`.
 
@@ -1293,7 +1293,7 @@ https://your-username.github.io/regression-multiple-inference/
 
 ###
 
-Cross-validation is among the most important ideas in modern data analysis. The **[tidymodels](https://www.tidymodels.org/)** family has a whole package, **[rsample](https://rsample.tidymodels.org/)**, for making folds and other resamples.
+Cross-validation is among the most important ideas in modern data analysis. The [**tidymodels**](https://www.tidymodels.org/) family has a whole package, [**rsample**](https://rsample.tidymodels.org/), for making folds and other resamples.
 
 ## Your Answers
 

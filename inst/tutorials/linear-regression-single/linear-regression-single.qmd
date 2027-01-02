@@ -30,9 +30,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 7: Linear regression with a single predictor](https://openintrostat.github.io/ims/model-slr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 7: Linear regression with a single predictor](https://openintrostat.github.io/ims/model-slr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to fit a least squares line, to read its slope, intercept, fitted values, and residuals, to measure a linear relationship with the correlation and $R^2$, to use a categorical predictor with two levels, and to judge how much outliers move the line.
+You will learn to fit a least squares line, to read its slope, intercept, fitted values, and residuals, to measure a linear relationship with the correlation and $R^2$, to use a categorical predictor with two levels, and to judge how much outliers move the line.
 
 ### Exercise 1
 

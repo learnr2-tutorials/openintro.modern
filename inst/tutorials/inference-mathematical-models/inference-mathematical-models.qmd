@@ -30,9 +30,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 13: Inference with mathematical models](https://openintrostat.github.io/ims/foundations-mathematical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 13: Inference with mathematical models](https://openintrostat.github.io/ims/foundations-mathematical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will check a normal model against a simulated distribution, measure a statistic's variability with its standard error, and use the normal model for a hypothesis test and a confidence interval.
+You will check a normal model against a simulated distribution, measure a statistic's variability with its standard error, and use the normal model for a hypothesis test and a confidence interval.
 
 ### Exercise 1
 

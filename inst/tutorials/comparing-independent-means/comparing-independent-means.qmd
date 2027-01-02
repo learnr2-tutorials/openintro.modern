@@ -41,9 +41,11 @@ null_dist <- exams |>
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 20: Inference for comparing two independent means](https://openintrostat.github.io/ims/inference-two-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 20: Inference for comparing two independent means](https://openintrostat.github.io/ims/inference-two-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to compare the means of two groups with a randomization test and a bootstrap interval, and then with the t-distribution, using two versions of an exam, an experiment on stem cells in sheep, and a sample of US births.
+You will learn to compare the means of two groups with a randomization test and a bootstrap interval, and then with the t-distribution, using two versions of an exam, an experiment on stem cells in sheep, and a sample of US births.
 
 ### Exercise 1
 

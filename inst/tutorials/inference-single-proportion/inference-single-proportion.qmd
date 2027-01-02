@@ -29,9 +29,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 16: Inference for a single proportion](https://openintrostat.github.io/ims/inference-one-prop.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 16: Inference for a single proportion](https://openintrostat.github.io/ims/inference-one-prop.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will test a claim about a single proportion by simulation, check the success-failure condition, and build normal-model confidence intervals and tests that you compare against simulation.
+You will test a claim about a single proportion by simulation, check the success-failure condition, and build normal-model confidence intervals and tests that you compare against simulation.
 
 ### Exercise 1
 

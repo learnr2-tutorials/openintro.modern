@@ -38,9 +38,11 @@ resume_data <- resume |>
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 9: Logistic regression](https://openintrostat.github.io/ims/model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 9: Logistic regression](https://openintrostat.github.io/ims/model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to model the probability of a two-level outcome with logistic regression, to move between the logit and probability scales, and to choose among models with AIC, using a field experiment on discrimination in hiring.
+You will learn to model the probability of a two-level outcome with logistic regression, to move between the logit and probability scales, and to choose among models with AIC, using a field experiment on discrimination in hiring.
 
 ### Exercise 1
 

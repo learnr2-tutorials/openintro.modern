@@ -38,9 +38,11 @@ mario <- mariokart |>
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 27: Applications: Model and infer](https://openintrostat.github.io/ims/inf-model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 27: Applications: Model and infer](https://openintrostat.github.io/ims/inf-model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to fit and read one-predictor and multiple regression models of eBay auction prices for *Mario Kart*, to test and estimate a slope by permutation and by the bootstrap, and to compare two models with cross-validation.
+You will learn to fit and read one-predictor and multiple regression models of eBay auction prices for *Mario Kart*, to test and estimate a slope by permutation and by the bootstrap, and to compare two models with cross-validation.
 
 ### Exercise 1
 

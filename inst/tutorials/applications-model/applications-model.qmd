@@ -30,9 +30,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 10: Applications: Model](https://openintrostat.github.io/ims/model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 10: Applications: Model](https://openintrostat.github.io/ims/model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to model the sale price of a house, first from its area alone and then from several of its features at once, using correlation, residuals, adjusted R-squared, and backward elimination.
+You will learn to model the sale price of a house, first from its area alone and then from several of its features at once, using correlation, residuals, adjusted R-squared, and backward elimination.
 
 ### Exercise 1
 

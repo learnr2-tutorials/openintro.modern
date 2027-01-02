@@ -30,9 +30,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 11: Hypothesis testing with randomization](https://openintrostat.github.io/ims/foundations-randomization.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 11: Hypothesis testing with randomization](https://openintrostat.github.io/ims/foundations-randomization.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to frame a research question as a null and an alternative hypothesis, to build a null distribution by shuffling the results of an experiment, and to measure the evidence against the null hypothesis with a p-value, using experiments on sex discrimination in promotions and on how students spend money.
+You will learn to frame a research question as a null and an alternative hypothesis, to build a null distribution by shuffling the results of an experiment, and to measure the evidence against the null hypothesis with a p-value, using experiments on sex discrimination in promotions and on how students spend money.
 
 ### Exercise 1
 

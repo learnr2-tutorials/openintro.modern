@@ -37,9 +37,11 @@ email_folds <- email |>
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 26: Inference for logistic regression](https://openintrostat.github.io/ims/inf-model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 26: Inference for logistic regression](https://openintrostat.github.io/ims/inf-model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to read the standard errors, z statistics, and p-values of a logistic regression, to check a model by comparing its predicted probabilities with what actually happened, and to compare two models with cross-validation, using emails from one inbox, some of them spam.
+You will learn to read the standard errors, z statistics, and p-values of a logistic regression, to check a model by comparing its predicted probabilities with what actually happened, and to compare two models with cross-validation, using emails from one inbox, some of them spam.
 
 ### Exercise 1
 

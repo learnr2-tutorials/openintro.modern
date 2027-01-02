@@ -28,9 +28,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 6: Applications: Explore](https://openintrostat.github.io/ims/explore-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 6: Applications: Explore](https://openintrostat.github.io/ims/explore-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the chapter's principles for communicating exploratory results: keep it simple, use color to draw attention, tell a story, put categories in a meaningful order, make labels easy to read, pick a purpose, and select meaningful colors.
+You will learn the chapter's principles for communicating exploratory results: keep it simple, use color to draw attention, tell a story, put categories in a meaningful order, make labels easy to read, pick a purpose, and select meaningful colors.
 
 ### Exercise 1
 

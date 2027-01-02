@@ -31,9 +31,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 5: Exploring numerical data](https://openintrostat.github.io/ims/explore-numerical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 5: Exploring numerical data](https://openintrostat.github.io/ims/explore-numerical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to describe a numerical variable's shape, center, and spread with histograms, box plots, the mean, the median, the standard deviation, and the interquartile range, and to tame a skewed variable with a transformation or a map.
+You will learn to describe a numerical variable's shape, center, and spread with histograms, box plots, the mean, the median, the standard deviation, and the interquartile range, and to tame a skewed variable with a transformation or a map.
 
 ### Exercise 1
 

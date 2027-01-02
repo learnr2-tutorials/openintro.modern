@@ -36,9 +36,11 @@ births14_100 <- births14 |>
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 24: Inference for linear regression with a single predictor](https://openintrostat.github.io/ims/inf-model-slr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 24: Inference for linear regression with a single predictor](https://openintrostat.github.io/ims/inf-model-slr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to test whether a slope differs from zero by shuffling, to estimate a slope with a bootstrap interval, to read the same test and interval from regression output with the t-distribution, and to check the conditions that output depends on, using data on births, midterm elections, and college financial aid.
+You will learn to test whether a slope differs from zero by shuffling, to estimate a slope with a bootstrap interval, to read the same test and interval from regression output with the t-distribution, and to check the conditions that output depends on, using data on births, midterm elections, and college financial aid.
 
 ### Exercise 1
 

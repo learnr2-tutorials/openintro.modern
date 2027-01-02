@@ -31,9 +31,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 4: Exploring categorical data](https://openintrostat.github.io/ims/explore-categorical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 4: Exploring categorical data](https://openintrostat.github.io/ims/explore-categorical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to summarize one or two categorical variables with contingency tables and bar plots, to read row and column proportions, and to compare a numerical variable across groups.
+You will learn to summarize one or two categorical variables with contingency tables and bar plots, to read row and column proportions, and to compare a numerical variable across groups.
 
 ### Exercise 1
 

@@ -30,9 +30,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 1: Hello data](https://openintrostat.github.io/ims/data-hello.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 1: Hello data](https://openintrostat.github.io/ims/data-hello.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the vocabulary of data (cases, variables, and their types), how to spot an association between two variables, and why a randomized experiment can show cause and effect when an observational study cannot.
+You will learn the vocabulary of data (cases, variables, and their types), how to spot an association between two variables, and why a randomized experiment can show cause and effect when an observational study cannot.
 
 You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/techne.book/getting-started.html). Open the tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
 

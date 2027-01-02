@@ -29,9 +29,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 12: Confidence intervals with bootstrapping](https://openintrostat.github.io/ims/foundations-bootstrapping.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 12: Confidence intervals with bootstrapping](https://openintrostat.github.io/ims/foundations-bootstrapping.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to estimate a population proportion with a bootstrap confidence interval, and what its confidence level does and does not promise, using a medical consultant's record and a song-tapping experiment.
+You will learn to estimate a population proportion with a bootstrap confidence interval, and what its confidence level does and does not promise, using a medical consultant's record and a song-tapping experiment.
 
 ### Exercise 1
 

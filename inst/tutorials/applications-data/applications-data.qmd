@@ -29,9 +29,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 3: Applications: Data](https://openintrostat.github.io/ims/data-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 3: Applications: Data](https://openintrostat.github.io/ims/data-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn what a data scientist does on first meeting a dataset, and how a third variable can reverse the relationship between two others, which the book calls Simpson's paradox.
+You will learn what a data scientist does on first meeting a dataset, and how a third variable can reverse the relationship between two others, which the book calls Simpson's paradox.
 
 You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/techne.book/getting-started.html).
 

@@ -44,9 +44,11 @@ penguins_cv <- penguins |>
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 25: Inference for linear regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 25: Inference for linear regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to read the standard errors, T scores, and p-values of a model with several predictors, to see how correlated predictors change a model's coefficients, and to compare two models by their cross-validated prediction errors, using Lending Club loans and Palmer penguins.
+You will learn to read the standard errors, T scores, and p-values of a model with several predictors, to see how correlated predictors change a model's coefficients, and to compare two models by their cross-validated prediction errors, using Lending Club loans and Palmer penguins.
 
 ### Exercise 1
 

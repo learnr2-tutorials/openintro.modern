@@ -30,9 +30,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 14: Decision errors](https://openintrostat.github.io/ims/foundations-errors.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 14: Decision errors](https://openintrostat.github.io/ims/foundations-errors.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to run a two-sided hypothesis test by simulation and to see how often a test makes Type I and Type II errors, using a randomized experiment on blood thinners for patients who received CPR.
+You will learn to run a two-sided hypothesis test by simulation and to see how often a test makes Type I and Type II errors, using a randomized experiment on blood thinners for patients who received CPR.
 
 ### Exercise 1
 

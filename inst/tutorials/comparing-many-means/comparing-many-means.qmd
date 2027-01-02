@@ -31,9 +31,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 22: Inference for comparing many means](https://openintrostat.github.io/ims/inference-many-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 22: Inference for comparing many means](https://openintrostat.github.io/ims/inference-many-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to compare the means of three or more groups with a single test, analysis of variance (ANOVA), first by shuffling groups to build a null distribution of the F statistic and then with the F distribution, using exam scores from three classes and the on-base percentages of Major League Baseball players.
+You will learn to compare the means of three or more groups with a single test, analysis of variance (ANOVA), first by shuffling groups to build a null distribution of the F statistic and then with the F distribution, using exam scores from three classes and the on-base percentages of Major League Baseball players.
 
 ### Exercise 1
 

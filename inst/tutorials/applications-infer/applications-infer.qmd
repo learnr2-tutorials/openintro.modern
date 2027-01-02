@@ -29,9 +29,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 23: Applications: Infer](https://openintrostat.github.io/ims/inference-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 23: Applications: Infer](https://openintrostat.github.io/ims/inference-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to carry a real experiment on redundant adjectives through the computational methods of inference, a bootstrap confidence interval for one mean, a randomization test for paired means, and randomization tests for two independent means, checking each against the $t$-distribution.
+You will learn to carry a real experiment on redundant adjectives through the computational methods of inference, a bootstrap confidence interval for one mean, a randomization test for paired means, and randomization tests for two independent means, checking each against the $t$-distribution.
 
 ### Exercise 1
 

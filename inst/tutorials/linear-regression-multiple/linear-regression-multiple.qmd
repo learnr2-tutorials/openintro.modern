@@ -30,9 +30,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 8: Linear regression with multiple predictors](https://openintrostat.github.io/ims/model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 8: Linear regression with multiple predictors](https://openintrostat.github.io/ims/model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn how a regression model uses indicator and categorical predictors, how to fit and read a model with many predictors at once, and how to choose among models with adjusted R-squared, using backward elimination and forward selection.
+You will learn how a regression model uses indicator and categorical predictors, how to fit and read a model with many predictors at once, and how to choose among models with adjusted R-squared, using backward elimination and forward selection.
 
 ### Exercise 1
 

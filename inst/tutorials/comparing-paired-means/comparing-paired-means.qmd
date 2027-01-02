@@ -30,9 +30,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 21: Inference for comparing paired means](https://openintrostat.github.io/ims/inference-paired-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 21: Inference for comparing paired means](https://openintrostat.github.io/ims/inference-paired-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to analyze paired data through their differences, by simulation and with the t-distribution, using new-textbook prices at the UCLA Bookstore and on Amazon.
+You will learn to analyze paired data through their differences, by simulation and with the t-distribution, using new-textbook prices at the UCLA Bookstore and on Amazon.
 
 ### Exercise 1
 

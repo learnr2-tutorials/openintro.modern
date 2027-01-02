@@ -30,9 +30,11 @@ knitr::opts_chunk$set(out.width = "90%")
 learnr2::student_info()
 ```
 
+This tutorial is based on [Chapter 15: Applications: Foundations](https://openintrostat.github.io/ims/foundations-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. The whole book is free to read online.
+
 ## Introduction
 
-This tutorial covers [Chapter 15: Applications: Foundations](https://openintrostat.github.io/ims/foundations-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to judge whether a difference between two groups in a small randomized experiment could be due to chance alone, by simulating the experiment's random assignment many times, and to tell apart the data, randomization, and bootstrap distributions.
+You will learn to judge whether a difference between two groups in a small randomized experiment could be due to chance alone, by simulating the experiment's random assignment many times, and to tell apart the data, randomization, and bootstrap distributions.
 
 ### Exercise 1
 

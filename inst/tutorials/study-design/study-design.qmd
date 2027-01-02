@@ -1,7 +1,9 @@
 ---
 title: "Study Design"
-subtitle: "Populations and samples, four ways to sample, and what makes an experiment."
-format: live-html
+description: "How to tell a population from a sample, four ways to draw a sample, and what separates an experiment from an observational study."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -30,11 +32,13 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 2: Study design](https://openintrostat.github.io/ims/data-design.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the difference between a population and a sample, how simple random, stratified, and convenience samples behave, and what separates a randomized experiment from an observational study. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 2: Study design](https://openintrostat.github.io/ims/data-design.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the difference between a population and a sample, how simple random, stratified, and convenience samples behave, and what separates a randomized experiment from an observational study.
+
+You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/techne.book/getting-started.html).
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `study-design`. If you are not, create one and then connect to it.
+Create a repo named `study-design` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Study Design"` and your name as the author. In a bash Terminal, render it:
 
@@ -42,19 +46,19 @@ Create a new file, `analysis.qmd`, with the title `"Study Design"` and your name
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The right-click only works in the Explorer, not in the Source Control view. The page refreshes on every render. We have you run `quarto render` yourself so that you can see what the AI does behind the scenes. Very quickly, you will stop running this command and just tell the AI to render. Going forward, we will just say "Render." Either way, look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named study-design. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Study Design\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named study-design for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Study Design\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The right-click only works in the Explorer, not in the Source Control view. The page refreshes on every render. We have you run quarto render yourself so that you can see what the AI does behind the scenes. Very quickly, you will stop running this command and just tell the AI to render. Going forward, we will just say \"Render.\" Either way, look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -63,7 +67,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -74,7 +80,9 @@ Before digging into the details of working with data, we stop to think about how
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[usdata](https://openintrostat.github.io/usdata/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -89,15 +97,17 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(usdata)
+R 4.6.2>
 ```
 
 ###
 
-**openintro** holds `mlb`, the 2010 salaries of every Major League Baseball player, which the chapter uses to explain sampling. It also holds `stent30` and `stent365`, from the stent experiment in Hello Data.
+**openintro** holds `mlb`, the 2010 salaries of every Major League Baseball player, which the chapter uses to explain sampling. It also holds `stent30` and `stent365`, from an experiment on whether stents, small mesh tubes placed inside arteries, prevent strokes.
 
 ## Sampling principles and strategies
 
@@ -107,7 +117,9 @@ The first step in conducting research is to identify topics or questions that ar
 
 Add a chunk that prints `mlb`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sampling-principles-and-strategies-1
@@ -168,7 +180,9 @@ Salaries are in thousands of dollars, so a value of `8500` means \$8.5 million. 
 
 Replace the code in that chunk so that it counts the players on each `team`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sampling-principles-and-strategies-3
@@ -197,7 +211,9 @@ Each player is a member of one of the league's 30 teams, which have 25 to 31 pla
 
 Replace the code in that chunk so that it calculates the mean `salary` of all 828 players. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sampling-principles-and-strategies-4
@@ -226,7 +242,9 @@ The mean salary of the whole population, about \$3.28 million, is a *population 
 
 Replace the code in that chunk so that it calculates the mean `salary` for each `team`, from highest to lowest. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sampling-principles-and-strategies-5
@@ -256,7 +274,9 @@ The Yankees averaged \$8.25 million per player, more than 6 times the Pirates' \
 
 Start a new chunk that draws a simple random sample of 120 players from `mlb`, stores it as `mlb_srs`, and prints it. Set the random seed to 42 first, so that the same sample is drawn every time you render. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sampling-principles-and-strategies-6
@@ -290,7 +310,9 @@ The most basic random sample is called a *simple random sample* and is equivalen
 
 Replace the line that prints `mlb_srs` with one that calculates its mean `salary`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sampling-principles-and-strategies-7
@@ -323,7 +345,9 @@ Our sample mean, about \$3.29 million, is a *sample statistic*, a number calcula
 
 Replace the summary with a count of how many sampled players come from each `team`, from most to fewest. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sampling-principles-and-strategies-8
@@ -356,7 +380,9 @@ In our simple random sample, the Mariners contributed one player and the Nationa
 
 Start a new chunk that draws a stratified sample, 4 players from each `team`, stores it as `mlb_strat`, and calculates its mean `salary`. Set the random seed to 42 first. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sampling-principles-and-strategies-9
@@ -391,7 +417,9 @@ mlb_strat |>
 
 Replace the code in that chunk so that it calculates the mean `salary` of the first 120 rows of `mlb`, a sample of whoever happens to be at the top of the table. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sampling-principles-and-strategies-10
@@ -529,7 +557,9 @@ Commit `analysis.qmd` with the message below, and push.
 Sample baseball salaries
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: sampling-principles-and-strategies-14
@@ -544,8 +574,10 @@ learnr2::question(
 ###
 
 ```{.output}
+study-design $ git log --oneline -3
 5b2e9c1 (HEAD -> main, origin/main) Sample baseball salaries
 9be04d2 Initial commit
+study-design $
 ```
 
 ###
@@ -562,7 +594,9 @@ Studies where the researchers assign treatments to cases are called *experiments
 
 Start a new chunk that counts the patients in each `group` of `stent30`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: experiments-and-observational-studies-1
@@ -591,7 +625,9 @@ The researchers randomly assigned 224 patients to the treatment group and 227 to
 
 Replace the code in that chunk so that it calculates, for each `group`, the proportion of patients who had a stroke. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: experiments-and-observational-studies-2
@@ -621,7 +657,9 @@ Within 30 days, 14.7% of the treatment group had a stroke, against 5.7% of the c
 
 Replace the code in that chunk so that it stacks `stent30` and `stent365`, the outcomes a year after enrollment, into one tibble named `stent`, and calculates the proportion who had a stroke for each time and `group`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: experiments-and-observational-studies-3
@@ -767,7 +805,9 @@ Nobody assigned counties their share of apartments, so this is observational dat
 
 Replace the code in that chunk so that it counts the counties with each value of `metro`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: experiments-and-observational-studies-7
@@ -796,7 +836,9 @@ county |>
 
 Replace the code in that chunk so that it calculates the mean `homeownership` and the mean `multi_unit` for each value of `metro`, ignoring missing values. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: experiments-and-observational-studies-8
@@ -953,7 +995,9 @@ A *prospective study* identifies individuals and collects information as events 
 
 ## Summary
 
-This tutorial covered [Chapter 2: Study design](https://openintrostat.github.io/ims/data-design.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned the difference between a population and a sample, how simple random, stratified, and convenience samples behave, and what separates a randomized experiment from an observational study.
+This tutorial covered Chapter 2: Study design from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned the difference between a population and a sample, how simple random, stratified, and convenience samples behave, and what separates a randomized experiment from an observational study.
+
+###
 
 A proficient analyst will have a good sense of the types of data they are working with and how to visualize the data in order to gain a complete understanding of the variables. Equally important, however, is the data source. In this tutorial, we have discussed randomized experiments and taking good, random, representative samples from a population. When we discuss inferential methods, the conclusions that can be drawn will be dependent on how the data were collected. The figure below summarizes how sampling and assignment methods relate to the scope of inference. Regularly revisiting this figure will be important when making conclusions from a given data analysis.
 
@@ -981,7 +1025,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/study-design/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/study-design/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1009,7 +1055,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/study-design/`.
+```{.output}
+https://your-username.github.io/study-design/
+```
 
 ###
 

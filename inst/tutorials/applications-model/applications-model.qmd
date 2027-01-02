@@ -1,7 +1,9 @@
 ---
 title: "Applications: Model"
-subtitle: "A case study of house prices: correlation, a one-predictor model, and backward elimination."
-format: live-html
+description: "A case study that predicts the sale price of a house, first from its area alone and then from several features at once."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -30,11 +32,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 10: Applications: Model](https://openintrostat.github.io/ims/model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to model the sale price of a house, first from its area alone and then from several of its features at once, using correlation, residuals, adjusted R-squared, and backward elimination. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 10: Applications: Model](https://openintrostat.github.io/ims/model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to model the sale price of a house, first from its area alone and then from several of its features at once, using correlation, residuals, adjusted R-squared, and backward elimination.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `applications-model`. If you are not, create one and then connect to it.
+Create a repo named `applications-model` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Applications: Model"` and your name as the author. In a bash Terminal, render it:
 
@@ -42,19 +44,19 @@ Create a new file, `analysis.qmd`, with the title `"Applications: Model"` and yo
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named applications-model. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Applications: Model\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named applications-model for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Applications: Model\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -63,7 +65,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -74,7 +78,9 @@ In this case study we'll formalize the process of determining the listing price 
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[broom](https://broom.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -89,10 +95,12 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(broom)
+R 4.6.2>
 ```
 
 ###
@@ -101,13 +109,15 @@ library(broom)
 
 ## Modeling price with area
 
-The chapter first looks at the variables one at a time, asking which is most closely associated with `price`.
+The chapter first looks at the variables one at a time, asking which is most closely associated with `price`. This section then fits a line that predicts price from that variable alone.
 
 ### Exercise 1
 
 Add a chunk that prints `duke_forest`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-area-1
@@ -135,7 +145,9 @@ Each of the 98 rows is one house, scraped from a Zillow listing. House prices ar
 
 Replace the code in that chunk so that it keeps only the seven variables the chapter models: `price`, `bed`, `bath`, `area`, `year_built`, `cooling`, and `lot`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-area-2
@@ -164,7 +176,9 @@ duke_forest |>
 
 Replace the code in that chunk so that it calculates the number of houses and the mean `price` for each value of `cooling`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-area-3
@@ -193,7 +207,9 @@ The 45 houses with central air sold for about \$94,000 more on average than the 
 
 Replace the code in that chunk so that it calculates the correlation between `price` and each of the five numerical predictors: `bed`, `bath`, `area`, `year_built`, and `lot`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-area-4
@@ -222,7 +238,9 @@ Four correlations came back, but `lot` is `NA`. One missing value in a column is
 
 Replace the code in that chunk so that it shows every house whose `lot` is missing, with its `address`, `price`, `area`, `year_built`, `heating`, `lot`, and `hoa`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-area-5
@@ -252,7 +270,9 @@ Only one house, 1217 Birchbark Rd, lacks a lot size. It is also the newest house
 
 Replace the code in that chunk so that it calculates the five correlations with `price` again, this time ignoring the missing value. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-area-6
@@ -309,13 +329,15 @@ duke_forest |>
 
 ###
 
-Recall that the correlation coefficient is very sensitive to outliers, so it is always wise to look at the scatterplot even when the variables are highly correlated. One house near 5,000 square feet sits at the very bottom of the plot, priced like the smallest homes.
+The correlation coefficient is very sensitive to outliers, so it is always wise to look at the scatterplot even when the variables are highly correlated. One house near 5,000 square feet sits at the very bottom of the plot, priced like the smallest homes.
 
 ### Exercise 8
 
 Replace the code in that chunk so that it shows the five cheapest houses, with their `address`, `price`, `area`, `bed`, and `bath`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-area-8
@@ -346,7 +368,9 @@ duke_forest |>
 
 Start a new chunk that fits a linear model of `price` on `area`, saves it as `price_area`, and shows its two coefficients, without any other columns. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-area-9
@@ -378,7 +402,9 @@ The fitted line is predicted price = 116,652 + 159 × area. For each additional 
 
 Replace the coefficients in that chunk with the model's R-squared, its adjusted R-squared, and the number of houses it used. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-area-10
@@ -410,7 +436,9 @@ Area alone accounts for about 45% of the variability in price across all 98 hous
 
 Replace the fit statistics in that chunk with a table of every house's `address`, `price`, `area`, fitted value, and residual, sorted from the most negative residual. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-area-11
@@ -550,7 +578,9 @@ Commit `analysis.qmd` with the message below, and push.
 Model price with area
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-area-15
@@ -565,8 +595,10 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-model $ git log --oneline -3
 4a7c2e1 (HEAD -> main, origin/main) Model price with area
 9be04d2 Initial commit
+applications-model $
 ```
 
 ###
@@ -581,7 +613,9 @@ It seems as though the predictions of home price might be more accurate if more 
 
 Start a new chunk that fits a linear model of `price` on all six predictors, `area`, `bed`, `bath`, `year_built`, `cooling`, and `lot`, saves it as `price_full`, and shows its coefficients, without any other columns. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-multiple-variables-1
@@ -614,7 +648,9 @@ price_full |>
 
 Replace the coefficients in that chunk with the model's R-squared, its adjusted R-squared, and the number of houses it used. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-multiple-variables-2
@@ -647,13 +683,15 @@ The model used 97 houses, not 98: it silently dropped 1217 Birchbark Rd, the hou
 
 The full model gives `bed` a negative coefficient, as if each extra bedroom lowered the price by \$13,692. Replace the code in that chunk so that it calculates the correlation between `area` and `bed`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-multiple-variables-3
 #| echo: false
 learnr2::question(
-  "The full model gives bed a negative coefficient, as if each extra bedroom lowered the price by \\$13,692. Replace the code in that chunk so that it calculates the correlation between area and bed. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "The full model gives bed a negative coefficient, as if each extra bedroom lowered the price by $13,692. Replace the code in that chunk so that it calculates the correlation between area and bed. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -676,7 +714,9 @@ Bigger houses have more bedrooms, with a correlation of 0.568. With `area` inclu
 
 Replace the code in that chunk with a table that shows the adjusted R-squared of each model that leaves out one of the six predictors. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-multiple-variables-4
@@ -711,7 +751,9 @@ In this first step of *backward elimination*, leaving out `bed` gives 0.593, hig
 
 Repeat the last step, starting from the five predictors left after dropping `bed`: build a table of five models, each leaving out one more predictor, with that model's adjusted R-squared. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-multiple-variables-5
@@ -771,7 +813,9 @@ Backward elimination kept five of the six predictors here. Dropping `bed` raised
 
 Replace the code in that chunk so that it fits the model with every predictor except `bed`, saves it as `price_final`, and shows its coefficients, without any other columns. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-multiple-variables-7
@@ -804,7 +848,9 @@ Holding the other predictors constant, each square foot now adds \$99, down from
 
 Replace the coefficients in that chunk with the model's R-squared, its adjusted R-squared, and the number of houses it used. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-multiple-variables-8
@@ -837,7 +883,9 @@ Dropping `bed` lowered R-squared slightly, from 0.615 to 0.614, but raised adjus
 
 Replace the fit statistics in that chunk with `price_final`'s predicted price for the chapter's example house: 1,803 square feet, 2.5 bathrooms, built in 1941, with central air, on 0.145 acres. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modeling-price-with-multiple-variables-9
@@ -977,9 +1025,11 @@ Backward elimination is one of two stepwise strategies in [Chapter 8](https://op
 
 ## Summary
 
-This tutorial covered [Chapter 10: Applications: Model](https://openintrostat.github.io/ims/model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to model the sale price of a house, first from its area alone and then from several of its features at once, using correlation, residuals, adjusted R-squared, and backward elimination.
+This tutorial covered Chapter 10: Applications: Model from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to model the sale price of a house, first from its area alone and then from several of its features at once, using correlation, residuals, adjusted R-squared, and backward elimination.
 
-For more on backward elimination and adjusted R-squared, reread the [model selection](https://openintrostat.github.io/ims/model-mlr.html#sec-model-selection) section of Chapter 8. For another regression case study, try the book's R lab, [Introduction to linear regression](https://www.openintro.org/go?id=ims-r-lab-model), which models the Human Freedom Index.
+###
+
+For more on backward elimination and adjusted R-squared, read the model selection section of Chapter 8. For another regression case study, try the book's R lab, [Introduction to linear regression](https://www.openintro.org/go?id=ims-r-lab-model), which models the Human Freedom Index.
 
 Many sentences in this tutorial come from the chapter, used under the book's [CC BY-SA 3.0 license](https://creativecommons.org/licenses/by-sa/3.0/).
 
@@ -1001,7 +1051,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/applications-model/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/applications-model/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1029,7 +1081,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/applications-model/`.
+```{.output}
+https://your-username.github.io/applications-model/
+```
 
 ###
 

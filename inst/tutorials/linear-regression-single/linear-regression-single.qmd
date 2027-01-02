@@ -1,7 +1,9 @@
 ---
 title: "Linear Regression with a Single Predictor"
-subtitle: "Fitting a line, residuals, correlation, least squares, R-squared, a categorical predictor, and outliers."
-format: live-html
+description: "How to fit a line to data, read its slope and residuals, and judge how much outliers move it."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -30,11 +32,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 7: Linear regression with a single predictor](https://openintrostat.github.io/ims/model-slr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to fit a least squares line, to read its slope, intercept, fitted values, and residuals, to measure a linear relationship with the correlation and $R^2$, to use a categorical predictor with two levels, and to judge how much outliers move the line. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 7: Linear regression with a single predictor](https://openintrostat.github.io/ims/model-slr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to fit a least squares line, to read its slope, intercept, fitted values, and residuals, to measure a linear relationship with the correlation and $R^2$, to use a categorical predictor with two levels, and to judge how much outliers move the line.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `linear-regression-single`. If you are not, create one and then connect to it.
+Create a repo named `linear-regression-single` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Linear Regression with a Single Predictor"` and your name as the author. In a bash Terminal, render it:
 
@@ -42,19 +44,19 @@ Create a new file, `analysis.qmd`, with the title `"Linear Regression with a Sin
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named linear-regression-single. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Linear Regression with a Single Predictor\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named linear-regression-single for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Linear Regression with a Single Predictor\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -63,7 +65,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -74,7 +78,9 @@ Linear regression is a very powerful statistical technique. Linear models can be
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[broom](https://broom.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -89,10 +95,12 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(broom)
+R 4.6.2>
 ```
 
 ###
@@ -107,7 +115,9 @@ When considering linear regression, it's helpful to think deeply about the line 
 
 Add a chunk that prints `possum`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: fitting-a-line-residuals-and-correlation-1
@@ -240,7 +250,9 @@ The chapter says male possums seem to be larger in terms of total length and hea
 
 Replace the code in that chunk so that it calculates the mean `head_l` and the mean `total_l` for each `sex`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: fitting-a-line-residuals-and-correlation-5
@@ -271,7 +283,9 @@ Males do have longer heads, 92.9 mm against 92.1 mm, but females are longer over
 
 Replace the code in that chunk so that it calculates the correlation between `total_l` and `head_l`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: fitting-a-line-residuals-and-correlation-6
@@ -302,7 +316,9 @@ possum |>
 
 Change the calculation so that it uses total length in inches, not centimeters. There are 2.54 centimeters in an inch. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: fitting-a-line-residuals-and-correlation-7
@@ -332,7 +348,9 @@ Still 0.691. The correlation value has no units and will not be affected by a li
 
 Start a new chunk that fits a linear model predicting `head_l` from `total_l`, stores it as `possum_fit`, and shows just its estimated coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: fitting-a-line-residuals-and-correlation-8
@@ -364,7 +382,9 @@ The least squares line is $\hat{y} = 42.7 + 0.573x$, with `total_l` as the *pred
 
 Replace the coefficient table with the predicted head length of a possum whose total length is 80 cm. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: fitting-a-line-residuals-and-correlation-9
@@ -395,7 +415,9 @@ Our line predicts 88.5 mm, and the book's line by eye gives 88.2 mm. The estimat
 
 Replace the prediction with a table showing, for every possum, its `head_l`, its `total_l`, its fitted value, and its residual. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: fitting-a-line-residuals-and-correlation-10
@@ -571,7 +593,9 @@ Commit `analysis.qmd` with the message below, and push.
 Fit a line to possum lengths
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: fitting-a-line-residuals-and-correlation-15
@@ -586,8 +610,10 @@ learnr2::question(
 ###
 
 ```{.output}
+linear-regression-single $ git log --oneline -3
 3f8a1c2 (HEAD -> main, origin/main) Fit a line to possum lengths
 9be04d2 Initial commit
+linear-regression-single $
 ```
 
 ###
@@ -638,7 +664,9 @@ The line follows a negative trend in the data: students who have higher family i
 
 Replace the code in that chunk so that it calculates the mean and standard deviation of both `family_income` and `gift_aid`, and the correlation between them. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: least-squares-regression-and-outliers-2
@@ -671,7 +699,9 @@ These five numbers are enough to find the line. The slope is $b_1 = (s_y / s_x) 
 
 Replace the code in that chunk so that it fits a linear model predicting `gift_aid` from `family_income` and shows just its estimated coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: least-squares-regression-and-outliers-3
@@ -701,13 +731,15 @@ The slope says that each extra \$1,000 of family income goes with \$43.10 less g
 
 Replace the coefficient table with the model's predicted gift aid for a family income of \$0 and for a family income of \$1 million. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: least-squares-regression-and-outliers-4
 #| echo: false
 learnr2::question(
-  "Replace the coefficient table with the model's predicted gift aid for a family income of \\$0 and for a family income of \\$1 million. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the coefficient table with the model's predicted gift aid for a family income of $0 and for a family income of $1 million. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -730,7 +762,9 @@ The intercept, \$24,300 for a family with no income, makes sense because one stu
 
 Replace the predictions with the variance of `gift_aid` and the variance of the model's residuals. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: least-squares-regression-and-outliers-5
@@ -761,7 +795,9 @@ Knowing family income shrinks the variance from 29.8 to 22.4, a reduction of (29
 
 Replace the variances with the model's $R^2$. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: least-squares-regression-and-outliers-6
@@ -849,13 +885,15 @@ Nearly every auction sold for under \$80, but two sit far off to the right, stre
 
 Replace the histogram with the auctions whose `total_pr` is above \$100, showing their `cond`, `total_pr`, and `title`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: least-squares-regression-and-outliers-9
 #| echo: false
 learnr2::question(
-  "Replace the histogram with the auctions whose total_pr is above \\$100, showing their cond, total_pr, and title. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the histogram with the auctions whose total_pr is above $100, showing their cond, total_pr, and title. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -879,13 +917,15 @@ The \$327 auction was a whole Wii console bundled with Guitar Hero 5, and the \$
 
 Replace the code in that chunk so that it fits a linear model predicting `total_pr` from `cond`, using only the auctions under \$100, and shows just the estimated coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: least-squares-regression-and-outliers-10
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it fits a linear model predicting total_pr from cond, using only the auctions under \\$100, and shows just the estimated coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it fits a linear model predicting total_pr from cond, using only the auctions under $100, and shows just the estimated coefficients. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -911,7 +951,9 @@ The estimated intercept is the value of the outcome variable for the first categ
 
 Change the model so that `used` is the first category of `cond`, as in the book. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: least-squares-regression-and-outliers-11
@@ -944,7 +986,9 @@ Now `condnew` is an *indicator variable*, which takes value 1 when the game is n
 
 Fit the same model to all 143 auctions, including the two bundles. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: least-squares-regression-and-outliers-12
@@ -978,13 +1022,15 @@ Two auctions out of 143 cut the gap between new and used from \$10.90 to \$6.62.
 
 Replace the coefficient table with a table showing the $R^2$ of both models: one fit to all auctions and one fit to the auctions under \$100. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: least-squares-regression-and-outliers-13
 #| echo: false
 learnr2::question(
-  "Replace the coefficient table with a table showing the R squared of both models: one fit to all auctions and one fit to the auctions under \\$100. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the coefficient table with a table showing the R squared of both models: one fit to all auctions and one fit to the auctions under $100. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1019,7 +1065,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: least-squares-regression-and-outliers-14
 #| echo: false
 learnr2::question(
-  "Replace the table with a scatterplot of total_pr against an indicator equal to 1 for new games and 0 for used ones, for the auctions under \\$100. Jitter the points a little horizontally, and add the least squares line. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the table with a scatterplot of total_pr against an indicator equal to 1 for new games and 0 for used ones, for the auctions under $100. Jitter the points a little horizontally, and add the least squares line. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1119,9 +1165,11 @@ Points that fall horizontally away from the center of the cloud tend to pull har
 
 ## Summary
 
-This tutorial covered [Chapter 7: Linear regression with a single predictor](https://openintrostat.github.io/ims/model-slr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to fit a least squares line, to read its slope, intercept, fitted values, and residuals, to measure a linear relationship with the correlation and $R^2$, to use a categorical predictor with two levels, and to judge how much outliers move the line.
+This tutorial covered Chapter 7: Linear regression with a single predictor from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to fit a least squares line, to read its slope, intercept, fitted values, and residuals, to measure a linear relationship with the correlation and $R^2$, to use a categorical predictor with two levels, and to judge how much outliers move the line.
 
-Throughout this tutorial, the nuances of the linear model have been described. You have learned how to create a linear model with explanatory variables that are numerical (e.g., total possum length) and those that are categorical (e.g., whether a video game was new). The residuals in a linear model are an important metric used to understand how well a model fits; high leverage points and other types of outliers can impact the fit of a model. Correlation is a measure of the strength and direction of the linear relationship of two variables, without specifying which variable is the explanatory and which is the outcome. Future tutorials will focus on generalizing the linear model from the sample of data to claims about the population of interest.
+###
+
+Throughout this tutorial, the nuances of the linear model have been described. You learned how to create a linear model with explanatory variables that are numerical (e.g., total possum length) and those that are categorical (e.g., whether a video game was new). The residuals in a linear model are an important metric used to understand how well a model fits. High leverage points and other types of outliers can impact the fit of a model. Correlation is a measure of the strength and direction of the linear relationship of two variables, without specifying which variable is the explanatory and which is the outcome.
 
 For the possums themselves, read the original [article](https://doi.org/10.1071/ZO9950449) by Lindenmayer and colleagues in the *Australian Journal of Zoology*. For the college aid data, read "[What Students Really Pay to Go to College](https://www.chronicle.com/article/what-students-really-pay-to-go-to-college/?sra=true)" in *The Chronicle of Higher Education*.
 
@@ -1145,7 +1193,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/linear-regression-single/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/linear-regression-single/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1173,7 +1223,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/linear-regression-single/`.
+```{.output}
+https://your-username.github.io/linear-regression-single/
+```
 
 ###
 

@@ -1,7 +1,9 @@
 ---
 title: "Applications: Foundations"
-subtitle: "A malaria vaccine trial with 20 volunteers, a randomization test, and the distributions behind inference."
-format: live-html
+description: "A case study of a malaria vaccine trial with 20 volunteers, analyzed with a randomization test."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -30,11 +32,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 15: Applications: Foundations](https://openintrostat.github.io/ims/foundations-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to judge whether a difference between two groups in a small randomized experiment could be due to chance alone, by simulating the experiment's random assignment many times, and to tell apart the data, randomization, and bootstrap distributions. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 15: Applications: Foundations](https://openintrostat.github.io/ims/foundations-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to judge whether a difference between two groups in a small randomized experiment could be due to chance alone, by simulating the experiment's random assignment many times, and to tell apart the data, randomization, and bootstrap distributions.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `applications-foundations`. If you are not, create one and then connect to it.
+Create a repo named `applications-foundations` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Applications: Foundations"` and your name as the author. In a bash Terminal, render it:
 
@@ -42,19 +44,19 @@ Create a new file, `analysis.qmd`, with the title `"Applications: Foundations"` 
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named applications-foundations. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Applications: Foundations\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named applications-foundations for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Applications: Foundations\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -63,18 +65,22 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
 
-In the foundations of inference chapters, we have provided three different methods for statistical inference: randomization, bootstrapping, and mathematical models. This chapter applies the first of them to a single small experiment.
+The book provides three different methods for statistical inference: randomization, bootstrapping, and mathematical models. This tutorial applies the first of them to a single small experiment.
 
 ### Exercise 2
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[infer](https://infer.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -89,15 +95,17 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(infer)
+R 4.6.2>
 ```
 
 ###
 
-**openintro** holds `malaria`, the vaccine trial this tutorial analyzes. The same package supplied the `resume` experiment in the Logistic Regression tutorial.
+**openintro** holds `malaria`, the vaccine trial this tutorial analyzes. It has one row for each of the 20 volunteers.
 
 ## Variability within data
 
@@ -107,7 +115,9 @@ In this case study, we consider a new malaria vaccine called PfSPZ. This section
 
 Add a chunk that prints `malaria`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: variability-within-data-1
@@ -135,7 +145,9 @@ Each of the 20 rows is one volunteer. Nineteen weeks after vaccination, all 20 p
 
 Replace the code in that chunk so that it counts the volunteers in each `treatment` group. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: variability-within-data-2
@@ -166,7 +178,9 @@ The study is an experiment, as patients were randomly assigned an experiment gro
 
 Replace the code in that chunk so that it counts the volunteers by both `treatment` and `outcome`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: variability-within-data-3
@@ -195,7 +209,9 @@ Two treatments and two outcomes make four combinations, but the count shows only
 
 Change the code so that the count also shows combinations with no volunteers in them. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: variability-within-data-4
@@ -224,7 +240,9 @@ The zero is now a row of its own: placebo, no infection, 0. Dropping it would hi
 
 Reshape that count into a two-way table, with one row for each `treatment` and one column for each `outcome`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: variability-within-data-5
@@ -254,7 +272,9 @@ This is the chapter's summary table: 9 of the 14 treatment patients remained fre
 
 Replace the code in that chunk so that it calculates, for each `treatment` group, the number of volunteers and the proportion who got an infection. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: variability-within-data-6
@@ -285,7 +305,9 @@ In this study, a smaller proportion of patients who received the vaccine showed 
 
 Replace the code in that chunk so that it calculates a single number: the infection rate in the placebo group minus the infection rate in the vaccine group. Use **infer**. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: variability-within-data-7
@@ -419,7 +441,9 @@ Commit `analysis.qmd` with the message below, and push.
 Explore the malaria vaccine data
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: variability-within-data-11
@@ -434,8 +458,10 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-foundations $ git log --oneline -3
 3f8a1c2 (HEAD -> main, origin/main) Explore the malaria vaccine data
 9be04d2 Initial commit
+applications-foundations $
 ```
 
 ###
@@ -450,7 +476,9 @@ Suppose the vaccine does *not* work, so that 11 patients were going to develop a
 
 Start a new chunk that simulates one re-randomization under the independence model: keep each volunteer's outcome, but shuffle which 14 got the vaccine and which 6 got the placebo. Count the volunteers in the shuffled data by `treatment` and `outcome`, keeping empty combinations. Set a seed first, so the render gives the same shuffle every time. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simulating-the-study-1
@@ -483,7 +511,9 @@ Your shuffle may differ from ours, but the totals cannot: 14 vaccine, 6 placebo,
 
 Replace the count with the difference in infection rates, placebo minus vaccine, for that one shuffle. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simulating-the-study-2
@@ -516,7 +546,9 @@ Our shuffle gave 2/6 - 9/14 = -0.310, one of the chapter's own examples. A diffe
 
 Change the code so that it runs 100 shuffles, as the chapter does, and then counts how many shuffles gave each value of the difference. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simulating-the-study-3
@@ -550,7 +582,9 @@ A hundred shuffles produced only six different values, because with 6 placebo pa
 
 Replace the count with the number of the 100 shuffles whose difference is at least as large as the observed one. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simulating-the-study-4
@@ -584,7 +618,9 @@ Our 100 shuffles match the chapter's: two of the 100 simulations had a differenc
 
 Replace the code in that chunk so that it creates `null_dist`, the differences from 1,000 shuffles, with a seed set first. Print `null_dist`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simulating-the-study-5
@@ -619,7 +655,9 @@ These 1,000 differences form a *randomization distribution*, which describes the
 
 Start a new chunk that uses `null_dist` to calculate the mean of the simulated differences. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simulating-the-study-6
@@ -648,7 +686,9 @@ Our mean is 0.014, close to zero. The distribution of these simulated difference
 
 Replace the code in that chunk so that it calculates, from `null_dist`, the proportion of shuffles with a difference at least as large as the observed 0.643. Use **infer**. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simulating-the-study-7
@@ -681,7 +721,9 @@ Our p-value is 0.012: 12 of 1,000 shuffles were as extreme as the study. Such a 
 
 Replace the code in that chunk with a small table of three numbers: the number of ways to choose 6 placebo patients from 20, the number of those ways that put all 6 among the 11 who got an infection, and the second divided by the first. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simulating-the-study-8
@@ -711,7 +753,9 @@ Only 462 of the 38,760 possible assignments put all six placebo patients among t
 
 Replace the code in that chunk with a bootstrap distribution: resample the 20 volunteers with replacement 1,000 times, with a seed set first, and calculate the same difference in infection rates for each resample. Show the mean of the 1,000 differences. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simulating-the-study-9
@@ -865,7 +909,9 @@ Errors do occur, just like rare events, and we might choose the wrong model. Whi
 
 ## Summary
 
-This tutorial covered [Chapter 15: Applications: Foundations](https://openintrostat.github.io/ims/foundations-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to judge whether a difference between two groups in a small randomized experiment could be due to chance alone, by simulating the experiment's random assignment many times, and to tell apart the data, randomization, and bootstrap distributions.
+This tutorial covered Chapter 15: Applications: Foundations from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to judge whether a difference between two groups in a small randomized experiment could be due to chance alone, by simulating the experiment's random assignment many times, and to tell apart the data, randomization, and bootstrap distributions.
+
+###
 
 For the trial itself, read "[PfSPZ vaccine induces strain-transcending T cells and durable protection against heterologous controlled human malaria infection](https://doi.org/10.1073/pnas.1615324114)" by Lyke and colleagues, the source the `malaria` help page cites. For more practice with these ideas, the chapter points to OpenIntro's [Tutorial 4: Foundations of inference](https://openintrostat.github.io/ims-tutorials/04-foundations/).
 
@@ -889,7 +935,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/applications-foundations/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/applications-foundations/blob/main/analysis.qmd
+```
 
 ###
 
@@ -917,7 +965,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/applications-foundations/`.
+```{.output}
+https://your-username.github.io/applications-foundations/
+```
 
 ###
 

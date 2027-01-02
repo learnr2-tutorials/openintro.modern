@@ -1,7 +1,9 @@
 ---
 title: "Inference for Comparing Many Means"
-subtitle: "On-base percentage by position, shuffled exams, the F statistic, and analysis of variance."
-format: live-html
+description: "How to compare the means of three or more groups with a single test, using exam scores and baseball records."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -31,11 +33,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 22: Inference for comparing many means](https://openintrostat.github.io/ims/inference-many-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to compare the means of three or more groups with a single test, analysis of variance (ANOVA), first by shuffling groups to build a null distribution of the F statistic and then with the F distribution, using exam scores from three classes and the on-base percentages of Major League Baseball players. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 22: Inference for comparing many means](https://openintrostat.github.io/ims/inference-many-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to compare the means of three or more groups with a single test, analysis of variance (ANOVA), first by shuffling groups to build a null distribution of the F statistic and then with the F distribution, using exam scores from three classes and the on-base percentages of Major League Baseball players.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `comparing-many-means`. If you are not, create one and then connect to it.
+Create a repo named `comparing-many-means` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Inference for Comparing Many Means"` and your name as the author. In a bash Terminal, render it:
 
@@ -43,19 +45,19 @@ Create a new file, `analysis.qmd`, with the title `"Inference for Comparing Many
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named comparing-many-means. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Inference for Comparing Many Means\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named comparing-many-means for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Inference for Comparing Many Means\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -64,7 +66,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -75,7 +79,9 @@ Sometimes we want to compare means across many groups. But if we have many group
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, **[infer](https://infer.tidymodels.org/)**, and **[broom](https://broom.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -90,11 +96,13 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(infer)
 library(broom)
+R 4.6.2>
 ```
 
 ###
@@ -109,7 +117,9 @@ We would like to discern whether there are real differences between the batting 
 
 Add a chunk that prints `mlb_players_18`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: batting-and-randomization-1
@@ -137,7 +147,9 @@ Each of the 1,270 rows is one player's 2018 season, and every `name` starts with
 
 Replace the code in that chunk so that it counts the players at each `position`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: batting-and-randomization-2
@@ -166,7 +178,9 @@ mlb_players_18 |>
 
 Replace the code in that chunk so that it shows the five players with the highest `OBP`, along with their `position` and `AB`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: batting-and-randomization-3
@@ -196,7 +210,9 @@ The top on-base percentages belong to pitchers with an `OBP` of 1 from one or tw
 
 Replace the code in that chunk so that it creates `mlb`: players with at least 100 at bats, without pitchers or designated hitters, and with positions grouped as outfield (`OF`), infield (`IF`), and catcher (`C`). Count the players at each `position` of `mlb`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: batting-and-randomization-4
@@ -234,7 +250,9 @@ These are the chapter's 429 players. Requiring at least 100 at bats removes the 
 
 Start a new chunk that calculates, for each `position` in `mlb`, the number of players and the mean and standard deviation of `OBP`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: batting-and-randomization-5
@@ -299,7 +317,9 @@ The largest difference between the sample means is between the catcher and the o
 
 The chapter builds its randomization test on a second dataset. Start a new chunk that prints `classdata`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: batting-and-randomization-7
@@ -327,7 +347,9 @@ Each of the 164 rows is one student, with a score, `m1`, and a `lecture`, and th
 
 Replace the code in that chunk so that it adds a variable `exam`, the `lecture` letter in upper case, and calculates, for each `exam`, the number of students and the mean, standard deviation, minimum, and maximum of `m1`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: batting-and-randomization-8
@@ -362,7 +384,9 @@ Exam C averages 78.9, against 72.0 for B, and all three standard deviations are 
 
 Replace the code in that chunk so that it uses **infer** to calculate the F statistic for `m1` across the three values of `exam`. Store the result as `class_F` and print it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: batting-and-randomization-9
@@ -397,7 +421,9 @@ If the null hypothesis is true, it shouldn't matter whether a student was given 
 
 Below `class_F`, replace the line that prints it with code that shuffles the exams across the 164 scores once and calculates the F statistic for the shuffled exams. Set a seed of 47 first. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: batting-and-randomization-10
@@ -438,7 +464,9 @@ Our shuffled F is 0.451, far below the observed 3.48. By reallocating which stud
 
 Change the code so that it stores the F statistics from 1,000 shuffles as `class_null`, keeping the seed of 47. Below that, calculate the p-value: the proportion of `class_null` at least as large as `class_F`. Use **infer**. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: batting-and-randomization-11
@@ -616,7 +644,9 @@ Commit `analysis.qmd` with the message below, and push.
 Test three exams by randomization
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: batting-and-randomization-15
@@ -631,8 +661,10 @@ learnr2::question(
 ###
 
 ```{.output}
+comparing-many-means $ git log --oneline -3
 5b7e2c9 (HEAD -> main, origin/main) Test three exams by randomization
 9be04d2 Initial commit
+comparing-many-means $
 ```
 
 ###
@@ -647,7 +679,9 @@ The randomization test on the F statistic has a mathematical counterpart, the F 
 
 Start a new chunk that uses **infer** to calculate the F statistic for `OBP` across the three values of `position` in `mlb`. Store the result as `mlb_F` and print it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-many-means-1
@@ -681,7 +715,9 @@ F is MSG divided by MSE. The **mean square between groups** (MSG) measures how f
 
 Below `mlb_F`, replace the line that prints it with code that calculates the overall mean of `OBP` and MSG. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-many-means-2
@@ -718,7 +754,9 @@ The **mean square error** (MSE) is a measure of the variability within the group
 
 Add MSE, and F, the ratio of MSG to MSE. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-many-means-3
@@ -784,7 +822,9 @@ If the null hypothesis is true and the conditions are met, F follows an **F dist
 
 Replace the MSG and MSE calculation with code that calculates the p-value of `mlb_F` from that F distribution, not from shuffles. Use **infer**. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-many-means-5
@@ -822,7 +862,9 @@ The p-value, 0.0066, is the small tail area above 5.08 of that F distribution. T
 
 Replace the p-value with an ANOVA table for `OBP` by `position`, as a tidy tibble. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-many-means-6
@@ -858,7 +900,9 @@ The **sum of squares total** (SST) adds up the squared distance of every observa
 
 Replace the ANOVA table with code that calculates SST for `OBP` across all 429 players. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-many-means-7
@@ -931,7 +975,9 @@ All three histograms are roughly symmetric. Since each of the groups we are cons
 
 Replace the histograms with code that shows, for each `position`, the player with the lowest `OBP` and the player with the highest, along with their `AB`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-many-means-9
@@ -966,7 +1012,9 @@ The most extreme values, 0.162 and 0.46, both belong to outfielders. There are a
 
 Replace the table of extremes with code that calculates the standard deviation of `OBP` for each `position`, and then the ratio of the largest standard deviation to the smallest. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-many-means-10
@@ -1000,7 +1048,9 @@ The largest standard deviation is only 1.12 times the smallest. The constant var
 
 Replace the ratio with code that stores the F statistics from 1,000 shuffles of the positions as `mlb_null`, with a seed of 47 set first. Below that, calculate the p-value of `mlb_F` from `mlb_null`. Use **infer**. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-many-means-11
@@ -1040,7 +1090,9 @@ Our shuffles give a p-value of 0.005, close to the 0.0066 from the F distributio
 
 Replace the p-value with code that calculates the value that cuts off the top 5% of an F distribution with 2 and 426 degrees of freedom, and the proportion of the 1,000 shuffled F statistics in `mlb_null` above it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-many-means-12
@@ -1204,7 +1256,9 @@ The third condition, independence, cannot be read from a plot. In the MLB data, 
 
 ## Summary
 
-This tutorial covered [Chapter 22: Inference for comparing many means](https://openintrostat.github.io/ims/inference-many-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to compare the means of three or more groups with a single test, analysis of variance (ANOVA), first by shuffling groups to build a null distribution of the F statistic and then with the F distribution, using exam scores from three classes and the on-base percentages of Major League Baseball players.
+This tutorial covered Chapter 22: Inference for comparing many means from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to compare the means of three or more groups with a single test, analysis of variance (ANOVA), first by shuffling groups to build a null distribution of the F statistic and then with the F distribution, using exam scores from three classes and the on-base percentages of Major League Baseball players.
+
+###
 
 In this tutorial we have provided both the randomization test and the mathematical model appropriate for addressing questions of equality of means across two or more groups. There was no discussion of confidence intervals, because the ANOVA statistic does not have a direct analogue parameter to estimate.
 
@@ -1230,7 +1284,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/comparing-many-means/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/comparing-many-means/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1258,7 +1314,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/comparing-many-means/`.
+```{.output}
+https://your-username.github.io/comparing-many-means/
+```
 
 ###
 

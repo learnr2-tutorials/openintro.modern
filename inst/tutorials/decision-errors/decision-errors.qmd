@@ -1,7 +1,9 @@
 ---
 title: "Decision Errors"
-subtitle: "Type I and Type II errors, two-sided tests, the discernibility level, and power, with an experiment on blood thinners after CPR."
-format: live-html
+description: "How often a hypothesis test reaches the wrong conclusion, using an experiment on blood thinners for patients who received CPR."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -30,11 +32,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 14: Decision errors](https://openintrostat.github.io/ims/foundations-errors.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to run a two-sided hypothesis test by simulation and to see how often a test makes Type I and Type II errors, using a randomized experiment on blood thinners for patients who received CPR. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 14: Decision errors](https://openintrostat.github.io/ims/foundations-errors.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to run a two-sided hypothesis test by simulation and to see how often a test makes Type I and Type II errors, using a randomized experiment on blood thinners for patients who received CPR.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `decision-errors`. If you are not, create one and then connect to it.
+Create a repo named `decision-errors` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Decision Errors"` and your name as the author. In a bash Terminal, render it:
 
@@ -42,19 +44,19 @@ Create a new file, `analysis.qmd`, with the title `"Decision Errors"` and your n
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named decision-errors. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Decision Errors\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named decision-errors for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Decision Errors\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -63,7 +65,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -74,7 +78,9 @@ Hypothesis tests are not flawless. Just think of the court system: innocent peop
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[infer](https://infer.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -89,10 +95,12 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(infer)
+R 4.6.2>
 ```
 
 ###
@@ -101,13 +109,15 @@ library(infer)
 
 ## Two-sided hypotheses
 
-The hypotheses of earlier tutorials are called *one-sided hypothesis tests* because they only explored one direction of possibilities. A *two-sided hypothesis test* allows a difference in either direction.
+A *one-sided hypothesis test* explores only one direction of possibilities, such as whether a treatment helps. A *two-sided hypothesis test* allows a difference in either direction.
 
 ### Exercise 1
 
 Add a chunk that prints `cpr`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: two-sided-hypotheses-1
@@ -135,7 +145,9 @@ Each of the 90 rows is one patient, randomly assigned to either receive a blood 
 
 Replace the code in that chunk so that it counts the patients by `group` and `outcome`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: two-sided-hypotheses-2
@@ -164,7 +176,9 @@ There were 50 patients in the experiment who did not receive a blood thinner and
 
 Replace the code in that chunk so that it calculates the number of patients and the survival rate in each `group`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: two-sided-hypotheses-3
@@ -195,7 +209,9 @@ The survival rates are 22% (11 of 50) without a blood thinner and 35% (14 of 40)
 
 Replace the code in that chunk so that it uses **infer** to calculate the observed difference in the proportion who survived, treatment minus control. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: two-sided-hypotheses-4
@@ -225,7 +241,9 @@ According to the point estimate, for patients who have undergone CPR outside of 
 
 Replace the code in that chunk so that it sets a seed of 47 and builds `cpr_null`, a null distribution of the difference in survival proportions, treatment minus control, from 1,000 shuffles of the `group` labels. Print it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: two-sided-hypotheses-5
@@ -260,7 +278,9 @@ By randomly assigning each of the patient's files to a "simulated treatment" or 
 
 Replace the line that prints `cpr_null` with code that counts how many times each value of `stat` appears. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: two-sided-hypotheses-6
@@ -289,7 +309,9 @@ With only 25 survivors to shuffle, the 1,000 differences take just 15 values. Th
 
 Replace the counting code with code that calculates the proportion of the 1,000 differences that are greater than or equal to the observed difference, 0.13. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: two-sided-hypotheses-7
@@ -318,7 +340,9 @@ The answer, 0.051, should be 0.135, from the count you just made. The 84 differe
 
 Change the code that builds `cpr_null` so that it rounds each difference to three decimal places, as the chapter's own code does. Keep calculating the proportion at or above 0.13. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: two-sided-hypotheses-8
@@ -349,13 +373,15 @@ cpr_null |>
 
 ###
 
-Our right tail is 0.135, close to the chapter's 0.131. However, contrary to how we calculated the p-value in previous studies, the p-value of this test is not actually the tail area we calculated.
+Our right tail is 0.135, close to the chapter's 0.131. However, the p-value of this two-sided test is not just the tail area we calculated.
 
 ### Exercise 9
 
 Start a new chunk that uses `cpr_null` to calculate the proportion of differences at or above 0.13, the proportion at or below -0.13, and the two-sided p-value: the right tail doubled. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: two-sided-hypotheses-9
@@ -386,7 +412,9 @@ Any differences less than or equal to -0.13 would also provide equally strong ev
 
 Replace the code in that chunk so that it uses **infer** to calculate the two-sided p-value of the observed difference against `cpr_null`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: two-sided-hypotheses-10
@@ -415,7 +443,9 @@ cpr_null |>
 
 Replace the code in that chunk with a small table of the decision, reject or fail to reject the null hypothesis, for the p-value of 0.27 at discernibility levels of 0.01, 0.05, and 0.10. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: two-sided-hypotheses-11
@@ -510,7 +540,7 @@ cpr_null |>
                                "Closer to zero" = "gray60")) +
   theme_minimal() +
   labs(title = "Survival Differences When Blood Thinners Have No Effect",
-       subtitle = "Two-sided p-value of 0.27: chance alone often gives a difference as large as the observed 0.13",
+       subtitle = "Two-sided p-value of 0.27: chance alone often gives\na difference as large as the observed 0.13",
        x = "Difference in Survival Rate (Treatment - Control)",
        y = "Number of Shuffles",
        fill = NULL,
@@ -555,7 +585,9 @@ Commit `analysis.qmd` with the message below, and push.
 Test blood thinners with a two-sided test
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: two-sided-hypotheses-15
@@ -570,13 +602,15 @@ learnr2::question(
 ###
 
 ```{.output}
+decision-errors $ git log --oneline -3
 3f8a2d1 (HEAD -> main, origin/main) Test blood thinners with a two-sided test
 9be04d2 Initial commit
+decision-errors $
 ```
 
 ###
 
-Since we rejected the null hypothesis in the sex discrimination and opportunity cost studies, it is possible that we made a Type I error in one or both of those studies. Here we did not reject, so the only error we could have made is a Type II error.
+When we reject a null hypothesis, it is possible that we made a Type I error. Here we did not reject, so the only error we could have made is a Type II error.
 
 ## Type I error rate and power
 
@@ -586,7 +620,9 @@ Choosing a discernibility level for a test is important in many contexts, and th
 
 Start a new chunk that sets a seed of 14 and simulates 1,000 new studies in a world where blood thinners have no effect, by shuffling the `group` labels of `cpr`. Round each difference in survival proportions to three decimal places. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: type-i-error-rate-and-power-1
@@ -620,7 +656,9 @@ Each row is a study whose null hypothesis is true, since the shuffle breaks any 
 
 Add a column with each study's two-sided p-value against `cpr_null`, doubling the smaller tail as before. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: type-i-error-rate-and-power-2
@@ -656,7 +694,9 @@ Studies with a difference of -0.005 get a p-value of 1.16, because doubling a ta
 
 Cap each p-value at 1. Then, instead of printing the studies, calculate the proportion of the 1,000 studies whose p-value is at or below 0.05. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: type-i-error-rate-and-power-3
@@ -694,7 +734,9 @@ Only 18 of the 1,000 true-null studies, 1.8%, rejected the null hypothesis, our 
 
 Replace the single proportion with three: the proportion of studies that reject the null hypothesis at discernibility levels of 0.01, 0.05, and 0.10. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: type-i-error-rate-and-power-4
@@ -734,7 +776,9 @@ The Type I error rate rises with the discernibility level, from 0.2% to 1.8% to 
 
 Suppose each study instead picked whichever one-sided test matched the direction of its own data, so its p-value is the smaller tail, not doubled. Replace the three proportions with the rejection rate at 0.05 for the two-sided p-value and for this one-sided p-value. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: type-i-error-rate-and-power-5
@@ -775,7 +819,9 @@ Choosing the direction after seeing the data more than doubles the Type I error 
 
 Replace the code in that chunk so that it sets a seed of 14 and simulates 1,000 studies in a world where blood thinners do raise survival from 22% to 35%, by resampling the 90 patients of `cpr` with replacement. Round each difference to three decimal places. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: type-i-error-rate-and-power-6
@@ -808,7 +854,9 @@ These bootstrap resamples are studies in which the alternative hypothesis is tru
 
 Add each study's two-sided p-value against `cpr_null`, calculated and capped at 1 exactly as before. Then, instead of printing the studies, calculate the proportion of them that reject the null hypothesis at 0.05. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: type-i-error-rate-and-power-7
@@ -845,7 +893,9 @@ The *power* of the test is the probability of rejecting the null claim when the 
 
 Replace the single proportion with three: the power at discernibility levels of 0.01, 0.05, and 0.10. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: type-i-error-rate-and-power-8
@@ -909,7 +959,9 @@ The chance of a Type II error is one minus the power. A test with low power usua
 
 Replace the code in that chunk so that it calculates the power at 0.05 for studies with the same survival rates but 1 to 8 times as many patients, from 90 to 720, using 1,000 shuffles and 1,000 studies at each size. Use a seed of 14. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: type-i-error-rate-and-power-10
@@ -1067,9 +1119,11 @@ The discernibility level selected for a test should reflect the real-world conse
 
 ## Summary
 
-This tutorial covered [Chapter 14: Decision errors](https://openintrostat.github.io/ims/foundations-errors.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to run a two-sided hypothesis test by simulation and to see how often a test makes Type I and Type II errors, using a randomized experiment on blood thinners for patients who received CPR.
+This tutorial covered Chapter 14: Decision errors from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to run a two-sided hypothesis test by simulation and to see how often a test makes Type I and Type II errors, using a randomized experiment on blood thinners for patients who received CPR.
 
-Although hypothesis testing provides a strong framework for making decisions based on data, as the analyst, you need to understand how and when the process can go wrong. That is, always keep in mind that the conclusion to a hypothesis test may not be right! Sometimes when the null hypothesis is true, we will accidentally reject it and commit a Type I error; sometimes when the alternative hypothesis is true, we will fail to reject the null hypothesis and commit a Type II error. The power of the test quantifies how likely it is to obtain data which will reject the null hypothesis when indeed the alternative is true; the power of the test is increased when larger sample sizes are taken.
+###
+
+Although hypothesis testing provides a strong framework for making decisions based on data, as the analyst, you need to understand how and when the process can go wrong. That is, always keep in mind that the conclusion to a hypothesis test may not be right! Sometimes when the null hypothesis is true, we will accidentally reject it and commit a Type I error. Sometimes when the alternative hypothesis is true, we will fail to reject the null hypothesis and commit a Type II error. The power of the test quantifies how likely it is to obtain data which will reject the null hypothesis when indeed the alternative is true. The power of the test is increased when larger sample sizes are taken.
 
 For the experiment itself, read "Efficacy and safety of thrombolytic therapy after initially unsuccessful cardiopulmonary resuscitation: a prospective clinical trial" by Bernd Böttiger and colleagues, in *The Lancet* (2001), the source the `cpr` [help page](https://openintrostat.github.io/openintro/reference/cpr.html) cites.
 
@@ -1093,7 +1147,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/decision-errors/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/decision-errors/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1121,7 +1177,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/decision-errors/`.
+```{.output}
+https://your-username.github.io/decision-errors/
+```
 
 ###
 

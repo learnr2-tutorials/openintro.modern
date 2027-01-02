@@ -1,7 +1,9 @@
 ---
 title: "Inference for Linear Regression with Multiple Predictors"
-subtitle: "Standard errors, T scores, and p-values for many predictors, multicollinearity, and cross-validation for prediction error."
-format: live-html
+description: "How to read the tests in a regression with several predictors, and how to compare two models by how well they predict."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -44,11 +46,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 25: Inference for linear regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to read the standard errors, T scores, and p-values of a model with several predictors, to see how correlated predictors change a model's coefficients, and to compare two models by their cross-validated prediction errors, using Lending Club loans and Palmer penguins. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 25: Inference for linear regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to read the standard errors, T scores, and p-values of a model with several predictors, to see how correlated predictors change a model's coefficients, and to compare two models by their cross-validated prediction errors, using Lending Club loans and Palmer penguins.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `regression-multiple-inference`. If you are not, create one and then connect to it.
+Create a repo named `regression-multiple-inference` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Inference for Linear Regression with Multiple Predictors"` and your name as the author. In a bash Terminal, render it:
 
@@ -56,19 +58,19 @@ Create a new file, `analysis.qmd`, with the title `"Inference for Linear Regress
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named regression-multiple-inference. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Inference for Linear Regression with Multiple Predictors\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named regression-multiple-inference for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Inference for Linear Regression with Multiple Predictors\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -77,7 +79,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -88,7 +92,9 @@ With several predictors, each coefficient's test asks whether that variable is a
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, **[broom](https://broom.tidymodels.org/)**, and **[palmerpenguins](https://allisonhorst.github.io/palmerpenguins/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -103,11 +109,13 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(broom)
 library(palmerpenguins)
+R 4.6.2>
 ```
 
 ###
@@ -116,13 +124,15 @@ The `penguins` data can be found in the **palmerpenguins** R package. R 4.5 and 
 
 ## Regression output and multicollinearity
 
-Our goal is to create a model where `interest_rate` can be predicted using the variables `debt_to_income`, `term`, and `credit_checks`.
+This section uses 10,000 loans made through Lending Club. Our goal is to create a model where `interest_rate` can be predicted using the variables `debt_to_income`, `term`, and `credit_checks`.
 
 ### Exercise 1
 
 Add a chunk that prints `loans_full_schema`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: regression-output-and-multicollinearity-1
@@ -150,7 +160,9 @@ The data hold 10,000 loans and 55 variables, made through Lending Club in early 
 
 Replace the code in that chunk so that it shows the six loans with the highest `debt_to_income`, keeping only `debt_to_income`, `annual_income`, `application_type`, `annual_income_joint`, and `debt_to_income_joint`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: regression-output-and-multicollinearity-2
@@ -182,7 +194,9 @@ The top borrower's debt is 469% of an annual income of \$3,300, but the couple's
 
 Replace the code in that chunk so that, for each `application_type`, it shows the number of loans, the number missing `debt_to_income`, and the number with `debt_to_income` above 100. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: regression-output-and-multicollinearity-3
@@ -212,15 +226,17 @@ All 24 missing values and all 33 ratios above 100 belong to the 1,495 joint appl
 
 ### Exercise 4
 
-Start a new chunk that creates the chapter's `loans` from `loans_full_schema`, as you did in the Linear Regression with Multiple Predictors tutorial, with its new `credit_util` and `bankruptcy` columns and `inquiries_last_12m` renamed to `credit_checks`. Print `loans`. Render.
+Start a new chunk that creates `loans` from `loans_full_schema`. Add two columns: `credit_util`, the total credit utilized divided by the total credit limit, and `bankruptcy`, a factor that is 1 if `public_record_bankrupt` is at least 1 and 0 otherwise. Rename `inquiries_last_12m` to `credit_checks`, and drop the unused level of `verified_income`. Keep only `interest_rate`, `verified_income`, `debt_to_income`, `credit_util`, `bankruptcy`, `term`, `credit_checks`, and `issue_month`. Print `loans`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: regression-output-and-multicollinearity-4
 #| echo: false
 learnr2::question(
-  "Start a new chunk that creates the chapter's loans from loans_full_schema, as you did in the Linear Regression with Multiple Predictors tutorial, with its new credit_util and bankruptcy columns and inquiries_last_12m renamed to credit_checks. Print loans. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Start a new chunk that creates loans from loans_full_schema. Add two columns: credit_util, the total credit utilized divided by the total credit limit, and bankruptcy, a factor that is 1 if public_record_bankrupt is at least 1 and 0 otherwise. Rename inquiries_last_12m to credit_checks, and drop the unused level of verified_income. Keep only interest_rate, verified_income, debt_to_income, credit_util, bankruptcy, term, credit_checks, and issue_month. Print loans. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -252,7 +268,9 @@ The rest of this section uses this object. If your numbers differ from ours, rep
 
 Start a new chunk that fits a linear model of `interest_rate` on `debt_to_income`, `term`, and `credit_checks`, using `loans`, and shows the full table of coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: regression-output-and-multicollinearity-5
@@ -281,7 +299,9 @@ These are the chapter's estimates: 4.31 + 0.041 × `debt_to_income` + 0.16 × `t
 
 Add a column to that table with each T score computed by hand from the estimate and its standard error. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: regression-output-and-multicollinearity-6
@@ -311,7 +331,9 @@ The new column matches `statistic`: the T score is the estimate's distance from 
 
 Replace the code in that chunk so that, for the same model, it shows only the number of observations and the residual degrees of freedom. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: regression-output-and-multicollinearity-7
@@ -341,7 +363,9 @@ The model used 9,976 loans, not 10,000, because the 24 joint applications missin
 
 Replace the code in that chunk so that it shows the full table of coefficients again, now with a 95% confidence interval for each. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: regression-output-and-multicollinearity-8
@@ -370,7 +394,9 @@ The interval for `debt_to_income`, 0.0348 to 0.0468, is narrow and far from zero
 
 Replace the model in that chunk with one that has `debt_to_income` as its only predictor. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: regression-output-and-multicollinearity-9
@@ -399,7 +425,9 @@ Alone, the slope is 0.0472, and next to `term` and `credit_checks`, it was 0.040
 
 Replace the code in that chunk with the correlations among `debt_to_income`, `term`, and `credit_checks`, using only the loans with no missing values. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: regression-output-and-multicollinearity-10
@@ -429,7 +457,9 @@ In practice, there will almost always be some degree of correlation between the 
 
 Replace the code in that chunk with one table that compares each predictor's slope, with its 95% confidence interval and p-value, in two kinds of model: alone, as the only predictor of `interest_rate`, and together, in the model with all three. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: regression-output-and-multicollinearity-11
@@ -595,7 +625,9 @@ Commit `analysis.qmd` with the message below, and push.
 Read regression output for loans
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: regression-output-and-multicollinearity-15
@@ -610,8 +642,10 @@ learnr2::question(
 ###
 
 ```{.output}
+regression-multiple-inference $ git log --oneline -3
 4c1e8a7 (HEAD -> main, origin/main) Read regression output for loans
 9be04d2 Initial commit
+regression-multiple-inference $
 ```
 
 ###
@@ -626,7 +660,9 @@ Cross-validation is a computational technique which removes some observations be
 
 Start a new chunk that prints `penguins`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-1
@@ -654,7 +690,9 @@ The observations of three different penguin species include measurements on body
 
 Replace the code in that chunk so that it shows every penguin with at least one missing value. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-2
@@ -683,7 +721,9 @@ Eleven penguins have a missing value: two have no measurements at all, and nine 
 
 Replace the code in that chunk with a linear model of `body_mass_g` with `bill_length_mm` as its only predictor, using `penguins`, and show the full table of coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-3
@@ -712,7 +752,9 @@ We refer to the model given with only `bill_length_mm` as the *smaller* model. F
 
 Replace the model in that chunk with one that predicts `body_mass_g` from `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm`, `sex`, and `species`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-4
@@ -742,7 +784,9 @@ This is the chapter's *larger* model, and every p-value is below 0.02. The `bill
 
 Replace the code in that chunk with the correlations among `bill_length_mm`, `bill_depth_mm`, `flipper_length_mm`, and `body_mass_g`, using only penguins with no missing values. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-5
@@ -773,7 +817,9 @@ Two of the predictors, bill length and flipper length, have a correlation of 0.6
 
 Start a new chunk that creates `penguins_cv`: the complete rows of `penguins`, plus a column `fold` that randomly assigns each penguin to one of four groups of nearly equal size. Set a seed of 47 first. Count the penguins in each fold. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-6
@@ -811,7 +857,9 @@ The 333 penguins split into folds of 83 or 84. We use a 4-fold cross-validation 
 
 Delete the count, so that the chunk only creates `penguins_cv`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-7
@@ -826,10 +874,12 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 set.seed(47)
 penguins_cv <- penguins |>
   drop_na() |>
   mutate(fold = sample(rep(1:4, length.out = n())))
+R 4.6.2>
 ```
 
 ###
@@ -840,7 +890,9 @@ By removing some observations, we provide ourselves with an independent evaluati
 
 Start a new chunk that fits the smaller model, `body_mass_g` on `bill_length_mm`, to the penguins in folds 2, 3, and 4 of `penguins_cv`, and shows the full table of coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-8
@@ -869,7 +921,9 @@ Fit to three quarters of the penguins, the model is 699.36 + 79.88 × `bill_leng
 
 Replace the code in that chunk so that it uses that model to predict the body mass of the penguins in fold 1, which the model never saw, and shows each prediction and its error. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-9
@@ -901,7 +955,9 @@ The prediction error, like a residual, is the observed value minus the predicted
 
 Replace the code in that chunk so that it repeats the process for every fold, predicting each held-out fold from a model fit to the other three, and combines the four sets of predictions into one table. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-10
@@ -959,7 +1015,9 @@ An ordinary residual comes from data the model was fit to, so it tends to flatte
 
 Replace the code in that chunk so that it calculates the **cross-validation SSE**, the sum of the squared prediction errors, for the smaller model. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-12
@@ -992,7 +1050,9 @@ The cross-validation SSE is the sum of squared cross-validation prediction error
 
 Replace the code in that chunk so that it calculates the cross-validation SSE for both the smaller and the larger model. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-13
@@ -1128,7 +1188,7 @@ bind_rows(
   scale_x_continuous(breaks = c(3500, 4500, 5500), labels = scales::label_comma()) +
   theme_minimal() +
   labs(title = "Cross-Validated Prediction Errors for Penguin Body Mass",
-       subtitle = "More predictors cut the CV SSE from 142 to 28 million; most errors stay within 500 g",
+       subtitle = "More predictors cut the CV SSE from 142 to 28 million, and most errors stay within 500 g",
        x = "Predicted Body Mass (g)",
        y = "Prediction Error (g)",
        color = "Species",
@@ -1167,11 +1227,13 @@ We encourage you to consider both standard inferential methods (such as p-values
 
 ## Summary
 
-This tutorial covered [Chapter 25: Inference for linear regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to read the standard errors, T scores, and p-values of a model with several predictors, to see how correlated predictors change a model's coefficients, and to compare two models by their cross-validated prediction errors, using Lending Club loans and Palmer penguins.
+This tutorial covered Chapter 25: Inference for linear regression with multiple predictors from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to read the standard errors, T scores, and p-values of a model with several predictors, to see how correlated predictors change a model's coefficients, and to compare two models by their cross-validated prediction errors, using Lending Club loans and Palmer penguins.
 
-Building on the modeling ideas from the Linear Regression with Multiple Predictors tutorial, we have now introduced methods for evaluating coefficients (based on p-values) and evaluating models (cross-validation). There are many important aspects to consider when working with multiple variables in a single model, and we have only glanced at a few topics. Remember, multicollinearity can make coefficient interpretation difficult. A topic not covered in this text but important for multiple regression models is interaction, and we hope that you learn more about how variables work together as you continue to build up your modeling skills.
+###
 
-For the penguins themselves, read "[Ecological Sexual Dimorphism and Environmental Variability within a Community of Antarctic Penguins](https://doi.org/10.1371/journal.pone.0090081)" by Kristen Gorman, Tony Williams, and William Fraser, the study the chapter cites, and the **palmerpenguins** [introduction](https://allisonhorst.github.io/palmerpenguins/articles/intro.html), which the chapter links.
+We have introduced methods for evaluating coefficients (based on p-values) and evaluating models (cross-validation). There are many important aspects to consider when working with multiple variables in a single model, and we have only glanced at a few topics. Remember, multicollinearity can make coefficient interpretation difficult. A topic not covered in this text but important for multiple regression models is interaction, and we hope that you learn more about how variables work together as you continue to build up your modeling skills.
+
+For the penguins themselves, read "Ecological Sexual Dimorphism and Environmental Variability within a Community of Antarctic Penguins" by Kristen Gorman, Tony Williams, and William Fraser, the study the chapter cites, and the **palmerpenguins** [introduction](https://allisonhorst.github.io/palmerpenguins/articles/intro.html), which the chapter links.
 
 Many sentences in this tutorial, and its figures, come from the chapter, used under the book's [CC BY-SA 3.0 license](https://creativecommons.org/licenses/by-sa/3.0/).
 
@@ -1193,7 +1255,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/regression-multiple-inference/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/regression-multiple-inference/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1221,7 +1285,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/regression-multiple-inference/`.
+```{.output}
+https://your-username.github.io/regression-multiple-inference/
+```
 
 ###
 

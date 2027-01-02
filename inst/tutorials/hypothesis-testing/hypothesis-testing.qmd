@@ -1,7 +1,9 @@
 ---
 title: "Hypothesis Testing with Randomization"
-subtitle: "Two experiments, thousands of shuffled files, null distributions, and the p-value."
-format: live-html
+description: "How to test whether a difference could be due to chance, by shuffling the results of two experiments thousands of times."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -30,11 +32,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 11: Hypothesis testing with randomization](https://openintrostat.github.io/ims/foundations-randomization.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to frame a research question as a null and an alternative hypothesis, to build a null distribution by shuffling the results of an experiment, and to measure the evidence against the null hypothesis with a p-value, using experiments on sex discrimination in promotions and on how students spend money. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 11: Hypothesis testing with randomization](https://openintrostat.github.io/ims/foundations-randomization.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to frame a research question as a null and an alternative hypothesis, to build a null distribution by shuffling the results of an experiment, and to measure the evidence against the null hypothesis with a p-value, using experiments on sex discrimination in promotions and on how students spend money.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `hypothesis-testing`. If you are not, create one and then connect to it.
+Create a repo named `hypothesis-testing` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Hypothesis Testing with Randomization"` and your name as the author. In a bash Terminal, render it:
 
@@ -42,19 +44,19 @@ Create a new file, `analysis.qmd`, with the title `"Hypothesis Testing with Rand
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named hypothesis-testing. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Hypothesis Testing with Randomization\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named hypothesis-testing for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Hypothesis Testing with Randomization\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -63,7 +65,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -74,7 +78,9 @@ Statistical inference is primarily concerned with understanding and quantifying 
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[infer](https://infer.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -89,10 +95,12 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(infer)
+R 4.6.2>
 ```
 
 ###
@@ -107,7 +115,9 @@ In 1972, 48 bank supervisors who identified as male, attending a management inst
 
 Add a chunk that prints `sex_discrimination`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sex-discrimination-case-study-1
@@ -135,7 +145,9 @@ Each of the 48 rows is one personnel file, judged by one bank supervisor. The fi
 
 Replace the code in that chunk so that it prints the levels of `sex` and the levels of `decision`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sex-discrimination-case-study-2
@@ -164,7 +176,9 @@ The help page lists `female` before `male` and `not promoted` before `promoted`,
 
 Replace the code in that chunk so that it counts the files by both `sex` and `decision`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sex-discrimination-case-study-3
@@ -195,7 +209,9 @@ Supervisors promoted 21 of the 24 male files and 14 of the 24 female files, the 
 
 Replace the code in that chunk so that it calculates the proportion of files promoted for each `sex`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sex-discrimination-case-study-4
@@ -225,7 +241,9 @@ Male files were promoted 87.5% of the time and female files 58.3%. Still, it is 
 
 Replace the code in that chunk so that it calculates the difference in the proportion promoted, male minus female. Store the result as `sex_obs` and print it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sex-discrimination-case-study-5
@@ -257,7 +275,9 @@ The gap is 0.292, or 29.2 percentage points, and this observed difference is wha
 
 If sex made no difference, the 35 promotions could have landed on any 35 files. Replace the line that prints `sex_obs` with code that shuffles the decisions across the 48 files once, using a seed of 9, and counts the shuffled files by `sex` and `decision`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sex-discrimination-case-study-6
@@ -296,7 +316,9 @@ Our shuffle promoted 17 male files and 18 female files, and the totals are still
 
 Change the shuffle so that, instead of counting, it calculates the difference in the proportion promoted, male minus female, for the shuffled files. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sex-discrimination-case-study-7
@@ -335,7 +357,9 @@ Our shuffle gives -0.042, and the chapter's first shuffle, below, gave 0.042, ag
 
 Change the code so that it shuffles the files 100 times, calculating the difference for each shuffle, and stores the 100 differences as `sex_null`. Set the seed to 37, the one the chapter used, and print `sex_null`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sex-discrimination-case-study-8
@@ -374,7 +398,9 @@ Each row is one sham experiment, with differences like -0.042, 0.042, and -0.125
 
 Replace the line that prints `sex_null` with code that counts how many of the 100 shuffled differences are at least as large as `sex_obs`, and what proportion of the 100 that is. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sex-discrimination-case-study-9
@@ -415,7 +441,9 @@ Two of our 100 shuffles reached 0.292, as in the chapter, which used the same se
 
 Change the number of shuffles from 100 to 1,000. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: sex-discrimination-case-study-10
@@ -567,7 +595,9 @@ Commit `analysis.qmd` with the message below, and push.
 Test the sex discrimination study
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: sex-discrimination-case-study-14
@@ -582,8 +612,10 @@ learnr2::question(
 ###
 
 ```{.output}
+hypothesis-testing $ git log --oneline -3
 4c8e1d2 (HEAD -> main, origin/main) Test the sex discrimination study
 9be04d2 Initial commit
+hypothesis-testing $
 ```
 
 ###
@@ -598,7 +630,9 @@ Money not spent now can be spent later. This section explores whether reminding 
 
 Start a new chunk that prints `opportunity_cost`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: opportunity-cost-case-study-1
@@ -626,7 +660,9 @@ Each of the 150 rows is one student at a university in the southwestern United S
 
 Replace the code in that chunk so that it counts the students by both `group` and `decision`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: opportunity-cost-case-study-2
@@ -688,7 +724,9 @@ Filling each bar to 100% compares the groups as proportions rather than counts. 
 
 Replace the code in that chunk so that it calculates the proportion of students in each `group` who chose not to buy the video. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: opportunity-cost-case-study-4
@@ -718,7 +756,9 @@ opportunity_cost |>
 
 Replace the code in that chunk so that it calculates the difference in the proportion who chose not to buy, treatment minus control. Store the result as `opp_obs` and print it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: opportunity-cost-case-study-5
@@ -750,7 +790,9 @@ Treatment minus control gives 0.200, and the reverse order would give -0.200. Th
 
 Replace the line that prints `opp_obs` with code that shuffles the decisions across the 150 students 1,000 times, using the chapter's seed of 25, and stores the 1,000 differences, treatment minus control, as `opp_null`. Print `opp_null`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: opportunity-cost-case-study-6
@@ -791,7 +833,9 @@ Our first three shuffles give 0.040, 0.120, and -0.013, the same three the chapt
 
 Delete the line that prints `opp_null`, so that the chunk only creates `opp_obs` and `opp_null`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: opportunity-cost-case-study-7
@@ -806,6 +850,7 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 opp_obs <- opportunity_cost |>
   specify(decision ~ group, success = "not buy video") |>
   calculate(stat = "diff in props", order = c("treatment", "control"))
@@ -816,6 +861,7 @@ opp_null <- opportunity_cost |>
   hypothesize(null = "independence") |>
   generate(reps = 1000, type = "permute") |>
   calculate(stat = "diff in props", order = c("treatment", "control"))
+R 4.6.2>
 ```
 
 ###
@@ -826,7 +872,9 @@ The primary goal in this data analysis is to understand what sort of differences
 
 Start a new chunk that calculates the mean of the 1,000 differences in `opp_null`, how many of them are at least as large as `opp_obs`, and what proportion of the 1,000 that is. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: opportunity-cost-case-study-8
@@ -857,7 +905,9 @@ The differences average 0.005, near zero, and only 6 of 1,000 reach the observed
 
 Replace the code in that chunk so that it calculates the p-value: the proportion of shuffled differences in `opp_null` at least as large as `opp_obs`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: opportunity-cost-case-study-9
@@ -886,7 +936,9 @@ The *p-value* is the probability of observing data at least as favorable to the 
 
 Replace the code in that chunk with a small table that has one row for each study, sex discrimination and opportunity cost, showing its p-value and whether that p-value is below each of the thresholds 0.01, 0.05, and 0.10. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: opportunity-cost-case-study-10
@@ -978,7 +1030,7 @@ Under the null hypothesis (no treatment effect), we would observe a difference o
 
 ### Exercise 13
 
-Improve the histogram as you did the first one. Color the bars at or beyond the observed difference differently from the rest, and show the x-axis as percentages. Add a title, a subtitle that states the main finding, and a caption giving the number of students, the number of shuffles, and the source. Give it a minimal theme. Render.
+Improve the histogram. Color the bars at or beyond the observed difference differently from the rest, and show the x-axis as percentages. Add a title, a subtitle that states the main finding, and a caption giving the number of students, the number of shuffles, and the source. Give it a minimal theme. Render.
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
@@ -986,7 +1038,7 @@ Take a screenshot of the plot in your rendered page and paste it below.
 #| label: opportunity-cost-case-study-13
 #| echo: false
 learnr2::question(
-  "Improve the histogram as you did the first one. Color the bars at or beyond the observed difference differently from the rest, and show the x-axis as percentages. Add a title, a subtitle that states the main finding, and a caption giving the number of students, the number of shuffles, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Improve the histogram. Color the bars at or beyond the observed difference differently from the rest, and show the x-axis as percentages. Add a title, a subtitle that states the main finding, and a caption giving the number of students, the number of shuffles, and the source. Give it a minimal theme. Render. Take a screenshot of the plot in your rendered page and paste it below.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -1051,7 +1103,9 @@ The alternative hypothesis is usually the reason the scientists set out to do th
 
 ## Summary
 
-This tutorial covered [Chapter 11: Hypothesis testing with randomization](https://openintrostat.github.io/ims/foundations-randomization.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to frame a research question as a null and an alternative hypothesis, to build a null distribution by shuffling the results of an experiment, and to measure the evidence against the null hypothesis with a p-value, using experiments on sex discrimination in promotions and on how students spend money.
+This tutorial covered Chapter 11: Hypothesis testing with randomization from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to frame a research question as a null and an alternative hypothesis, to build a null distribution by shuffling the results of an experiment, and to measure the evidence against the null hypothesis with a p-value, using experiments on sex discrimination in promotions and on how students spend money.
+
+###
 
 We can summarize the randomization test procedure as follows:
 
@@ -1083,7 +1137,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/hypothesis-testing/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/hypothesis-testing/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1111,7 +1167,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/hypothesis-testing/`.
+```{.output}
+https://your-username.github.io/hypothesis-testing/
+```
 
 ###
 

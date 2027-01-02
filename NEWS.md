@@ -1,5 +1,23 @@
 # openintro.modern (development version)
 
+* All 27 tutorials follow the newest rules in making-tutorials:
+    - Each tutorial stands on its own, with no mention of other tutorials.
+    - Each has a one-sentence description in place of its subtitle. The
+      Introduction says what students will learn, in two sentences, and the
+      Summary says the same in the past tense. Every section opens with two
+      sentences.
+    - Sample answers from a terminal show the prompt, the command, and the
+      output, as students see them.
+    - Each page is linked once per tutorial, and long lines of code wrap.
+* Hello Data, the first tutorial, explains the basics: where you can work, the
+  two terminals, CP/CR, screenshots, recordings, how answers are saved, and
+  sending the answer file. Its first exercise is now two, so later
+  Introduction exercises are renumbered.
+* Inference with Mathematical Models: the simulated p-value counts shuffles
+  that tie the observed difference, so the code gives the 0.007 in the text.
+* Plots: three long subtitles no longer run to the edge, and the "median"
+  label in Exploring Numerical Data is readable.
+
 * Every tutorial now has voice questions, three in most. Exercises after each one are renumbered, so answers saved in a browser under the old numbers no longer line up.
 * Prompts state the goal in plain words, without function names, column names, or rounding instructions. Knowledge drops are at most two sentences.
 

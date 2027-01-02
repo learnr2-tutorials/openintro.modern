@@ -1,7 +1,9 @@
 ---
 title: "Inference for Two-Way Tables"
-subtitle: "Expected counts, the chi-squared statistic, a randomization test of independence, and the chi-squared distribution."
-format: live-html
+description: "How to test whether two categorical variables are related, using an experiment on selling a faulty iPod and a diabetes trial."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -30,11 +32,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 18: Inference for two-way tables](https://openintrostat.github.io/ims/inference-tables.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will compute expected counts and the chi-squared statistic for a two-way table, test independence by shuffling the data, and check that test against the chi-squared distribution. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 18: Inference for two-way tables](https://openintrostat.github.io/ims/inference-tables.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will compute expected counts and the chi-squared statistic for a two-way table, test independence by shuffling the data, and check that test against the chi-squared distribution.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `inference-two-way-tables`. If you are not, create one and then connect to it.
+Create a repo named `inference-two-way-tables` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Inference for Two-Way Tables"` and your name as the author. In a bash Terminal, render it:
 
@@ -42,19 +44,19 @@ Create a new file, `analysis.qmd`, with the title `"Inference for Two-Way Tables
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named inference-two-way-tables. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Inference for Two-Way Tables\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named inference-two-way-tables for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Inference for Two-Way Tables\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -63,7 +65,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -74,7 +78,9 @@ With two-way tables, there is not an obvious single parameter of interest. Inste
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[infer](https://infer.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -89,10 +95,12 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(infer)
+R 4.6.2>
 ```
 
 ###
@@ -101,13 +109,15 @@ library(infer)
 
 ## Randomization test of independence
 
-The hypothesis test for the iPod experiment checks whether the buyer's question was independent of whether the seller disclosed a problem.
+In an experiment, buyers asked people selling a faulty iPod one of three questions. This section checks whether the buyer's question was independent of whether the seller disclosed the problem.
 
 ### Exercise 1
 
 Add a chunk that prints `ask`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-1
@@ -135,7 +145,9 @@ Each of the 219 rows is one seller. The question is the treatment given to the s
 
 Replace the code in that chunk so that it counts the sellers by `question_class` and `question`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-2
@@ -164,7 +176,9 @@ Each `question_class` goes with exactly one question, and each question went to 
 
 Replace the code in that chunk so that it counts the sellers by `question_class` and `response`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-3
@@ -193,7 +207,9 @@ Only 2 of the 73 sellers asked the general question disclosed the freezing probl
 
 Reshape those counts into a two-way table, with one row for each `question_class`, one column for each `response`, and a column for the row total. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-4
@@ -224,7 +240,9 @@ The primary way to summarize categorical data where the explanatory and response
 
 Add a column with the proportion of sellers in each row who disclosed the problem. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-5
@@ -256,7 +274,9 @@ The disclosure rate climbs from 2.7% for the general question to 31.5% for the p
 
 Replace the code in that chunk so that it calculates, for all 219 sellers together, the number of sellers, the number who disclosed, the proportion who disclosed, and how many of a group of 73 sellers we would expect to disclose at that proportion. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-6
@@ -288,7 +308,9 @@ If there really is no difference among the questions and 27.85% of sellers were 
 
 Replace the code in that chunk so that it counts the sellers by `question_class` and `response`, then adds each cell's row total, column total, and expected count. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-7
@@ -320,7 +342,9 @@ In general, expected counts for a two-way table may be computed using the row to
 
 Add a column with each cell's contribution to the chi-squared statistic. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-8
@@ -353,7 +377,9 @@ The chi-squared test statistic for a two-way table is found by finding the ratio
 
 Add up the six contributions to get the chi-squared statistic. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-9
@@ -387,7 +413,9 @@ The chi-squared statistic is 40.13, the chapter's value. To judge whether 40.13 
 
 Replace the code in that chunk so that it calculates the same chi-squared statistic in a single step, with `response` as the response variable and `question_class` as the explanatory variable. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-10
@@ -417,7 +445,9 @@ ask |>
 
 Replace the code in that chunk so that it shuffles the responses across the 219 sellers once and counts the shuffled sellers by `question_class` and `response`. Set a seed of 4747 first. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-11
@@ -450,7 +480,9 @@ Assuming that the individuals would disclose or hide the problems **regardless**
 
 Replace the code in that chunk so that it sets the same seed, then creates `null_dist`: the chi-squared statistics from 1,000 shuffles of the responses. Print `null_dist`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-12
@@ -485,7 +517,9 @@ The first statistic, 2.36, comes from the shuffle you just counted. One randomiz
 
 Start a new chunk that uses `null_dist` to calculate the largest simulated chi-squared statistic, how many of the 1,000 are at least the observed 40.13, and what proportion that is. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-13
@@ -621,7 +655,9 @@ Commit `analysis.qmd` with the message below, and push.
 Shuffle the iPod responses
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-test-of-independence-17
@@ -636,8 +672,10 @@ learnr2::question(
 ###
 
 ```{.output}
+inference-two-way-tables $ git log --oneline -3
 3e8a1f4 (HEAD -> main, origin/main) Shuffle the iPod responses
 9be04d2 Initial commit
+inference-two-way-tables $
 ```
 
 ###
@@ -688,7 +726,9 @@ The degrees of freedom change the shape of the chi-squared distribution to fit t
 
 Replace the code in that chunk so that it calculates the degrees of freedom of the iPod table, from its number of rows (the levels of `question_class`) and of columns (the levels of `response`). Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-test-of-independence-2
@@ -719,7 +759,9 @@ The iPod table has 3 rows and 2 columns, so 2 degrees of freedom: once the row a
 
 Replace the code in that chunk so that it calculates the expected count for each cell of the iPod table, then shows only the number of cells and the smallest expected count. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-test-of-independence-3
@@ -778,7 +820,9 @@ When a cell's expected count is below 5, the chi-squared distribution may not de
 
 Replace the code in that chunk so that it calculates the p-value from the chi-squared distribution with 2 degrees of freedom: the area to the right of the observed 40.13. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-test-of-independence-5
@@ -809,7 +853,9 @@ The p-value is 0.0000000019, about 1 in 500 million, so small that it is not vis
 
 Replace the code in that chunk with a one-step chi-squared test of independence for `response` and `question_class`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-test-of-independence-6
@@ -838,7 +884,9 @@ The test reports the same numbers: 40.1, 2 degrees of freedom, and a p-value of 
 
 Replace the code in that chunk so that it prints `diabetes2`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-test-of-independence-7
@@ -866,7 +914,9 @@ The three treatments considered were continued treatment with metformin (`met`),
 
 Replace the code in that chunk with a two-way table of `diabetes2`: one row for each `treatment`, one column for each `outcome`, a column for the row total, and a column for the proportion of successes. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-test-of-independence-8
@@ -898,7 +948,9 @@ Success ranged from 48.3% for `met` to 53.4% for `lifestyle` and 61.4% for `rosi
 
 Replace the code in that chunk so that it counts the patients by `treatment` and `outcome`, then adds each cell's row total, column total, and expected count. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-test-of-independence-9
@@ -930,7 +982,9 @@ These are the chapter's expected counts, all far above 5, with `lifestyle` first
 
 Simulate first. Replace the code in that chunk with the p-value for the observed chi-squared statistic, 8.16, from 1,000 shuffles of `outcome` across the patients. Set a seed of 4747 first. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-test-of-independence-10
@@ -964,7 +1018,9 @@ In our simulation, 15 of 1,000 shuffles reached 8.16, a p-value of 0.015. The ch
 
 Now the formula. Replace the code in that chunk with a one-step chi-squared test of independence for `outcome` and `treatment`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-test-of-independence-11
@@ -1101,13 +1157,15 @@ The graphic shows the chi-squared statistics from 1,000 shuffles of the diabetes
 
 ###
 
-When analyzing 2-by-2 contingency tables (that is, when both variables only have two possible options), one guideline is to use the two-proportion methods introduced in the Inference for Comparing Two Proportions tutorial. A difference in proportions says which group did better, while a chi-squared statistic only says that the groups differ.
+When analyzing 2-by-2 contingency tables (that is, when both variables only have two possible options), one guideline is to use methods for comparing two proportions. A difference in proportions says which group did better, while a chi-squared statistic only says that the groups differ.
 
 ## Summary
 
-This tutorial covered [Chapter 18: Inference for two-way tables](https://openintrostat.github.io/ims/inference-tables.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You computed expected counts and the chi-squared statistic for a two-way table, tested independence by shuffling the data, and checked that test against the chi-squared distribution.
+This tutorial covered Chapter 18: Inference for two-way tables from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You computed expected counts and the chi-squared statistic for a two-way table, tested independence by shuffling the data, and checked that test against the chi-squared distribution.
 
-In this tutorial we extended the randomization / bootstrap / mathematical model paradigm to research questions involving categorical variables. The test of independence allowed for hypothesis testing on categorical variables with more than two levels. We note that the normal model was an excellent mathematical approximation to the sampling distribution of sample proportions (or differences in sample proportions), but that the questions with categorical variables with more than 2 levels required a new mathematical model, the chi-squared distribution. As seen in earlier tutorials, almost all the research questions can be approached using computational methods (e.g., randomization tests or bootstrapping) or using mathematical models. We continue to emphasize the importance of experimental design in making conclusions about research claims. In particular, recall that variability can come from different sources (e.g., random sampling vs. random allocation).
+###
+
+In this tutorial we extended the randomization / bootstrap / mathematical model paradigm to research questions involving categorical variables. The test of independence allowed for hypothesis testing on categorical variables with more than two levels. We note that the normal model was an excellent mathematical approximation to the sampling distribution of sample proportions (or differences in sample proportions), but that the questions with categorical variables with more than 2 levels required a new mathematical model, the chi-squared distribution. Almost all the research questions can be approached using computational methods (e.g., randomization tests or bootstrapping) or using mathematical models. We continue to emphasize the importance of experimental design in making conclusions about research claims. In particular, recall that variability can come from different sources (e.g., random sampling vs. random allocation).
 
 For the same test in **infer**, read "[Tidy Chi-Squared Tests with infer](https://infer.tidymodels.org/articles/chi_squared.html)," which runs both the shuffled and the theoretical versions. For the diabetes trial itself, read "[A Clinical Trial to Maintain Glycemic Control in Youth with Type 2 Diabetes](https://doi.org/10.1056/NEJMoa1109333)" by Zeitler and colleagues, the source the `diabetes2` help page cites.
 
@@ -1131,7 +1189,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/inference-two-way-tables/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/inference-two-way-tables/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1159,7 +1219,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/inference-two-way-tables/`.
+```{.output}
+https://your-username.github.io/inference-two-way-tables/
+```
 
 ###
 

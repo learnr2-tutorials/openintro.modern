@@ -1,7 +1,9 @@
 ---
 title: "Exploring Categorical Data"
-subtitle: "Contingency tables, bar plots, conditional proportions, and comparing groups."
-format: live-html
+description: "How to summarize categorical variables with contingency tables and bar plots, and how to compare a numerical variable across groups."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -31,11 +33,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 4: Exploring categorical data](https://openintrostat.github.io/ims/explore-categorical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to summarize one or two categorical variables with contingency tables and bar plots, to read row and column proportions, and to compare a numerical variable across groups. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 4: Exploring categorical data](https://openintrostat.github.io/ims/explore-categorical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to summarize one or two categorical variables with contingency tables and bar plots, to read row and column proportions, and to compare a numerical variable across groups.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `exploring-categorical-data`. If you are not, create one and then connect to it.
+Create a repo named `exploring-categorical-data` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Exploring Categorical Data"` and your name as the author. In a bash Terminal, render it:
 
@@ -43,19 +45,19 @@ Create a new file, `analysis.qmd`, with the title `"Exploring Categorical Data"`
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The right-click only works in the Explorer, not in the Source Control view. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named exploring-categorical-data. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Exploring Categorical Data\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named exploring-categorical-data for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Exploring Categorical Data\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The right-click only works in the Explorer, not in the Source Control view. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -64,18 +66,22 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
 
-This chapter focuses on exploring categorical data using summary statistics and visualizations. Its main example is the full Lending Club dataset, of which `loan50` was a sample.
+The chapter focuses on exploring categorical data using summary statistics and visualizations. Its main example is the full Lending Club dataset, of which `loan50` was a sample.
 
 ### Exercise 2
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, **[usdata](https://openintrostat.github.io/usdata/)**, and **[ggridges](https://wilkelab.org/ggridges/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -90,26 +96,30 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(usdata)
 library(ggridges)
+R 4.6.2>
 ```
 
 ###
 
-**openintro** holds `loans_full_schema`, 10,000 loans with 55 variables, and `email`, 3,921 messages from one inbox in 2012. Both appear in this chapter.
+**openintro** holds `loans_full_schema`, 10,000 loans with 55 variables, and `email`, 3,921 messages from one inbox in 2012. The chapter uses both.
 
 ## Contingency tables and bar plots
 
-This section examines the relationship between two categorical variables: `homeownership`, whether a borrower rents, has a mortgage, or owns outright, and `application_type`, whether the loan application was made with a partner or alone.
+This section examines the relationship between two categorical variables in a set of 10,000 loans. They are `homeownership`, whether a borrower rents, has a mortgage, or owns outright, and `application_type`, whether the loan application was made with a partner or alone.
 
 ### Exercise 1
 
 Add a chunk that prints `loans_full_schema`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: contingency-tables-and-bar-plots-1
@@ -137,7 +147,9 @@ This larger dataset contains information on 10,000 loans made through Lending Cl
 
 Replace the code in that chunk so that it counts the loans with each value of `homeownership`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: contingency-tables-and-bar-plots-2
@@ -166,7 +178,9 @@ Loans from Lending Club are typically for small items or for cash, not for homes
 
 Replace the code in that chunk so that it counts the loans with each value of `application_type`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: contingency-tables-and-bar-plots-3
@@ -195,7 +209,9 @@ loans_full_schema |>
 
 Start a new chunk that creates `loans` from `loans_full_schema`, with `homeownership` converted to lowercase and its levels ordered rent, mortgage, own. Print `loans`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: contingency-tables-and-bar-plots-4
@@ -229,7 +245,9 @@ We will refer to this modified dataset as `loans`. Recoding a categorical variab
 
 Start a new chunk that makes a table of loan counts with one row per `application_type` and one column per level of `homeownership`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: contingency-tables-and-bar-plots-5
@@ -358,7 +376,9 @@ This *dodged bar plot* most clearly displays that within each level of homeowner
 
 Replace the plot with a table of row proportions: for each `application_type`, the proportion of its loans at each level of `homeownership`, spread into one column per level. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: contingency-tables-and-bar-plots-9
@@ -390,7 +410,9 @@ The value 3496 at the intersection of individual and rent is replaced by 3496 / 
 
 Change the table to column proportions: for each level of `homeownership`, the proportion of its loans with each `application_type`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: contingency-tables-and-bar-plots-10
@@ -447,7 +469,9 @@ Row and column proportions can also be thought of as *conditional proportions* a
 
 Replace the code in that chunk so that it uses `email` to calculate the proportion of messages that are `spam` for each `format`, plain text or HTML. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: contingency-tables-and-bar-plots-12
@@ -580,7 +604,9 @@ Commit `analysis.qmd` with the message below, and push.
 Summarize homeownership and application type
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: contingency-tables-and-bar-plots-16
@@ -595,8 +621,10 @@ learnr2::question(
 ###
 
 ```{.output}
+exploring-categorical-data $ git log --oneline -3
 7a3c5e2 (HEAD -> main, origin/main) Summarize homeownership and application type
 9be04d2 Initial commit
+exploring-categorical-data $
 ```
 
 ###
@@ -605,13 +633,15 @@ The chapter also shows mosaic plots, pie charts, and waffle charts of the same d
 
 ## Comparing numerical data across groups
 
-This section returns to `county` and compares the median household income of counties that gained population from 2010 to 2017 with that of counties that had no gain.
+This section uses `county`, which has one row for each county in the United States. It compares the median household income of counties that gained population from 2010 to 2017 with that of counties that had no gain.
 
 ### Exercise 1
 
 Start a new chunk that prints `county`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: comparing-numerical-data-across-groups-1
@@ -639,7 +669,9 @@ We have data on 3,142 counties in the United States, one per row. The help page 
 
 Replace the code in that chunk so that it shows the counties with a missing `pop_change` or a missing `median_hh_income`, keeping only `name`, `state`, `pop2017`, `pop_change`, and `median_hh_income`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: comparing-numerical-data-across-groups-2
@@ -669,7 +701,9 @@ We are missing 2017 population data from 3 of the counties, all in Alaska, so th
 
 Replace the code in that chunk so that it counts the counties whose `pop_change` is negative, zero, and positive. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: comparing-numerical-data-across-groups-3
@@ -701,7 +735,9 @@ Of the 3,139 counties with 2017 population data, in 1,541 the population increas
 
 Replace the code in that chunk so that it drops counties with a missing `pop_change` or `median_hh_income`, adds a variable `change` recording whether each county gained population, and stores the result as `county_change`. Count the counties in each `change` group. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: comparing-numerical-data-across-groups-4
@@ -736,7 +772,9 @@ The `no gain` group holds all 1,598 counties that lost population or did not cha
 
 Replace the count with a calculation of the median `median_hh_income` for each `change` group. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: comparing-numerical-data-across-groups-5
@@ -770,7 +808,9 @@ Growing counties have a median household income of \$52,080, against \$44,842 fo
 
 Replace the summary with the ten counties in `county_change` with the highest `median_hh_income`, showing `name`, `state`, `median_hh_income`, `change`, and `metro`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: comparing-numerical-data-across-groups-6
@@ -915,7 +955,9 @@ The ridge plot gives us a better sense of the shape, and especially modality, of
 
 Replace the ridge plot with a count of counties in each combination of `change` and `metro`, dropping counties with unknown `metro`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: comparing-numerical-data-across-groups-10
@@ -949,7 +991,9 @@ Most metro counties grew, 829 of 1,165, while most non-metro counties did not. G
 
 Replace the count with the median `median_hh_income` for each combination of `change` and `metro`, again dropping counties with unknown `metro`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: comparing-numerical-data-across-groups-11
@@ -1055,7 +1099,7 @@ county_change |>
   scale_x_continuous(labels = scales::label_dollar(scale = 1 / 1000, suffix = "K")) +
   theme_minimal() +
   labs(title = "Median Household Income in US Counties, by Growth and Metro Status",
-       subtitle = "Metro counties earn more whether or not they grew, and growing counties earn more either way",
+       subtitle = "Metro counties earn more whether or not they grew,\nand growing counties earn more either way",
        x = "Median Household Income",
        y = "Counties",
        caption = "3,136 US counties with known population change and metro status")
@@ -1092,7 +1136,9 @@ Adding a fourth variable, `median_edu`, the median education level in the county
 
 ## Summary
 
-This tutorial covered [Chapter 4: Exploring categorical data](https://openintrostat.github.io/ims/explore-categorical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to summarize one or two categorical variables with contingency tables and bar plots, to read row and column proportions, and to compare a numerical variable across groups.
+This tutorial covered Chapter 4: Exploring categorical data from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to summarize one or two categorical variables with contingency tables and bar plots, to read row and column proportions, and to compare a numerical variable across groups.
+
+###
 
 Fluently working with categorical variables is an important skill for data analysts. We presented bar plots and estimations of conditional proportions, which are even more descriptive when two variables are presented simultaneously.
 
@@ -1118,7 +1164,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/exploring-categorical-data/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/exploring-categorical-data/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1146,7 +1194,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/exploring-categorical-data/`.
+```{.output}
+https://your-username.github.io/exploring-categorical-data/
+```
 
 ###
 

@@ -1,7 +1,9 @@
 ---
 title: "Applications: Data"
-subtitle: "Getting to know a new dataset, and the paradox hiding in 1500m gold medal times."
-format: live-html
+description: "What a data scientist does on first meeting a dataset, and a paradox hiding in gold medal times for the 1500 meter race."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -29,11 +31,13 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 3: Applications: Data](https://openintrostat.github.io/ims/data-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn what a data scientist does on first meeting a dataset, and how a third variable can reverse the relationship between two others, which the book calls Simpson's paradox. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 3: Applications: Data](https://openintrostat.github.io/ims/data-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn what a data scientist does on first meeting a dataset, and how a third variable can reverse the relationship between two others, which the book calls Simpson's paradox.
+
+You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/techne.book/getting-started.html).
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `applications-data`. If you are not, create one and then connect to it.
+Create a repo named `applications-data` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Applications: Data"` and your name as the author. In a bash Terminal, render it:
 
@@ -41,19 +45,19 @@ Create a new file, `analysis.qmd`, with the title `"Applications: Data"` and you
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The right-click only works in the Explorer, not in the Source Control view. The page refreshes on every render. We have you run `quarto render` yourself so that you can see what the AI does behind the scenes. Very quickly, you will stop running this command and just tell the AI to render. Going forward, we will just say "Render." Either way, look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named applications-data. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Applications: Data\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named applications-data for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Applications: Data\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The right-click only works in the Explorer, not in the Source Control view. The page refreshes on every render. We have you run quarto render yourself so that you can see what the AI does behind the scenes. Very quickly, you will stop running this command and just tell the AI to render. Going forward, we will just say \"Render.\" Either way, look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -62,7 +66,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -73,7 +79,9 @@ The goal of the case study is to walk you through what a data scientist does whe
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)** and **[openintro](https://openintrostat.github.io/openintro/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -88,9 +96,11 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
+R 4.6.2>
 ```
 
 ###
@@ -105,7 +115,9 @@ The Paralympic Games began as a way to support soldiers who had been wounded in 
 
 Add a chunk that prints `paralympic_1500`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-olympic-1500m-1
@@ -133,7 +145,9 @@ Each row represents a 1500m gold medal race and each column represents a variabl
 
 Replace the code in that chunk so that it prints the last five rows of `paralympic_1500`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-olympic-1500m-2
@@ -197,7 +211,9 @@ The help page says 83 rows and 10 variables, but the data frame has 82 and 9. So
 
 Replace the code in that chunk so that it counts the races in each combination of `division` and `type`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-olympic-1500m-4
@@ -226,7 +242,9 @@ The Men's Olympic race accounts for 29 of the 82 rows, and no other combination 
 
 Replace the code in that chunk so that it shows the first year each combination of `division` and `type` appears in the data. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-olympic-1500m-5
@@ -255,7 +273,9 @@ The Men's Olympic 1500m dates from 1896, the Women's from 1972, and every Paraly
 
 Replace the code in that chunk so that it counts the gold medals won by each `country_of_athlete`, from most to fewest. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-olympic-1500m-6
@@ -284,7 +304,9 @@ Great Britain has 11 gold medals and Kenya 10, and many countries have exactly o
 
 Replace the code in that chunk so that it counts how many times each `country_of_games` has hosted, counting each year once, from most to fewest. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-olympic-1500m-7
@@ -314,7 +336,9 @@ A single Games can contribute up to eight rows, one per division and race type, 
 
 Replace the code in that chunk so that it calculates the mean, minimum, and maximum of `time_min` for each combination of `division` and `type`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-olympic-1500m-8
@@ -346,7 +370,9 @@ The slowest Men's Olympic time, 4.55 minutes, is from 1896, while every T11 race
 
 Replace the code in that chunk so that it shows the type and first few values of every variable. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-olympic-1500m-9
@@ -409,7 +435,9 @@ In each given year, the Olympic runner is substantially faster than the Paralymp
 
 Replace the code in that chunk so that it shows the Men's races in 2016, with `type`, `name`, `time`, and `time_min`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-olympic-1500m-11
@@ -510,7 +538,9 @@ Commit `analysis.qmd` with the message below, and push.
 Explore 1500m gold medal races
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-olympic-1500m-14
@@ -525,8 +555,10 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-data $ git log --oneline -3
 a41f0b3 (HEAD -> main, origin/main) Explore 1500m gold medal races
 9be04d2 Initial commit
+applications-data $
 ```
 
 ###
@@ -541,7 +573,9 @@ Simpson's paradox is a description of three (or more) variables. The paradox hap
 
 Start a new chunk that keeps only the Men's races after 1950 whose `type` is Olympic or T11, stores them as `men_1500`, and prints the result. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simpsons-paradox-1
@@ -572,7 +606,9 @@ The book compares Olympic and T11 runners, the two extremes of visual impairment
 
 Start a new chunk that calculates the minimum, mean, and maximum of `time_min` in `men_1500`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simpsons-paradox-2
@@ -603,7 +639,9 @@ The numerical variables in the dataset are `year` (discrete), and `time_min` (co
 
 Replace the code in that chunk so that it shows the five slowest races in `men_1500`, with `year`, `type`, `name`, `time`, and `time_min`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simpsons-paradox-3
@@ -633,7 +671,9 @@ All five of the slowest times are T11 races from 1984 or later. Robert Matthews'
 
 Replace the code in that chunk so that it shows the five fastest races in `men_1500`, with the same columns. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simpsons-paradox-4
@@ -663,7 +703,9 @@ The five fastest times are all Olympic, led by Jakob Ingebrigtsen's 3:28.32 in 2
 
 Replace the code in that chunk so that it counts the races in `men_1500` in each `year`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simpsons-paradox-5
@@ -692,7 +734,9 @@ Each Games from 1952 to 1980 contributes one race, and each from 1984 to 2020 co
 
 Replace the code in that chunk so that it calculates the number of races and the mean `time_min` in `men_1500` for each decade. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simpsons-paradox-6
@@ -817,7 +861,9 @@ A trend fit to pooled data can hide or even reverse the trend within each group.
 
 Replace the code in that chunk so that it calculates, for each `type` in `men_1500`, the number of races, the first year, and the mean `time_min`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simpsons-paradox-10
@@ -950,7 +996,9 @@ The Women's Olympic line is nearly flat, while T11 times have fallen by more tha
 
 Replace the code in that chunk so that it calculates, for Women's Olympic and T11 races, the number of races, the first year, and the mean `time_min` for each `type`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simpsons-paradox-14
@@ -985,7 +1033,9 @@ Witmer's 2021 article in the *Journal of Statistics and Data Science Education* 
 
 ## Summary
 
-This tutorial covered [Chapter 3: Applications: Data](https://openintrostat.github.io/ims/data-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned what a data scientist does on first meeting a dataset, and how a third variable can reverse the relationship between two others, which the book calls Simpson's paradox.
+This tutorial covered Chapter 3: Applications: Data from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned what a data scientist does on first meeting a dataset, and how a third variable can reverse the relationship between two others, which the book calls Simpson's paradox.
+
+###
 
 For more on the paradox, read Jeff Witmer's "[Simpson's Paradox, Visual Displays, and Causal Diagrams](https://doi.org/10.1080/26939169.2021.1917375)," which the chapter cites. For the 2016 race, read the International Paralympic Committee's [report](https://www.paralympic.org/news/remarkable-finish-1500m-rio-2016) on the finish.
 
@@ -1009,7 +1059,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/applications-data/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/applications-data/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1037,7 +1089,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/applications-data/`.
+```{.output}
+https://your-username.github.io/applications-data/
+```
 
 ###
 

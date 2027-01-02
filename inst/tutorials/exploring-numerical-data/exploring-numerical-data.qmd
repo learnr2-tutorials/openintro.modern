@@ -1,7 +1,9 @@
 ---
 title: "Exploring Numerical Data"
-subtitle: "Histograms, shape, center and spread, robust statistics, transformations, and maps."
-format: live-html
+description: "How to describe the shape, center, and spread of a numerical variable, and what to do when it is skewed."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -31,11 +33,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 5: Exploring numerical data](https://openintrostat.github.io/ims/explore-numerical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to describe a numerical variable's shape, center, and spread with histograms, box plots, the mean, the median, the standard deviation, and the interquartile range, and to tame a skewed variable with a transformation or a map. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 5: Exploring numerical data](https://openintrostat.github.io/ims/explore-numerical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to describe a numerical variable's shape, center, and spread with histograms, box plots, the mean, the median, the standard deviation, and the interquartile range, and to tame a skewed variable with a transformation or a map.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `exploring-numerical-data`. If you are not, create one and then connect to it.
+Create a repo named `exploring-numerical-data` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Exploring Numerical Data"` and your name as the author. In a bash Terminal, render it:
 
@@ -43,19 +45,19 @@ Create a new file, `analysis.qmd`, with the title `"Exploring Numerical Data"` a
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The right-click only works in the Explorer, not in the Source Control view. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named exploring-numerical-data. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Exploring Numerical Data\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named exploring-numerical-data for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Exploring Numerical Data\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The right-click only works in the Explorer, not in the Source Control view. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -64,18 +66,22 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
 
-This chapter focuses on exploring numerical data using summary statistics and visualizations. It uses two datasets: `loan50` and `county`.
+The chapter focuses on exploring numerical data using summary statistics and visualizations. It uses two datasets: `loan50` and `county`.
 
 ### Exercise 2
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, **[usdata](https://openintrostat.github.io/usdata/)**, and **[maps](https://cran.r-project.org/package=maps)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -90,11 +96,13 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(usdata)
 library(maps)
+R 4.6.2>
 ```
 
 ###
@@ -103,7 +111,7 @@ library(maps)
 
 ## Center, spread, and shape
 
-This section describes the numerical variables in `loan50`, a sample of 50 loans, by their center, spread, and shape.
+This section uses `loan50`, a sample of 50 loans. It describes the numerical variables by their center, spread, and shape.
 
 ### Exercise 1
 
@@ -175,7 +183,9 @@ A *dot plot* is a one-variable scatterplot. Most rates are between 6% and 12%, a
 
 Replace the code in that chunk so that it calculates the mean of `interest_rate`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: center-spread-and-shape-3
@@ -272,7 +282,9 @@ A *density plot* is a smoothed out histogram. Yours has one prominent peak, so i
 
 Replace the code in that chunk so that it calculates the variance and the standard deviation of `interest_rate`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: center-spread-and-shape-6
@@ -302,7 +314,9 @@ The *variance* is the average squared distance from the mean. The *standard devi
 
 Replace the code in that chunk so that it counts how many loans have an `interest_rate` within one standard deviation of the mean, and how many within two. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: center-spread-and-shape-7
@@ -368,7 +382,9 @@ A *box plot* summarizes a dataset using five statistics while also identifying u
 
 Replace the code in that chunk so that it calculates the median, the first quartile, the third quartile, and the interquartile range of `interest_rate`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: center-spread-and-shape-9
@@ -400,7 +416,9 @@ The *interquartile range* (IQR) is the length of the box in a box plot, here 5.7
 
 Replace the code in that chunk so that it changes the largest `interest_rate`, 26.3%, to 35%, and then calculates the median, IQR, mean, and standard deviation of the altered rates. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: center-spread-and-shape-10
@@ -494,7 +512,8 @@ loan50 |>
   geom_vline(xintercept = mean(loan50$interest_rate)) +
   geom_vline(xintercept = median(loan50$interest_rate), linetype = "dashed") +
   annotate("text", x = mean(loan50$interest_rate), y = 15, label = "mean", hjust = -0.2) +
-  annotate("text", x = median(loan50$interest_rate), y = 13, label = "median", hjust = 1.2) +
+  annotate("text", x = median(loan50$interest_rate), y = 13, label = "median", hjust = 1.2,
+           color = "white") +
   scale_x_continuous(labels = scales::label_percent(scale = 1)) +
   theme_minimal() +
   labs(title = "Interest Rates on 50 Lending Club Loans",
@@ -541,7 +560,9 @@ Commit `analysis.qmd` with the message below, and push.
 Describe loan interest rates
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: center-spread-and-shape-14
@@ -556,8 +577,10 @@ learnr2::question(
 ###
 
 ```{.output}
+exploring-numerical-data $ git log --oneline -3
 2f8e7a9 (HEAD -> main, origin/main) Describe loan interest rates
 9be04d2 Initial commit
+exploring-numerical-data $
 ```
 
 ###
@@ -572,7 +595,9 @@ When data are very strongly skewed, we sometimes transform them, so they are eas
 
 Start a new chunk that prints `county`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: transforming-and-mapping-data-1
@@ -600,7 +625,9 @@ Each of the 3,142 rows is one US county, described by 15 variables. The `county`
 
 Replace the code in that chunk so that it calculates the minimum, median, mean, and maximum of `pop2017`, for the counties where it is known. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: transforming-and-mapping-data-2
@@ -831,7 +858,9 @@ The relationship is evidently nonlinear. Income falls steeply at low poverty rat
 
 Replace the code in that chunk so that it lists the ten counties with the highest `poverty` rates, with their states. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: transforming-and-mapping-data-9
@@ -862,7 +891,9 @@ Todd County, South Dakota, has the highest poverty rate, 52%, and five of the te
 
 Start a new chunk that joins `county` to the county outlines from **maps**, matching on state and county name, stores the result as `county_map`, and prints it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: transforming-and-mapping-data-10
@@ -899,7 +930,9 @@ Each of the 87,949 rows is one corner of one county's outline, with that county'
 
 Start a new chunk that lists the distinct counties in `county_map`, by state and county name, that have no `poverty` rate. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: transforming-and-mapping-data-11
@@ -1026,7 +1059,9 @@ The gray counties are the 52 outlines with no poverty rate, most of them names t
 
 ## Summary
 
-This tutorial covered [Chapter 5: Exploring numerical data](https://openintrostat.github.io/ims/explore-numerical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to describe a numerical variable's shape, center, and spread with histograms, box plots, the mean, the median, the standard deviation, and the interquartile range, and to tame a skewed variable with a transformation or a map.
+This tutorial covered Chapter 5: Exploring numerical data from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to describe a numerical variable's shape, center, and spread with histograms, box plots, the mean, the median, the standard deviation, and the interquartile range, and to tame a skewed variable with a transformation or a map.
+
+###
 
 Fluently working with numerical variables is an important skill for data analysts. We presented scatterplots, dot plots, histograms, and box plots. Numerical variables can be summarized using the mean, median, quartiles, standard deviation, and variance.
 
@@ -1052,7 +1087,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/exploring-numerical-data/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/exploring-numerical-data/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1080,12 +1117,13 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/exploring-numerical-data/`.
+```{.output}
+https://your-username.github.io/exploring-numerical-data/
+```
 
 ###
 
 In practice, the variance and standard deviation are sometimes used as a means to an end, where the "end" is being able to accurately estimate the uncertainty associated with a sample statistic.
-
 
 ## Your Answers
 

@@ -1,7 +1,9 @@
 ---
 title: "Inference for Logistic Regression"
-subtitle: "Spam filters, p-values for logistic coefficients, checking predicted probabilities, and cross-validation."
-format: live-html
+description: "How to read the tests in a logistic regression and judge its predictions, using a model that looks for spam."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -37,11 +39,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 26: Inference for logistic regression](https://openintrostat.github.io/ims/inf-model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to read the standard errors, z statistics, and p-values of a logistic regression, to check a model by comparing its predicted probabilities with what actually happened, and to compare two models with cross-validation, using emails from one inbox, some of them spam. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 26: Inference for logistic regression](https://openintrostat.github.io/ims/inf-model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to read the standard errors, z statistics, and p-values of a logistic regression, to check a model by comparing its predicted probabilities with what actually happened, and to compare two models with cross-validation, using emails from one inbox, some of them spam.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `logistic-regression-inference`. If you are not, create one and then connect to it.
+Create a repo named `logistic-regression-inference` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Inference for Logistic Regression"` and your name as the author. In a bash Terminal, render it:
 
@@ -49,19 +51,19 @@ Create a new file, `analysis.qmd`, with the title `"Inference for Logistic Regre
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named logistic-regression-inference. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Inference for Logistic Regression\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named logistic-regression-inference for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Inference for Logistic Regression\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -70,7 +72,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -81,7 +85,9 @@ We wrap up the book by considering inferential methods applied to a logistic reg
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[broom](https://broom.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -96,10 +102,12 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(broom)
+R 4.6.2>
 ```
 
 ###
@@ -108,13 +116,15 @@ library(broom)
 
 ## Model output and diagnostics
 
-This section asks which of the variables describing each email are important for predicting spam, then checks whether the model's predicted probabilities match what actually happened.
+This section asks which of the variables describing each email are important for predicting spam. It then checks whether the model's predicted probabilities match what actually happened.
 
 ### Exercise 1
 
 Add a chunk that prints `email`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-1
@@ -142,7 +152,9 @@ Each of the 3,921 rows is one incoming email, described by 21 variables, from `s
 
 Replace the code in that chunk so that it counts the emails by `spam`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-2
@@ -171,7 +183,9 @@ Only 367 of the 3,921 emails, about 9%, are spam. It is imperative that the resp
 
 Replace the code in that chunk so that it shows the time of the earliest email, the time of the latest, and the number of emails. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-3
@@ -200,7 +214,9 @@ The emails, all from David Diez's Gmail account, run from January 1 to March 31,
 
 Replace the code in that chunk with a logistic regression of `spam` on `to_multiple`, `cc`, `dollar`, and `urgent_subj`, using `email`. Show its estimated coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-4
@@ -231,7 +247,9 @@ Rounded, these are the chapter's estimated equation: -2.05 - 1.91 × `to_multipl
 
 Change the code so that it shows the full coefficient table, not just the estimates. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-5
@@ -261,7 +279,9 @@ Each row tests whether its coefficient is zero, and with *multiple predictors*, 
 
 Change the code so that it keeps only the predictors, not the intercept, whose p-value is below 0.05. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-6
@@ -292,7 +312,9 @@ glm(spam ~ to_multiple + cc + dollar + urgent_subj,
 
 Add a column that divides each estimate by its standard error. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-7
@@ -324,7 +346,9 @@ The new column matches `statistic` exactly: the z statistic counts how many stan
 
 Replace the code in that chunk so that it counts the emails by both `urgent_subj` and `spam`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-8
@@ -353,7 +377,9 @@ Only 7 emails have "urgent" in the subject, 4 of them spam, so the largest coeff
 
 Replace the code in that chunk so that it saves the four-predictor model as `spam_fit`, then uses `spam_fit` to show each email's `spam` value next to its predicted probability of being spam. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-9
@@ -386,7 +412,9 @@ Seven of the first ten emails get the same prediction, 0.114. In a model of good
 
 Change the code so that it counts how many emails get each predicted probability, from most common to least. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-10
@@ -453,7 +481,9 @@ The predictions do not perfectly classify the emails, but the not spam emails ge
 
 Replace the code in that chunk so that it groups the emails into buckets by predicted probability, with breaks at 0.02, 0.05, 0.08, 0.10, and 0.12. For each bucket, show the number of emails, the average predicted probability, and the observed proportion that are spam, ordered from the lowest prediction to the highest. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-12
@@ -488,7 +518,9 @@ In the biggest bucket, 2,756 emails predicted at 11.3% spam turned out 11.2% spa
 
 Add the lower and upper ends of a 95% confidence interval for the observed proportion in each bucket, using its standard error. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-13
@@ -628,7 +660,9 @@ Commit `analysis.qmd` with the message below, and push.
 Model spam with four predictors
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: model-output-and-diagnostics-16
@@ -643,8 +677,10 @@ learnr2::question(
 ###
 
 ```{.output}
+logistic-regression-inference $ git log --oneline -3
 4a1c7e2 (HEAD -> main, origin/main) Model spam with four predictors
 9be04d2 Initial commit
+logistic-regression-inference $
 ```
 
 ###
@@ -659,7 +695,9 @@ The p-value is a probability measure under a setting of no relationship. It does
 
 Start a new chunk with a logistic regression of `spam` on `to_multiple` alone, using `email`. Show the full coefficient table. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-1
@@ -688,7 +726,9 @@ This is the chapter's smaller model, -2.12 - 1.81 × `to_multiple`, fit to all 3
 
 Replace the code in that chunk so that it creates `email_folds`: `email` with a `fold` column that assigns each email at random to one of four equal folds, splitting the spam evenly among them. Set the seed to 470 first. Then count the emails by `fold` and `spam`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-2
@@ -721,7 +761,9 @@ Using *k*-fold cross-validation, we can build *k* different models which are use
 
 Delete the lines that count, so that the chunk only creates `email_folds`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-3
@@ -736,9 +778,11 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 set.seed(470)
 email_folds <- email |>
   mutate(fold = sample(rep(1:4, length.out = n())), .by = spam)
+R 4.6.2>
 ```
 
 ###
@@ -749,7 +793,9 @@ Splitting the spam evenly keeps each fold close to the inbox's 9% spam, so no ho
 
 Start a new chunk with the smaller model, `spam` on `to_multiple`, fit only to the emails that are not in fold 1. Show its estimated coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-4
@@ -780,7 +826,9 @@ Without fold 1, the slope is -1.62 instead of -1.81, and the intercept stays at 
 
 Change the code so that it uses that model to predict the probability of spam for each email in fold 1, then counts the fold 1 emails by `to_multiple` and predicted probability. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-5
@@ -812,7 +860,9 @@ With one two-level predictor, the model can only give two answers: 10.7% for the
 
 Change the code so that it labels each fold 1 email as predicted spam when its predicted probability is above 10%, then counts the emails by `spam` and by that prediction. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-6
@@ -847,7 +897,9 @@ The model catches 91 of the 92 spam emails but correctly passes only 145 of the 
 
 Change the code so that it does this for all four folds: for each fold, fit the smaller model to the other three folds and predict the emails in that fold. Count the predicted emails by `fold`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-7
@@ -881,7 +933,9 @@ All 3,921 emails now have a prediction, each from a model that never saw that em
 
 Change the code so that it labels each email as predicted spam when its predicted probability is above 10%. For each fold, show the number of emails, the `accuracy`, the `notspamTP` (share of real emails predicted not spam), and the `spamTP` (share of spam predicted spam). Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-8
@@ -920,7 +974,9 @@ In every fold, `spamTP` is 0.93 or higher, but `notspamTP` is below 0.19 and ove
 
 Replace the code in that chunk so that it calculates, using `email_folds`, the accuracy of a "model" that predicts every email is not spam. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-9
@@ -949,7 +1005,9 @@ Calling everything real email is right 90.6% of the time, far better than the sm
 
 Replace the code in that chunk with the chapter's larger model: a logistic regression of `spam` on `to_multiple`, `attach`, `winner`, `format`, `re_subj`, `exclaim_mess`, and `number`, fit to all of `email`. Show the full coefficient table. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-10
@@ -980,7 +1038,9 @@ The estimates match the chapter's equation, and every p-value is below 0.05 exce
 
 Change the code so that it cross-validates the larger model on the four folds, with the same 10% cutoff, and shows the same per-fold summary as before: the number of emails, `accuracy`, `notspamTP`, and `spamTP`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-11
@@ -1022,7 +1082,9 @@ The larger model captures more nuance in the emails, so `notspamTP` rises to bet
 
 Change the code so that one table holds the per-fold summary for both models, with a column saying which model each row comes from. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: cross-validation-for-prediction-error-12
@@ -1205,9 +1267,11 @@ The 10% cutoff sets this trade-off. A higher cutoff would let more real email th
 
 ## Summary
 
-This tutorial covered [Chapter 26: Inference for logistic regression](https://openintrostat.github.io/ims/inf-model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to read the standard errors, z statistics, and p-values of a logistic regression, to check a model by comparing its predicted probabilities with what actually happened, and to compare two models with cross-validation, using emails from one inbox, some of them spam.
+This tutorial covered Chapter 26: Inference for logistic regression from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to read the standard errors, z statistics, and p-values of a logistic regression, to check a model by comparing its predicted probabilities with what actually happened, and to compare two models with cross-validation, using emails from one inbox, some of them spam.
 
-Throughout the text, we have presented a modern view to introduction to statistics. Earlier, we presented graphical techniques which communicated relationships across multiple variables. We also used modeling to formalize the relationships. In this tutorial we considered inferential claims on models which include many variables used to predict the probability of the outcome being a success. We continue to emphasize the importance of experimental design in making conclusions about research claims. In particular, recall that variability can come from different sources (e.g., random sampling vs. random allocation).
+###
+
+In this tutorial we considered inferential claims on models which include many variables used to predict the probability of the outcome being a success. We continue to emphasize the importance of experimental design in making conclusions about research claims. In particular, recall that variability can come from different sources (e.g., random sampling vs. random allocation).
 
 As you might guess, this text has only scratched the surface of the world of statistical analyses that can be applied to different datasets. In particular, to do justice to the topic, the linear models and generalized linear models we have introduced can each be covered with their own course or book. Hierarchical models, alternative methods for fitting parameters (e.g., Ridge Regression or LASSO), and advanced computational methods applied to multivariable models (e.g., permuting the response variable? one explanatory variable? all the explanatory variables?) are all beyond the scope of this book. However, your successful understanding of the ideas we have covered has set you up perfectly to move on to a higher level of statistical modeling and inference. Enjoy!
 
@@ -1233,7 +1297,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/logistic-regression-inference/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/logistic-regression-inference/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1261,7 +1327,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/logistic-regression-inference/`.
+```{.output}
+https://your-username.github.io/logistic-regression-inference/
+```
 
 ###
 

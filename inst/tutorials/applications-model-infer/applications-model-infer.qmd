@@ -1,7 +1,9 @@
 ---
 title: "Applications: Model and Infer"
-subtitle: "A Mario Kart case study: regression output, a permutation test, bootstrap intervals, and cross-validation."
-format: live-html
+description: "A case study of Mario Kart auction prices, using regression, a permutation test, bootstrap intervals, and cross-validation."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -38,11 +40,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 27: Applications: Model and infer](https://openintrostat.github.io/ims/inf-model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to fit and read one-predictor and multiple regression models of eBay auction prices for *Mario Kart*, to test and estimate a slope by permutation and by the bootstrap, and to compare two models with cross-validation. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 27: Applications: Model and infer](https://openintrostat.github.io/ims/inf-model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to fit and read one-predictor and multiple regression models of eBay auction prices for *Mario Kart*, to test and estimate a slope by permutation and by the bootstrap, and to compare two models with cross-validation.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `applications-model-infer`. If you are not, create one and then connect to it.
+Create a repo named `applications-model-infer` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Applications: Model and Infer"` and your name as the author. In a bash Terminal, render it:
 
@@ -50,19 +52,19 @@ Create a new file, `analysis.qmd`, with the title `"Applications: Model and Infe
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named applications-model-infer. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Applications: Model and Infer\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named applications-model-infer for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Applications: Model and Infer\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -71,7 +73,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -82,7 +86,9 @@ In this case study, we consider Ebay auctions of a video game called *Mario Kart
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, **[infer](https://infer.tidymodels.org/)**, and **[broom](https://broom.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -97,26 +103,30 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(infer)
 library(broom)
+R 4.6.2>
 ```
 
 ###
 
-**openintro** holds `mariokart`, the auctions you met in the Linear Regression with a Single Predictor tutorial. The outcome variable of interest is the total price of an auction, which is the highest bid plus the shipping cost.
+**openintro** holds `mariokart`, with one row for each auction. The outcome variable of interest is the total price of an auction, which is the highest bid plus the shipping cost.
 
 ## Mathematical approach to linear models
 
-This section fits a regression of auction price on the game's condition alone, then one that adds three more predictors.
+This section fits a regression of auction price on the game's condition alone. It then fits one that adds three more predictors.
 
 ### Exercise 1
 
 Add a chunk that prints `mariokart`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-approach-to-linear-models-1
@@ -144,13 +154,15 @@ The tibble has 143 rows, one per auction, and 12 variables. The chapter, though,
 
 Replace the code in that chunk so that it shows the `total_pr` and `title` of every auction with a total price of \$100 or more. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-approach-to-linear-models-2
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it shows the total_pr and title of every auction with a total price of \\$100 or more. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it shows the total_pr and title of every auction with a total price of $100 or more. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -174,13 +186,15 @@ These are two bundles, not single games: a Wii console with Guitar Hero 5, and t
 
 Replace the code in that chunk so that it creates and prints `mario`: the auctions under \$100, with five variables, `price`, `duration`, `wheels`, and the 0/1 indicators `cond_new` for a new game and `stock_photo` for a stock photo. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-approach-to-linear-models-3
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it creates and prints mario: the auctions under \\$100, with five variables, price, duration, wheels, and the 0/1 indicators cond_new for a new game and stock_photo for a stock photo. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it creates and prints mario: the auctions under $100, with five variables, price, duration, wheels, and the 0/1 indicators cond_new for a new game and stock_photo for a stock photo. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -211,7 +225,9 @@ The rest of this tutorial uses this object. If your numbers differ from ours, re
 
 Start a new chunk with a linear regression of `price` on `cond_new`, using `mario`. Show the full table of coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-approach-to-linear-models-4
@@ -240,7 +256,9 @@ The 10.90 model coefficient predicts a price of an extra \$10.90 for those games
 
 Replace the code in that chunk so that it calculates the number of auctions and the average `price` for used games and for new games. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-approach-to-linear-models-5
@@ -269,7 +287,9 @@ The used games averaged \$42.87, the model's intercept, and the new ones \$53.77
 
 Replace the code in that chunk with a linear regression of `price` on `cond_new`, `stock_photo`, `duration`, and `wheels`. Show the full table of coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-approach-to-linear-models-6
@@ -298,7 +318,9 @@ The `wheels` coefficient, 7.29, is the average difference in auction price for e
 
 Replace the code in that chunk so that, for the same model, it shows the `price`, the fitted value, and the residual of the first four auctions. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-approach-to-linear-models-7
@@ -329,7 +351,9 @@ The first auction sold for \$51.55 against a fitted \$49.63, a residual of 1.92.
 
 Replace the code in that chunk so that it calculates the number of auctions and the average number of `wheels` for used games and for new games. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-approach-to-linear-models-8
@@ -358,7 +382,9 @@ New games came with 1.58 wheels on average, used ones with 0.84. New games sold 
 
 Replace the code in that chunk with a table that shows the estimate and standard error of the `cond_new` coefficient from both models: the one with `cond_new` alone and the one with all four predictors. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-approach-to-linear-models-9
@@ -524,7 +550,9 @@ Commit `analysis.qmd` with the message below, and push.
 Model Mario Kart prices
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-approach-to-linear-models-13
@@ -539,8 +567,10 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-model-infer $ git log --oneline -3
 4e8a1c7 (HEAD -> main, origin/main) Model Mario Kart prices
 9be04d2 Initial commit
+applications-model-infer $
 ```
 
 ###
@@ -549,13 +579,15 @@ Sometimes there are underlying structures or relationships between predictor var
 
 ## Computational approach and cross-validation
 
-This section tests and estimates the `cond_new` slope by permutation and by the bootstrap, then compares the one- and four-predictor models by cross-validation.
+This section tests and estimates the `cond_new` slope by permutation and by the bootstrap. It then compares the one- and four-predictor models by cross-validation.
 
 ### Exercise 1
 
 Start a new chunk that uses **infer** to calculate the slope of `price` on `cond_new` in `mario`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: computational-approach-and-cross-validation-1
@@ -585,7 +617,9 @@ The same 10.9 as the regression table, because **infer** fits the same least squ
 
 Replace the code in that chunk so that it creates `null_slopes`: the slopes of `price` on `cond_new` in 1,000 datasets permuted under the null hypothesis of no relationship. Set a seed first. Use **infer**. Print `null_slopes`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: computational-approach-and-cross-validation-2
@@ -620,7 +654,9 @@ We use the chapter's seed, 47, and a different seed gives slightly different slo
 
 Replace the print with a summary of `null_slopes`: the smallest slope, the largest slope, and the number of slopes at least as far from zero as the observed 10.9. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: computational-approach-and-cross-validation-3
@@ -699,7 +735,9 @@ The red line sits far to the right of every permuted slope, as in the chapter's 
 
 Replace the code in that chunk so that it uses **infer** to draw 1,000 bootstrap samples from `mario` and calculates the slope of `price` on `cond_new` for each. Set a seed first. Store the result as `boot_slopes` and print it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: computational-approach-and-cross-validation-5
@@ -733,7 +771,9 @@ A bootstrap sample draws 141 auctions with replacement from the 141 we have, so 
 
 Replace the print with a summary of `boot_slopes`: the mean, the smallest and largest slopes, and the standard deviation of the slopes. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: computational-approach-and-cross-validation-6
@@ -771,7 +811,9 @@ The standard deviation of the bootstrap slopes, 1.22 for us, estimates the stand
 
 Replace the summary so that it uses **infer** to calculate a 90% standard error confidence interval for the slope from `boot_slopes`, centered on the observed slope of 10.9. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: computational-approach-and-cross-validation-7
@@ -806,7 +848,9 @@ We are 90% confident that, on average, a new game sells for \$8.89 to \$12.90 mo
 
 Replace the interval with a 90% bootstrap percentile confidence interval for the slope from `boot_slopes`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: computational-approach-and-cross-validation-8
@@ -907,7 +951,9 @@ The bootstrap slopes are centered on 10.9, while the permuted slopes were center
 
 Replace the code in that chunk so that it creates `mario_folds`: `mario` with a `fold` variable that randomly assigns each auction to one of three equal folds. Set a seed first. Count the auctions in each fold. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: computational-approach-and-cross-validation-11
@@ -940,7 +986,9 @@ Each fold holds 47 of the 141 auctions. We applied 3-fold cross-validation, so 1
 
 Add code that calculates the cross-validation sum of squared errors (CV SSE) for the regression of `price` on `cond_new`: fit it on two folds, predict the held-out fold, and sum all 141 squared residuals. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: computational-approach-and-cross-validation-12
@@ -975,7 +1023,9 @@ Our CV SSE for the one-predictor model is 7,923. Each prediction comes from a mo
 
 Change the code so that it does the same for the four-predictor model too, storing every held-out prediction and residual from both models, labeled by model, as `mario_cv`. Show the CV SSE of each model. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: computational-approach-and-cross-validation-13
@@ -1155,9 +1205,11 @@ Each time 1/3 of the data is removed, the resulting model will produce slightly 
 
 ## Summary
 
-This tutorial covered [Chapter 27: Applications: Model and infer](https://openintrostat.github.io/ims/inf-model-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to fit and read one-predictor and multiple regression models of eBay auction prices for *Mario Kart*, to test and estimate a slope by permutation and by the bootstrap, and to compare two models with cross-validation.
+This tutorial covered Chapter 27: Applications: Model and infer from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to fit and read one-predictor and multiple regression models of eBay auction prices for *Mario Kart*, to test and estimate a slope by permutation and by the bootstrap, and to compare two models with cross-validation.
 
-To keep going, reread [Chapter 8: Linear regression with multiple predictors](https://openintrostat.github.io/ims/model-mlr.html) and [Chapter 25: Inference for regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html), where cross-validation first appears. For one more case study, try the chapter's own R lab, [Multiple linear regression: Grading the professor](https://www.openintro.org/go?id=ims-r-lab-model-infer).
+###
+
+To keep going, read [Chapter 8: Linear regression with multiple predictors](https://openintrostat.github.io/ims/model-mlr.html) and [Chapter 25: Inference for regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html), where cross-validation first appears. For one more case study, try the chapter's own R lab, [Multiple linear regression: Grading the professor](https://www.openintro.org/go?id=ims-r-lab-model-infer).
 
 Many sentences in this tutorial come from the chapter, used under the book's [CC BY-SA 3.0 license](https://creativecommons.org/licenses/by-sa/3.0/).
 
@@ -1179,7 +1231,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/applications-model-infer/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/applications-model-infer/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1207,7 +1261,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/applications-model-infer/`.
+```{.output}
+https://your-username.github.io/applications-model-infer/
+```
 
 ###
 

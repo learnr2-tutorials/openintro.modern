@@ -1,7 +1,9 @@
 ---
 title: "Hello Data"
-subtitle: "Cases, variables, associations, and the experiment that showed stents cause strokes."
-format: live-html
+description: "An introduction to cases, variables, and associations, using the experiment that showed that stents cause strokes."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -30,11 +32,17 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 1: Hello data](https://openintrostat.github.io/ims/data-hello.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the vocabulary of data (cases, variables, and their types), how to spot an association between two variables, and why a randomized experiment can show cause and effect when an observational study cannot. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 1: Hello data](https://openintrostat.github.io/ims/data-hello.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the vocabulary of data (cases, variables, and their types), how to spot an association between two variables, and why a randomized experiment can show cause and effect when an observational study cannot.
+
+You probably started the tutorial from a [GitHub Codespace](https://github.com/features/codespaces), as set up [here](https://ppbds.github.io/techne.book/getting-started.html). Open the tutorial in Chrome or Edge, because some exercises ask you to record a spoken answer.
+
+###
+
+You do not have to use our Codespace. You can also do these tutorials in a Codespace of your own, or on your own computer. Ours is just easier, because the tools are already installed: R, Quarto, the R packages, and VS Code extensions such as Live Server and R Tutorials. Anywhere else, you need to install those tools, or similar ones, yourself.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `hello-data`. If you are not, create one and then connect to it.
+Create a repo named `hello-data` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Hello Data"` and your name as the author. In a bash Terminal, render it:
 
@@ -42,19 +50,17 @@ Create a new file, `analysis.qmd`, with the title `"Hello Data"` and your name a
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The right-click only works in the Explorer, not in the Source Control view.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+In the bash Terminal, run `ls`.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
-
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR. (This means "copy and paste the command and its response into the answer box below.")
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named hello-data. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Hello Data\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named hello-data for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Hello Data\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The right-click only works in the Explorer, not in the Source Control view. In the bash Terminal, run ls. CP/CR. (This means \"copy and paste the command and its response into the answer box below.\")",
   type = "reflection",
   show_text = FALSE
 )
@@ -63,21 +69,61 @@ learnr2::question(
 ###
 
 ```{.output}
-analysis_files
+hello-data $ ls
+analysis.html  analysis.qmd  analysis_files
+hello-data $
 ```
 
 ###
 
-Statistics is the study of how best to collect, analyze, and draw conclusions from data. This chapter is about the first step: what data looks like and how it is collected.
+Once you submit an answer, it is locked: you cannot change it. Your answers are saved in your browser, so they survive a reload of this page, as long as you come back in the same browser.
+
+###
+
+The Live Server page refreshes on every render. We have you run `quarto render` yourself so that you can see what the AI does behind the scenes. Very quickly, you will stop running this command and just tell the AI to render. Going forward, we will just say "Render." Either way, look at the refreshed Live Server tab afterwards.
 
 ### Exercise 2
 
-Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[usdata](https://openintrostat.github.io/usdata/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+Two kinds of terminal appear in these tutorials. The bash Terminal runs commands such as `ls` and `git`. The R Terminal runs R code. To open an R Terminal, press the down arrow next to the plus button on the right side of the Panel and select "R Terminal."
+
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
+#| echo: false
+learnr2::question(
+  "Create a .gitignore with analysis_files followed by a blank line. Commit and push. Two kinds of terminal appear in these tutorials. The bash Terminal runs commands such as ls and git. The R Terminal runs R code. To open an R Terminal, press the down arrow next to the plus button on the right side of the Panel and select \"R Terminal.\" In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
+  type = "reflection",
+  show_text = FALSE
+)
+```
+
+###
+
+```{.output}
+R 4.6.2> show_file(".gitignore")
+analysis_files
+R 4.6.2>
+```
+
+###
+
+Statistics is the study of how best to collect, analyze, and draw conclusions from data. The first step is to understand what data looks like and how it is collected.
+
+### Exercise 3
+
+Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[usdata](https://openintrostat.github.io/usdata/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
+
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
+
+```{r}
+#| label: introduction-3
 #| echo: false
 learnr2::question(
   "Add a chunk to analysis.qmd that loads the tidyverse, openintro, and usdata, with #| message: false so the startup messages stay out of the rendered page. Add execute: echo: false to the YAML header. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
@@ -89,15 +135,25 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(usdata)
+R 4.6.2>
 ```
 
 ###
 
-**openintro** holds 246 datasets, including nearly every one in the book. `stent30` and `stent365` come from the stent experiment that opens this chapter.
+**openintro** holds more than 200 datasets, including nearly every one in the book. `stent30` and `stent365` come from the stent experiment that opens the chapter.
+
+###
+
+Some lines in a file are too long for your screen. This is how the top of one file looks in VS Code:
+
+![](images/wrapped-line.png){width=90% fig-alt="The top of a Quarto document in the Editor. Line 9 is too long for one row, so it fills two, with the number 9 beside the first row only."}
+
+Look at the line numbers. Line 9 fills two rows on the screen, but it is still one line. VS Code **wraps** long lines so that you can read them without scrolling, and these tutorials do the same with code. A long line that you copy and paste is still one line.
 
 ## Case study: using stents to prevent strokes
 
@@ -107,7 +163,9 @@ Stents are small mesh tubes placed inside narrow or weak arteries. Researchers e
 
 Add a chunk that prints `stent365`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-using-stents-to-prevent-strokes-1
@@ -170,7 +228,9 @@ The help page is wrong: results were measured 30 and 365 days after each patient
 
 Replace the code in that chunk so that it counts the number of patients in each `group`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-using-stents-to-prevent-strokes-3
@@ -199,7 +259,9 @@ Researchers randomly assigned 224 patients to the treatment group, who received 
 
 Replace the code in that chunk so that it counts the patients with each `outcome`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-using-stents-to-prevent-strokes-4
@@ -228,7 +290,9 @@ A question on the impact of stents is better addressed by a statistical data ana
 
 Replace the code in that chunk so that it counts patients by both `group` and `outcome`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-using-stents-to-prevent-strokes-5
@@ -257,7 +321,9 @@ stent365 |>
 
 Replace the code in that chunk so that it calculates, for each `group`, the proportion of patients who had a stroke. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-using-stents-to-prevent-strokes-6
@@ -287,7 +353,9 @@ A *summary statistic* is a single number summarizing data from a sample. The pro
 
 Replace the code in that chunk so that it puts the two proportions side by side, with one column for each `group`, and adds a column for the difference, treatment minus control. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-using-stents-to-prevent-strokes-7
@@ -319,7 +387,9 @@ An additional 8% of patients in the treatment group had a stroke, a surprising r
 
 The study also recorded outcomes 30 days after enrollment, in `stent30`. Replace the code in that chunk so that it counts the patients in `stent30` by both `group` and `outcome`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-using-stents-to-prevent-strokes-8
@@ -348,7 +418,9 @@ Researchers studied the effect of stents at two time points: 30 days after enrol
 
 Replace the code in that chunk so that it stacks `stent30` and `stent365` into one tibble named `stent`, with a `time` column for the time point, and calculates the proportion of patients who had a stroke for each `time` and `group`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-using-stents-to-prevent-strokes-9
@@ -384,11 +456,13 @@ Replace the summary in that chunk with a bar chart of the proportion of patients
 
 Take a screenshot of the plot in your rendered page and paste it below.
 
+To take a screenshot, press `Cmd + Ctrl + Shift + 4` on a Mac, `Win + Shift + S` on Windows, or `Ctrl + Shift + Show windows` on a Chromebook (the Show windows key has a rectangle and two lines on it). Then select the part of the screen you want. This copies the picture to your clipboard. On a Chromebook, click **Copy to clipboard** in the notification that appears. Click in the answer box and press `Cmd + V` (Mac) or `Ctrl + V` (Windows, Chromebook) to paste it.
+
 ```{r}
 #| label: case-study-using-stents-to-prevent-strokes-10
 #| echo: false
 learnr2::question(
-  "Replace the summary in that chunk with a bar chart of the proportion of patients who had a stroke, by group, with one panel for each time. Render. Take a screenshot of the plot in your rendered page and paste it below.",
+  "Replace the summary in that chunk with a bar chart of the proportion of patients who had a stroke, by group, with one panel for each time. Render. Take a screenshot of the plot in your rendered page and paste it below. To take a screenshot, press Cmd + Ctrl + Shift + 4 on a Mac, Win + Shift + S on Windows, or Ctrl + Shift + Show windows on a Chromebook (the Show windows key has a rectangle and two lines on it). Then select the part of the screen you want. This copies the picture to your clipboard. On a Chromebook, click Copy to clipboard in the notification that appears. Click in the answer box and press Cmd + V (Mac) or Ctrl + V (Windows, Chromebook) to paste it.",
   type = "reflection",
   allow_image = TRUE,
   allow_text = FALSE,
@@ -453,7 +527,7 @@ stent |>
        subtitle = "Patients who received a stent had more strokes, not fewer",
        x = "Group",
        y = "Patients Who Had a Stroke",
-       caption = "451 patients; Chimowitz et al. (2011)")
+       caption = "451 patients. Chimowitz et al. (2011)")
 ```
 
 ###
@@ -464,11 +538,13 @@ Do not generalize the results of this study to all patients and all stents. The 
 
 Describe what this graphic shows.
 
+Some questions, like this one, ask you to speak instead of type. Click **Record**, say your answer, and click **Stop**. Then listen to it, click **Record again** if you want another try, and submit it. The first time, your browser asks for permission to use the microphone, so click to allow it.
+
 ```{r}
 #| label: case-study-using-stents-to-prevent-strokes-12
 #| echo: false
 learnr2::question(
-  "Describe what this graphic shows.",
+  "Describe what this graphic shows. Some questions, like this one, ask you to speak instead of type. Click Record, say your answer, and click Stop. Then listen to it, click Record again if you want another try, and submit it. The first time, your browser asks for permission to use the microphone, so click to allow it.",
   type = "reflection",
   allow_audio = TRUE,
   allow_text = FALSE,
@@ -493,7 +569,9 @@ Commit `analysis.qmd` with the message below, and push.
 Analyze the stent experiment
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: case-study-using-stents-to-prevent-strokes-13
@@ -508,8 +586,10 @@ learnr2::question(
 ###
 
 ```{.output}
+hello-data $ git log --oneline -3
 3f2c1a7 (HEAD -> main, origin/main) Analyze the stent experiment
 9be04d2 Initial commit
+hello-data $
 ```
 
 ###
@@ -524,7 +604,9 @@ Effective presentation and description of data is a first step in most analyses.
 
 Start a new chunk that prints `loan50`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: data-basics-1
@@ -552,7 +634,9 @@ Each row in the table represents a single loan, made through Lending Club, a pee
 
 Replace the code in that chunk so that it prints the names of all 18 variables. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: data-basics-2
@@ -580,7 +664,9 @@ The formal name for a row is a *case*, *observation*, or *unit of observation*, 
 
 Replace the code in that chunk so that it keeps only `loan_amount`, `interest_rate`, `term`, `grade`, `state`, `total_income`, and `homeownership`, and shows the type and first few values of each. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: data-basics-3
@@ -610,7 +696,9 @@ The first loan is for \$22,000 at 10.90% interest. A data frame where each row i
 
 Replace the code in that chunk so that it calculates the mean and the median of `interest_rate`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: data-basics-4
@@ -640,7 +728,9 @@ A variable is *numerical* when it is sensible to add, subtract, or take averages
 
 Replace the code in that chunk so that it counts the loans from each `state`, from most to fewest. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: data-basics-5
@@ -694,7 +784,9 @@ A variable's type decides how to summarize it. A numerical variable gets a mean 
 
 `grade` takes the values A through G and represents the quality of the loan and its likelihood of being repaid. Replace the code in that chunk so that it prints the levels of `grade`: every value it is allowed to take, not just the ones that appear. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: data-basics-7
@@ -722,7 +814,9 @@ levels(loan50$grade)
 
 Replace the code in that chunk so that it counts the loans with each `term`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: data-basics-8
@@ -753,7 +847,9 @@ loan50 |>
 
 Start a new chunk that prints `county`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: data-basics-9
@@ -781,7 +877,9 @@ Each of the 3,142 rows is a county, described by 15 variables covering populatio
 
 Replace the code in that chunk so that it counts the missing values in each column of `county`, with one row per column. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: data-basics-10
@@ -811,7 +909,9 @@ No column is missing more than three values except `smoking_ban`, which is missi
 
 Replace the code in that chunk so that it keeps `name`, `state`, `homeownership`, `multi_unit`, `pop_change`, and `median_hh_income`, drops every county with a missing value in any of them, and stores the result as `county_clean`. Print `county_clean`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: data-basics-11
@@ -882,7 +982,9 @@ Counties with more multi-unit housing tend to have lower homeownership, a *negat
 
 One county sits alone at 0% homeownership. Start a new chunk that shows the three counties in `county_clean` with the lowest homeownership rates, along with their `state`, `homeownership`, and `multi_unit`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: data-basics-13
@@ -1009,11 +1111,13 @@ The county data is an *observational study*: researchers merely observe the data
 
 ## Summary
 
-This tutorial covered [Chapter 1: Hello data](https://openintrostat.github.io/ims/data-hello.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned the vocabulary of data (cases, variables, and their types), how to spot an association between two variables, and why a randomized experiment can show cause and effect when an observational study cannot.
+This tutorial covered Chapter 1: Hello data from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned the vocabulary of data (cases, variables, and their types), how to spot an association between two variables, and why a randomized experiment can show cause and effect when an observational study cannot.
+
+###
 
 This tutorial introduced you to the world of data. Data can be organized in many ways but tidy data, where each row represents an observation and each column represents a variable, lends itself most easily to statistical analysis.
 
-For more on organizing data, read Hadley Wickham's "[Tidy Data](https://doi.org/10.18637/jss.v059.i10)." For the stent study itself, read the original [article](https://doi.org/10.1056/NEJMoa1105335) in the *New England Journal of Medicine*.
+For more on organizing data, read Hadley Wickham's "Tidy Data." For the stent study itself, read the original [article](https://doi.org/10.1056/NEJMoa1105335) in the *New England Journal of Medicine*.
 
 Many sentences in this tutorial, and its figure, come from the chapter, used under the book's [CC BY-SA 3.0 license](https://creativecommons.org/licenses/by-sa/3.0/).
 
@@ -1035,7 +1139,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/hello-data/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/hello-data/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1063,7 +1169,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/hello-data/`.
+```{.output}
+https://your-username.github.io/hello-data/
+```
 
 ###
 
@@ -1091,3 +1199,7 @@ learnr2::question(
 #| echo: false
 learnr2::download_answers_button(filename_prefix = "hello-data")
 ```
+
+The file is saved on your own computer, usually in the `Downloads` folder. It is not sent to anyone, so send it to your instructor yourself.
+
+Closing the browser tab does not stop your Codespace. When you finish working, go to your [Codespaces page](https://github.com/codespaces), click the `...` button next to the Codespace, and select **Stop codespace**. After you have downloaded your answers from this tutorial, you can select **Delete** instead, which removes the Codespace and every file in it for good.

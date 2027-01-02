@@ -1,7 +1,9 @@
 ---
 title: "Linear Regression with Multiple Predictors"
-subtitle: "Indicator and categorical predictors, many predictors at once, adjusted R-squared, and stepwise model selection."
-format: live-html
+description: "How to fit and read a regression with many predictors, and how to choose which predictors to keep."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -30,11 +32,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 8: Linear regression with multiple predictors](https://openintrostat.github.io/ims/model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn how a regression model uses indicator and categorical predictors, how to fit and read a model with many predictors at once, and how to choose among models with adjusted R-squared, using backward elimination and forward selection. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 8: Linear regression with multiple predictors](https://openintrostat.github.io/ims/model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn how a regression model uses indicator and categorical predictors, how to fit and read a model with many predictors at once, and how to choose among models with adjusted R-squared, using backward elimination and forward selection.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `linear-regression-multiple`. If you are not, create one and then connect to it.
+Create a repo named `linear-regression-multiple` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Linear Regression with Multiple Predictors"` and your name as the author. In a bash Terminal, render it:
 
@@ -42,19 +44,19 @@ Create a new file, `analysis.qmd`, with the title `"Linear Regression with Multi
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named linear-regression-multiple. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Linear Regression with Multiple Predictors\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named linear-regression-multiple for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Linear Regression with Multiple Predictors\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -63,7 +65,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -74,7 +78,9 @@ Multiple regression extends single predictor variable regression to the case tha
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[broom](https://broom.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -89,15 +95,17 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(broom)
+R 4.6.2>
 ```
 
 ###
 
-The `loans_full_schema` data can be found in the **openintro** R package. You met it in the Exploring Categorical Data tutorial.
+The `loans_full_schema` data can be found in the **openintro** R package. Each of its 10,000 rows is one loan made through Lending Club, a peer-to-peer lending company.
 
 ## Categorical and many predictors
 
@@ -107,7 +115,9 @@ The outcome variable we would like to better understand is the interest rate ass
 
 Add a chunk that prints `loans_full_schema`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: categorical-and-many-predictors-1
@@ -135,7 +145,9 @@ The data has 10,000 loans and 55 variables, far more than the chapter needs. The
 
 Replace the code in that chunk so that it counts the loans at each level of `verified_income`, including any level that has no loans. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: categorical-and-many-predictors-2
@@ -164,7 +176,9 @@ The factor has a fourth level, an empty string, that no loan uses. The chapter d
 
 Start a new chunk that creates `loans` from `loans_full_schema`, keeping only `interest_rate`, `verified_income`, `debt_to_income`, `term`, `issue_month`, and `inquiries_last_12m`, renamed to `credit_checks`. Print `loans`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: categorical-and-many-predictors-3
@@ -197,7 +211,9 @@ Every loan is either 36 or 60 months long. `issue_month` is the month and year t
 
 Add a new variable to `loans`, `credit_util`: the total credit utilized divided by the total credit limit. Keep it, placed after `debt_to_income`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: categorical-and-many-predictors-4
@@ -225,13 +241,15 @@ loans
 
 ###
 
-`credit_util` is the fraction of all the credit available to a borrower that she is using. A value of 0.548 means the first borrower is using about 55% of her available credit.
+`credit_util` is the fraction of all the credit available to a borrower that the borrower is using. A value of 0.548 means the first borrower is using about 55% of it.
 
 ### Exercise 5
 
 Add two more changes to `loans`. Create `bankruptcy`, a factor that is 1 if `public_record_bankrupt` is at least 1 and 0 otherwise, placed after `credit_util`. Drop the unused level of `verified_income`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: categorical-and-many-predictors-5
@@ -267,7 +285,9 @@ This is the chapter's `loans`, the data for every model in this tutorial. If you
 
 Replace the line that prints `loans` with a summary of every variable in `loans`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: categorical-and-many-predictors-6
@@ -303,7 +323,9 @@ summary(loans)
 
 Start a new chunk that fits a linear model of `interest_rate` with `bankruptcy` as the only predictor, and shows its estimated coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: categorical-and-many-predictors-7
@@ -334,7 +356,9 @@ Using an indicator variable in place of a category name allows for these variabl
 
 Replace the predictor in that model with `verified_income`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: categorical-and-many-predictors-8
@@ -365,7 +389,9 @@ Three levels, but only two coefficients: Not Verified is missing. The missing le
 
 Replace the code in that chunk so that it calculates the mean `interest_rate` for each level of `verified_income`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: categorical-and-many-predictors-9
@@ -394,7 +420,9 @@ Each mean is the intercept, 11.10%, plus that level's coefficient, so Verified a
 
 Replace the code in that chunk so that it fits a linear model of `interest_rate` using every other variable in `loans` as a predictor, and shows its estimated coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: categorical-and-many-predictors-10
@@ -425,7 +453,9 @@ Seven predictors produce nine slopes, because a categorical predictor with $p$ d
 
 Replace the code in that chunk with a linear model of `interest_rate` using only `credit_util` and `verified_income` as predictors, showing its estimated coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: categorical-and-many-predictors-11
@@ -564,7 +594,9 @@ Commit `analysis.qmd` with the message below, and push.
 Fit models with categorical and many predictors
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: categorical-and-many-predictors-15
@@ -579,8 +611,10 @@ learnr2::question(
 ###
 
 ```{.output}
+linear-regression-multiple $ git log --oneline -3
 3f8a1c2 (HEAD -> main, origin/main) Fit models with categorical and many predictors
 9be04d2 Initial commit
+linear-regression-multiple $
 ```
 
 ###
@@ -595,7 +629,9 @@ One challenge to working with multiple variables is that it is sometimes difficu
 
 Start a new chunk that fits the full model of `interest_rate` on every other variable in `loans` and shows its R-squared and adjusted R-squared, to four decimal places. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: adjusted-r-squared-and-model-selection-1
@@ -626,7 +662,9 @@ The full model explains about 26% of the variability in interest rates, and the 
 
 Replace the code in that chunk so that it calculates both numbers by hand, from the variances of the full model's residuals and of `interest_rate` for the loans it used. Count the full model's 9 slopes as its predictors. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: adjusted-r-squared-and-model-selection-2
@@ -661,7 +699,9 @@ The adjusted version multiplies the variance ratio by $(n - 1) / (n - k - 1)$. B
 
 Replace the code in that chunk so that it adds a column of pure random noise to `loans`, fits the full model with that noise as one more predictor, and shows R-squared and adjusted R-squared to five decimal places. Set the random seed to 8 first. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: adjusted-r-squared-and-model-selection-3
@@ -695,7 +735,9 @@ Noise nudged R-squared up, to 0.26040, while adjusted R-squared fell, to 0.25966
 
 Replace the code in that chunk so that it fits a model of `interest_rate` with `term` as its only predictor, and shows R-squared and adjusted R-squared to five decimal places. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: adjusted-r-squared-and-model-selection-4
@@ -751,7 +793,9 @@ Adjusted $R^2$ can fall below zero for a model whose predictors explain almost n
 
 Replace the code in that chunk so that, for each of the seven predictors in turn, it fits the full model without that one predictor and records its adjusted R-squared. Show the results in a table sorted from highest to lowest, with adjusted R-squared to four decimal places. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: adjusted-r-squared-and-model-selection-6
@@ -787,7 +831,9 @@ This is the first step of *backward elimination*, which starts with the full mod
 
 Replace the code in that chunk so that it repeats the step with `issue_month` already removed: for each of the six remaining predictors, drop it as well and record the adjusted R-squared. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: adjusted-r-squared-and-model-selection-7
@@ -823,7 +869,9 @@ No row beats the new baseline of 0.2598, so backward elimination stops. Predicto
 
 Replace the code in that chunk with the model that backward elimination chose, every predictor except `issue_month`, showing its estimated coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: adjusted-r-squared-and-model-selection-8
@@ -854,7 +902,9 @@ The remaining estimates barely moved from the full model's, because `issue_month
 
 Replace the code in that chunk so that it starts from the other end: for each of the seven predictors, fit a model with that predictor alone and record its adjusted R-squared. Show the results sorted from highest to lowest, to five decimal places. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: adjusted-r-squared-and-model-selection-9
@@ -890,7 +940,9 @@ tibble(added = c("verified_income", "debt_to_income", "credit_util",
 
 Replace the code in that chunk so that every model includes `term`, and each of the six other predictors is tried as a second predictor. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: adjusted-r-squared-and-model-selection-10
@@ -926,7 +978,9 @@ tibble(added = c("verified_income", "debt_to_income", "credit_util",
 
 Replace the code in that chunk so that every model includes `term` and `credit_util`, and each of the five other predictors is tried as a third predictor. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: adjusted-r-squared-and-model-selection-11
@@ -962,7 +1016,9 @@ The model including `verified_income` has the largest increase in adjusted $R^2$
 
 Replace the code in that chunk with a table of the forward-selection path. Add the predictors one at a time in the order term, credit_util, verified_income, credit_checks, debt_to_income, bankruptcy, issue_month, and record the adjusted R-squared of the model after each addition. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: adjusted-r-squared-and-model-selection-12
@@ -1060,7 +1116,7 @@ learnr2::question(
 ```{r}
 #| label: adjusted-r-squared-and-model-selection-14-answer
 #| echo: true
-#| fig-alt: "Line plot with labeled points of adjusted R-squared as each predictor is added in forward selection, rising from 0.1286 for term to 0.2008 for credit_util and 0.2422 for verified_income, then flattening at 0.2547, 0.2592, and 0.2598 and dipping to 0.2597 for issue_month. Term and credit utilization do most of the work; adding issue month lowers adjusted R-squared."
+#| fig-alt: "Line plot with labeled points of adjusted R-squared as each predictor is added in forward selection, rising from 0.1286 for term to 0.2008 for credit_util and 0.2422 for verified_income, then flattening at 0.2547, 0.2592, and 0.2598 and dipping to 0.2597 for issue_month. Term and credit utilization do most of the work, and adding issue month lowers adjusted R-squared."
 predictors <- c("term", "credit_util", "verified_income", "credit_checks",
                 "debt_to_income", "bankruptcy", "issue_month")
 
@@ -1077,7 +1133,7 @@ tibble(step = 1:7, added = predictors) |>
   scale_y_continuous(limits = c(0.1, 0.3)) +
   theme_minimal() +
   labs(title = "Forward Selection for Loan Interest Rates",
-       subtitle = "Term and credit utilization do most of the work; adding issue month lowers adjusted R-squared",
+       subtitle = "Term and credit utilization do most of the work.\nAdding issue month lowers adjusted R-squared.",
        x = "Predictor Added",
        y = "Adjusted R-squared",
        caption = "Up to 10,000 Lending Club loans, January to March 2018; openintro package")
@@ -1114,9 +1170,11 @@ Many statisticians discourage the use of stepwise regression *alone* for model s
 
 ## Summary
 
-This tutorial covered [Chapter 8: Linear regression with multiple predictors](https://openintrostat.github.io/ims/model-mlr.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned how a regression model uses indicator and categorical predictors, how to fit and read a model with many predictors at once, and how to choose among models with adjusted R-squared, using backward elimination and forward selection.
+This tutorial covered Chapter 8: Linear regression with multiple predictors from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned how a regression model uses indicator and categorical predictors, how to fit and read a model with many predictors at once, and how to choose among models with adjusted R-squared, using backward elimination and forward selection.
 
-With real data, there is often a need to describe how multiple variables can be modeled together. In this tutorial, we have presented one approach using multiple linear regression. Each coefficient represents how the model predicts the outcome might change with one unit increase of that predictor *given* the rest of the predictor variables in the model. Working with and interpreting multivariable models can be tricky, especially when the predictor variables show multicollinearity. There is often no perfect or "right" final model, however, using the adjusted $R^2$ value is one way to identify important predictor variables for a final regression model. In later tutorials we will generalize multiple linear regression models to a larger population of interest from which the dataset was sampled.
+###
+
+With real data, there is often a need to describe how multiple variables can be modeled together. In this tutorial, we have presented one approach using multiple linear regression. Each coefficient represents how the model predicts the outcome might change with one unit increase of that predictor *given* the rest of the predictor variables in the model. Working with and interpreting multivariable models can be tricky, especially when the predictor variables show multicollinearity. There is often no perfect or "right" final model, however, using the adjusted $R^2$ value is one way to identify important predictor variables for a final regression model.
 
 For what these same models say about the population the loans came from, read [Chapter 25: Inference for regression with multiple predictors](https://openintrostat.github.io/ims/inf-model-mlr.html), which returns to the `loans` data. For more on turning models into tidy tables, see the **broom** [introduction](https://broom.tidymodels.org/articles/broom.html).
 
@@ -1140,7 +1198,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/linear-regression-multiple/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/linear-regression-multiple/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1168,7 +1228,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/linear-regression-multiple/`.
+```{.output}
+https://your-username.github.io/linear-regression-multiple/
+```
 
 ###
 

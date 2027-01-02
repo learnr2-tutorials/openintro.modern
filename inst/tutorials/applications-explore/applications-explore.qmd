@@ -1,7 +1,9 @@
 ---
 title: "Applications: Explore"
-subtitle: "Communicating exploratory results: simplicity, color, story, order, labels, purpose."
-format: live-html
+description: "How simplicity, color, order, and labels make a graphic easier to understand."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -28,11 +30,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 6: Applications: Explore](https://openintrostat.github.io/ims/explore-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the chapter's principles for communicating exploratory results: keep it simple, use color to draw attention, tell a story, put categories in a meaningful order, make labels easy to read, pick a purpose, and select meaningful colors. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 6: Applications: Explore](https://openintrostat.github.io/ims/explore-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn the chapter's principles for communicating exploratory results: keep it simple, use color to draw attention, tell a story, put categories in a meaningful order, make labels easy to read, pick a purpose, and select meaningful colors.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `applications-explore`. If you are not, create one and then connect to it.
+Create a repo named `applications-explore` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Applications: Explore"` and your name as the author. In a bash Terminal, render it:
 
@@ -40,19 +42,19 @@ Create a new file, `analysis.qmd`, with the title `"Applications: Explore"` and 
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The right-click only works in the Explorer, not in the Source Control view. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named applications-explore. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Applications: Explore\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named applications-explore for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Applications: Explore\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The right-click only works in the Explorer, not in the Source Control view. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -61,18 +63,22 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
 
-This chapter focuses on how graphs can best be utilized to present data accurately and effectively. It has no new statistics, only better and worse ways to show the same numbers.
+The chapter focuses on how graphs can best be utilized to present data accurately and effectively. It has no new statistics, only better and worse ways to show the same numbers.
 
 ### Exercise 2
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -87,19 +93,23 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
+R 4.6.2>
 ```
 
 ###
 
-The **tidyverse** includes **[ggplot2](https://ggplot2.tidyverse.org/)**, which drew nearly every figure in this chapter. Base R graphics and **lattice** are older alternatives.
+The **tidyverse** includes **[ggplot2](https://ggplot2.tidyverse.org/)**, which drew nearly every figure in the chapter. Base R graphics and **lattice** are older alternatives.
 
 ### Exercise 3
 
 The chapter's data are in no R package, so you will download them. Create a `data` directory at the top level of the `applications-explore` repo.
 
-In the bash Terminal, run `ls`. CP/CR.
+In the bash Terminal, run `ls`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-3
@@ -114,7 +124,9 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-explore $ ls
 analysis.html  analysis.qmd  analysis_files  data
+applications-explore $
 ```
 
 ###
@@ -130,7 +142,9 @@ https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/t
 https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/tutorials/applications-explore/data/duke_hires.csv
 ```
 
-In the bash Terminal, run `ls data`. CP/CR.
+In the bash Terminal, run `ls data`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-4
@@ -145,7 +159,9 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-explore $ ls data
 duke_hires.csv  expenses.csv
+applications-explore $
 ```
 
 ###
@@ -162,7 +178,9 @@ https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/t
 
 into your `data` directory, keeping the name `brexit.csv`.
 
-In the bash Terminal, run `ls data`. CP/CR.
+In the bash Terminal, run `ls data`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-5
@@ -177,7 +195,9 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-explore $ ls data
 brexit.csv  duke_hires.csv  expenses.csv
+applications-explore $
 ```
 
 ###
@@ -190,7 +210,9 @@ Graphs can powerfully communicate ideas directly and quickly. This section appli
 
 ### Exercise 1
 
-In the bash Terminal, run `cat data/expenses.csv`. CP/CR.
+In the bash Terminal, run `cat data/expenses.csv`.
+
+CP/CR.
 
 ```{r}
 #| label: simplicity-color-and-story-1
@@ -205,12 +227,14 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-explore $ cat data/expenses.csv
 category,percent
 Cutting tools,3
 Buildings and Administration,22
 Labor,31
 Machinery,27
 Workplace materials,17
+applications-explore $
 ```
 
 ###
@@ -221,7 +245,9 @@ Consider a manufacturing company that has summarized its costs into five differe
 
 Add a chunk that reads `data/expenses.csv` and prints it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simplicity-color-and-story-2
@@ -382,7 +408,9 @@ An important principle to keep in mind is to use color to draw attention. The re
 
 ### Exercise 7
 
-In the bash Terminal, run `cat data/duke_hires.csv`. CP/CR.
+In the bash Terminal, run `cat data/duke_hires.csv`.
+
+CP/CR.
 
 ```{r}
 #| label: simplicity-color-and-story-7
@@ -397,6 +425,7 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-explore $ cat data/duke_hires.csv
 month,2010,2011,2012,2013,2014,2015
 1,300,294,298,272,302,319
 2,200,208,222,176,224,168
@@ -410,6 +439,7 @@ month,2010,2011,2012,2013,2014,2015
 10,350,345,360,341,373,350
 11,230,221,227,232,229,203
 12,200,189,220,190,227,220
+applications-explore $
 ```
 
 ###
@@ -420,7 +450,9 @@ Each row is a month, stored as a number from 1 to 12, and each year has its own 
 
 Start a new chunk that reads `data/duke_hires.csv` into `duke_hires`, reshaped so that each row is one month of one year, with columns `year` and `hires`. Print `duke_hires`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: simplicity-color-and-story-8
@@ -613,7 +645,9 @@ Commit `analysis.qmd` and the `data` directory with the message below, and push.
 Plot Duke hires by month
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: simplicity-color-and-story-13
@@ -628,8 +662,10 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-explore $ git log --oneline -3
 3f8a2c1 (HEAD -> main, origin/main) Plot Duke hires by month
 9be04d2 Initial commit
+applications-explore $
 ```
 
 ###
@@ -642,7 +678,9 @@ This section's four principles, order matters, make the labels easy to read, pic
 
 ### Exercise 1
 
-In the bash Terminal, run `head data/brexit.csv`. CP/CR.
+In the bash Terminal, run `head data/brexit.csv`.
+
+CP/CR.
 
 ```{r}
 #| label: order-labels-purpose-and-color-1
@@ -657,6 +695,7 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-explore $ head data/brexit.csv
 region,opinion,n
 London,Very well,10
 London,Fairly well,18
@@ -666,6 +705,7 @@ London,Don't know,16
 Rest of South,Very well,49
 Rest of South,Fairly well,93
 Rest of South,Fairly badly,126
+applications-explore $
 ```
 
 ###
@@ -676,7 +716,9 @@ In September 2019, YouGov asked Great Britain adults, "How well or badly do you 
 
 Start a new chunk that reads `data/brexit.csv` and prints it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: order-labels-purpose-and-color-2
@@ -704,7 +746,9 @@ The Brexit survey results were broken down by region in Great Britain. Five regi
 
 Replace the printing so that the chunk calculates the total number of respondents giving each `opinion`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: order-labels-purpose-and-color-3
@@ -733,7 +777,9 @@ read_csv("data/brexit.csv", show_col_types = FALSE) |>
 
 Replace the code in that chunk so that it calculates the total number of respondents. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: order-labels-purpose-and-color-4
@@ -866,7 +912,9 @@ In this case, the best ordering is probably the one in which the questions were 
 
 Replace the code in that chunk so that it only reads `data/brexit.csv` and stores it as `brexit`, with `opinion` in the survey's order and `region` ordered from south to north: London, Rest of South, Midlands / Wales, North, and Scotland. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: order-labels-purpose-and-color-8
@@ -1133,7 +1181,9 @@ The fundamental principle is that your graph should provide maximal information 
 
 ## Summary
 
-This tutorial covered [Chapter 6: Applications: Explore](https://openintrostat.github.io/ims/explore-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned the chapter's principles for communicating exploratory results: keep it simple, use color to draw attention, tell a story, put categories in a meaningful order, make labels easy to read, pick a purpose, and select meaningful colors.
+This tutorial covered Chapter 6: Applications: Explore from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned the chapter's principles for communicating exploratory results: keep it simple, use color to draw attention, tell a story, put categories in a meaningful order, make labels easy to read, pick a purpose, and select meaningful colors.
+
+###
 
 For the research behind the cividis scale, read "[Optimizing colormaps with consideration for color vision deficiency to enable accurate interpretation of scientific data](https://doi.org/10.1371/journal.pone.0199239)" by Nuñez, Anderton, and Renslow, which the chapter cites. For the poll itself, see YouGov's [survey results](https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/x0msmggx08/YouGov%20-%20Brexit%20and%202019%20election.pdf).
 
@@ -1157,7 +1207,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/applications-explore/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/applications-explore/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1185,7 +1237,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/applications-explore/`.
+```{.output}
+https://your-username.github.io/applications-explore/
+```
 
 ###
 

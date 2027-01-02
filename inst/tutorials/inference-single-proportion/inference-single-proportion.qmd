@@ -1,7 +1,9 @@
 ---
 title: "Inference for a Single Proportion"
-subtitle: "A medical consultant's complication rate, two polls of payday loan borrowers, and when the normal model can stand in for simulation."
-format: live-html
+description: "How to test and estimate a single proportion, using a medical consultant's record and polls of payday loan borrowers."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -29,11 +31,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 16: Inference for a single proportion](https://openintrostat.github.io/ims/inference-one-prop.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will test a claim about a single proportion by simulation, check the success-failure condition, and build normal-model confidence intervals and tests that you compare against simulation. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 16: Inference for a single proportion](https://openintrostat.github.io/ims/inference-one-prop.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will test a claim about a single proportion by simulation, check the success-failure condition, and build normal-model confidence intervals and tests that you compare against simulation.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `inference-single-proportion`. If you are not, create one and then connect to it.
+Create a repo named `inference-single-proportion` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Inference for a Single Proportion"` and your name as the author. In a bash Terminal, render it:
 
@@ -41,19 +43,19 @@ Create a new file, `analysis.qmd`, with the title `"Inference for a Single Propo
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named inference-single-proportion. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Inference for a Single Proportion\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named inference-single-proportion for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Inference for a Single Proportion\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -62,7 +64,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -73,7 +77,9 @@ There is only one variable being measured in a study which focuses on one propor
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)** and **[infer](https://infer.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -88,9 +94,11 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(infer)
+R 4.6.2>
 ```
 
 ###
@@ -101,7 +109,9 @@ Simulations are typically programmed into a computer, which is much more efficie
 
 The chapter gives its data only as counts, so you will download files we built from those counts. Create a `data` directory at the top level of the `inference-single-proportion` repo.
 
-In the bash Terminal, run `ls`. CP/CR.
+In the bash Terminal, run `ls`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-3
@@ -116,7 +126,9 @@ learnr2::question(
 ###
 
 ```{.output}
+inference-single-proportion $ ls
 analysis.html  analysis.qmd  analysis_files  data
+inference-single-proportion $
 ```
 
 ###
@@ -133,7 +145,9 @@ https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/t
 
 into your `data` directory, keeping the name `medical_consultant.csv`.
 
-In the bash Terminal, run `ls data`. CP/CR.
+In the bash Terminal, run `ls data`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-4
@@ -148,7 +162,9 @@ learnr2::question(
 ###
 
 ```{.output}
+inference-single-proportion $ ls data
 medical_consultant.csv
+inference-single-proportion $
 ```
 
 ###
@@ -166,7 +182,9 @@ https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/t
 
 into your `data` directory, keeping their names.
 
-In the bash Terminal, run `ls data`. CP/CR.
+In the bash Terminal, run `ls data`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-5
@@ -181,7 +199,9 @@ learnr2::question(
 ###
 
 ```{.output}
+inference-single-proportion $ ls data
 medical_consultant.csv  payday_credit_check.csv  payday_regulation.csv
+inference-single-proportion $
 ```
 
 ###
@@ -194,7 +214,9 @@ With only a single variable, there is no explanatory variable to randomize acros
 
 ### Exercise 1
 
-In the bash Terminal, run `head data/medical_consultant.csv`. CP/CR.
+In the bash Terminal, run `head data/medical_consultant.csv`.
+
+CP/CR.
 
 ```{r}
 #| label: bootstrap-test-for-a-proportion-1
@@ -209,6 +231,7 @@ learnr2::question(
 ###
 
 ```{.output}
+inference-single-proportion $ head data/medical_consultant.csv
 client,complication
 1,no
 2,no
@@ -219,6 +242,7 @@ client,complication
 7,no
 8,no
 9,no
+inference-single-proportion $
 ```
 
 ###
@@ -229,7 +253,9 @@ The consultant's claim is that there is a causal connection, but the data are ob
 
 Add a chunk that reads `data/medical_consultant.csv` and prints it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: bootstrap-test-for-a-proportion-2
@@ -257,7 +283,9 @@ Each of the 62 rows is one liver donor surgery the consultant facilitated. While
 
 Replace the code in that chunk so that it counts the surgeries by `complication`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: bootstrap-test-for-a-proportion-3
@@ -286,7 +314,9 @@ For each observational unit, the single variable is measured as either a success
 
 Replace the code in that chunk so that it calculates the proportion of surgeries with a complication. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: bootstrap-test-for-a-proportion-4
@@ -315,7 +345,9 @@ The sample proportion, 3/62 = 0.0484, is half the US rate. The null hypothesis i
 
 Replace the code in that chunk so that it simulates one study under the null hypothesis: 62 clients, each with a 10% chance of a complication. Calculate the proportion of simulated clients with a complication. Set a seed first. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: bootstrap-test-for-a-proportion-5
@@ -348,7 +380,9 @@ Sampling a marble from the bag (with 10% red marbles) is one way of simulating w
 
 Replace the code in that chunk so that it creates `null_dist`, the proportions with a complication from 10,000 simulated studies under the same null hypothesis, with a seed set first. Print `null_dist`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: bootstrap-test-for-a-proportion-6
@@ -383,7 +417,9 @@ Each row is one simulated study of 62 clients in a world where the true rate is 
 
 Replace the line that prints `null_dist` with a count of how many simulated studies produced each value of the proportion. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: bootstrap-test-for-a-proportion-7
@@ -412,7 +448,9 @@ The 10,000 studies produced only 18 different proportions, because a study of 62
 
 Start a new chunk that uses `null_dist` to calculate how many of the simulated proportions are at or below the observed 3/62, and what proportion of the 10,000 that is. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: bootstrap-test-for-a-proportion-8
@@ -442,7 +480,9 @@ Supposing the null hypothesis is true, we can compute the p-value by identifying
 
 Replace the code in that chunk so that it calculates the same p-value in a single step, for the alternative hypothesis that the consultant's rate is less than 10%. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: bootstrap-test-for-a-proportion-9
@@ -533,7 +573,7 @@ null_dist |>
   scale_x_continuous(labels = scales::label_percent()) +
   theme_minimal() +
   labs(title = "Complication Rates If the Consultant Matched the US Rate of 10%",
-       subtitle = "12.5% of simulated studies had 3 or fewer complications, so her record could easily be chance",
+       subtitle = "12.5% of simulated studies had 3 or fewer complications,\nso her record could easily be chance",
        x = "Simulated Complication Rate",
        y = "Number of Simulated Studies",
        caption = "62 surgeries, 3 with complications; 10,000 simulated studies\nIntroduction to Modern Statistics, Chapter 16")
@@ -576,7 +616,9 @@ Commit `analysis.qmd` and the `data` directory with the message below, and push.
 Simulate the consultant's null distribution
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: bootstrap-test-for-a-proportion-13
@@ -591,8 +633,10 @@ learnr2::question(
 ###
 
 ```{.output}
+inference-single-proportion $ git log --oneline -3
 4d81a7e (HEAD -> main, origin/main) Simulate the consultant's null distribution
 9be04d2 Initial commit
+inference-single-proportion $
 ```
 
 ###
@@ -607,7 +651,9 @@ When the observations are independent and the sample size is sufficiently large,
 
 Start a new chunk that reads `data/medical_consultant.csv` and calculates the number of surgeries, along with the number of complications and of surgeries without one that we would expect if the null rate of 10% were true. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-1
@@ -638,7 +684,9 @@ The *success-failure condition* says we should expect to see at least 10 success
 
 Add the one-sided p-value that the normal model would give anyway, using the null value of 10% for the standard error. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-2
@@ -669,7 +717,9 @@ The normal model's p-value, 0.088, is well below the 0.125 from simulation, maki
 
 ### Exercise 3
 
-In the bash Terminal, run `head data/payday_regulation.csv`. CP/CR.
+In the bash Terminal, run `head data/payday_regulation.csv`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-3
@@ -684,6 +734,7 @@ learnr2::question(
 ###
 
 ```{.output}
+inference-single-proportion $ head data/payday_regulation.csv
 borrower,support
 1,yes
 2,yes
@@ -694,6 +745,7 @@ borrower,support
 7,yes
 8,yes
 9,yes
+inference-single-proportion $
 ```
 
 ###
@@ -704,7 +756,9 @@ The chapter says only that 70% of the 826 responses supported new regulations on
 
 Replace the code in that chunk so that it reads `data/payday_regulation.csv` and counts the borrowers by `support`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-4
@@ -733,7 +787,9 @@ The independence condition is a more nuanced requirement. For example, there exi
 
 The chapter reports that 70% of the borrowers supported regulation. Replace the code in that chunk so that it calculates the number of borrowers, the number who support regulation, and 70% of the number of borrowers. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-5
@@ -764,7 +820,9 @@ Seventy percent of 826 is 578.2, so the published 70% was rounded from 578 suppo
 
 Replace the code in that chunk so that it calculates the number of borrowers, the proportion who support regulation, and the number of supporters and of non-supporters we would expect if the true proportion were the sample proportion. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-6
@@ -796,7 +854,9 @@ For confidence intervals, the sample proportion is used to check the success-fai
 
 Before using the formula, simulate. Replace the code in that chunk with a 95% bootstrap percentile confidence interval for the proportion of borrowers who support regulation, from 10,000 bootstrap samples, with a seed set first. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-7
@@ -829,7 +889,9 @@ Our bootstrap interval runs from 0.667 to 0.731. A confidence interval provides 
 
 Replace the code in that chunk so that it calculates a 95% confidence interval from the normal model, using the sample proportion for the standard error. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-8
@@ -862,7 +924,9 @@ The formula's standard error, 0.0159, gives an interval that nearly matches the 
 
 Replace the code in that chunk with a table of the 90%, 95%, and 99% confidence intervals, showing the z-star value and the margin of error for each. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-9
@@ -899,7 +963,9 @@ The margin of error grows with the confidence level, from 0.026 at 90% to 0.041 
 
 ### Exercise 10
 
-In the bash Terminal, run `head data/payday_credit_check.csv`. CP/CR.
+In the bash Terminal, run `head data/payday_credit_check.csv`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-10
@@ -914,6 +980,7 @@ learnr2::question(
 ###
 
 ```{.output}
+inference-single-proportion $ head data/payday_credit_check.csv
 borrower,support
 1,yes
 2,yes
@@ -924,6 +991,7 @@ borrower,support
 7,yes
 8,yes
 9,yes
+inference-single-proportion $
 ```
 
 ###
@@ -934,7 +1002,9 @@ One possible regulation for payday lenders is that they would be required to do 
 
 Replace the code in that chunk so that it reads `data/payday_credit_check.csv` and calculates the number of borrowers, the proportion who support the credit-check regulation, and the number of supporters and of non-supporters we would expect if the null value of 50% were true. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-11
@@ -966,7 +1036,9 @@ The question is whether a majority supports the regulation, so the null value is
 
 Simulate first. Replace the code in that chunk with the p-value from 10,000 studies simulated under the null hypothesis that 50% of borrowers support the regulation, with a seed set first. The alternative is that more than 50% do. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-12
@@ -1000,7 +1072,9 @@ In our simulation, 29.8% of polls from an evenly split population showed at leas
 
 Now the formula. Replace the code in that chunk so that it calculates the Z score of the sample proportion and its one-sided p-value from the normal model, using the null value of 50% for the standard error. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-a-proportion-13
@@ -1124,11 +1198,13 @@ The poll does not provide convincing evidence that a majority of payday loan bor
 
 ## Summary
 
-This tutorial covered [Chapter 16: Inference for a single proportion](https://openintrostat.github.io/ims/inference-one-prop.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You tested a claim about a single proportion by simulation, checked the success-failure condition, and built normal-model confidence intervals and tests that you compared against simulation.
+This tutorial covered Chapter 16: Inference for a single proportion from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You tested a claim about a single proportion by simulation, checked the success-failure condition, and built normal-model confidence intervals and tests that you compared against simulation.
 
-Building on the foundational ideas from the previous few tutorials, this tutorial focused exclusively on the single population proportion as the parameter of interest. Note that it is not possible to do a randomization test with only one variable, so to do computational hypothesis testing, we applied a bootstrapping framework. The bootstrap confidence interval and the mathematical framework for both hypothesis testing and confidence intervals are similar to those applied to other data structures and parameters. When using the mathematical model, keep in mind the success-failure conditions. Additionally, know that bootstrapping is always more accurate with larger samples.
+###
 
-For more on simulation-based inference in R, read **infer**'s "[Full infer Pipeline Examples](https://infer.tidymodels.org/articles/observed_stat_examples.html)," which runs the same specify, hypothesize, generate, and calculate steps for every test in the book. For the consultant's bootstrap confidence interval, which this chapter builds on, read the [medical consultant case study](https://openintrostat.github.io/ims/foundations-bootstrapping.html) in Chapter 12.
+This tutorial focused exclusively on the single population proportion as the parameter of interest. Note that it is not possible to do a randomization test with only one variable, so to do computational hypothesis testing, we applied a bootstrapping framework. The bootstrap confidence interval and the mathematical framework for both hypothesis testing and confidence intervals are similar to those applied to other data structures and parameters. When using the mathematical model, keep in mind the success-failure conditions. Additionally, know that bootstrapping is always more accurate with larger samples.
+
+For more on simulation-based inference in R, read **infer**'s "[Full infer Pipeline Examples](https://infer.tidymodels.org/articles/observed_stat_examples.html)," which runs the same specify, hypothesize, generate, and calculate steps for every test in the book. For the consultant's bootstrap confidence interval, which the chapter builds on, read the [medical consultant case study](https://openintrostat.github.io/ims/foundations-bootstrapping.html) in Chapter 12.
 
 Many sentences in this tutorial, and its figures, come from the chapter, used under the book's [CC BY-SA 3.0 license](https://creativecommons.org/licenses/by-sa/3.0/).
 
@@ -1150,7 +1226,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/inference-single-proportion/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/inference-single-proportion/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1178,7 +1256,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/inference-single-proportion/`.
+```{.output}
+https://your-username.github.io/inference-single-proportion/
+```
 
 ###
 

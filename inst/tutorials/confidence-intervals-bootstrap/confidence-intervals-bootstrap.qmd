@@ -1,7 +1,9 @@
 ---
 title: "Confidence Intervals with Bootstrapping"
-subtitle: "Resampling a consultant's record and a tapping game to find a range of plausible values."
-format: live-html
+description: "How to estimate a proportion with a range of plausible values, by resampling a medical consultant's record and a song-tapping game."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -29,11 +31,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 12: Confidence intervals with bootstrapping](https://openintrostat.github.io/ims/foundations-bootstrapping.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to estimate a population proportion with a bootstrap confidence interval, and what its confidence level does and does not promise, using a medical consultant's record and a song-tapping experiment. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 12: Confidence intervals with bootstrapping](https://openintrostat.github.io/ims/foundations-bootstrapping.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to estimate a population proportion with a bootstrap confidence interval, and what its confidence level does and does not promise, using a medical consultant's record and a song-tapping experiment.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `confidence-intervals-bootstrap`. If you are not, create one and then connect to it.
+Create a repo named `confidence-intervals-bootstrap` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Confidence Intervals with Bootstrapping"` and your name as the author. In a bash Terminal, render it:
 
@@ -41,19 +43,19 @@ Create a new file, `analysis.qmd`, with the title `"Confidence Intervals with Bo
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named confidence-intervals-bootstrap. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Confidence Intervals with Bootstrapping\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named confidence-intervals-bootstrap for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Confidence Intervals with Bootstrapping\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -62,7 +64,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -73,7 +77,9 @@ The ideal world where sampling data is free or extremely cheap is almost never t
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)** and **[infer](https://infer.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -88,9 +94,11 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(infer)
+R 4.6.2>
 ```
 
 ###
@@ -101,7 +109,9 @@ Our goal with bootstrapping will be to produce an *interval estimate* (a range o
 
 The chapter's two case studies come as counts, not as datasets in an R package, so you will download them. Create a `data` directory at the top level of the `confidence-intervals-bootstrap` repo.
 
-In the bash Terminal, run `ls`. CP/CR.
+In the bash Terminal, run `ls`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-3
@@ -116,7 +126,9 @@ learnr2::question(
 ###
 
 ```{.output}
+confidence-intervals-bootstrap $ ls
 analysis.html  analysis.qmd  analysis_files  data
+confidence-intervals-bootstrap $
 ```
 
 ###
@@ -133,7 +145,9 @@ https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/t
 
 into your `data` directory, keeping the name `medical_consultant.csv`.
 
-In the bash Terminal, run `ls data`. CP/CR.
+In the bash Terminal, run `ls data`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-4
@@ -148,7 +162,9 @@ learnr2::question(
 ###
 
 ```{.output}
+confidence-intervals-bootstrap $ ls data
 medical_consultant.csv
+confidence-intervals-bootstrap $
 ```
 
 ###
@@ -165,7 +181,9 @@ https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/t
 
 into your `data` directory, keeping the name `tappers.csv`.
 
-In the bash Terminal, run `ls data`. CP/CR.
+In the bash Terminal, run `ls data`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-5
@@ -180,7 +198,9 @@ learnr2::question(
 ###
 
 ```{.output}
+confidence-intervals-bootstrap $ ls data
 medical_consultant.csv  tappers.csv
+confidence-intervals-bootstrap $
 ```
 
 ###
@@ -193,7 +213,9 @@ Patients might choose a consultant based in part on the historical complication 
 
 ### Exercise 1
 
-In the bash Terminal, run `head data/medical_consultant.csv`. CP/CR.
+In the bash Terminal, run `head data/medical_consultant.csv`.
+
+CP/CR.
 
 ```{r}
 #| label: medical-consultant-case-study-1
@@ -208,6 +230,7 @@ learnr2::question(
 ###
 
 ```{.output}
+confidence-intervals-bootstrap $ head data/medical_consultant.csv
 client,complication
 1,no
 2,no
@@ -218,6 +241,7 @@ client,complication
 7,no
 8,no
 9,no
+confidence-intervals-bootstrap $
 ```
 
 ###
@@ -228,7 +252,9 @@ One consultant tried to attract patients by noting the average complication rate
 
 Start a new chunk that reads `data/medical_consultant.csv` and prints it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: medical-consultant-case-study-2
@@ -256,7 +282,9 @@ The tibble has 62 rows, one for each client. `client` is stored as a number, but
 
 Replace the code in that chunk so that it counts the clients with and without a complication. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: medical-consultant-case-study-3
@@ -285,7 +313,9 @@ Think of each client as a marble in a bag. There will be 59 white marbles (no co
 
 Replace the code in that chunk so that it calculates the proportion of clients who had a complication. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: medical-consultant-case-study-4
@@ -314,7 +344,9 @@ A *parameter* is the "true" value of interest, here the consultant's true compli
 
 Replace the code in that chunk so that it calculates the same proportion with **infer**, treating `"yes"` as a success. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: medical-consultant-case-study-5
@@ -346,7 +378,9 @@ There is no reason to believe that $p$ is exactly $\hat{p} = 3/62,$ but there is
 
 Replace the code in that chunk so that it sets a seed and draws one bootstrap sample: 62 clients drawn at random, with replacement, from the 62 in the data. Count how many times each client appears, from most to fewest. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: medical-consultant-case-study-6
@@ -379,7 +413,9 @@ Bootstrap sampling is often called sampling with replacement. Only 40 of the 62 
 
 Replace the count in that chunk with the proportion of clients in the bootstrap sample who had a complication. Keep the same seed. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: medical-consultant-case-study-7
@@ -410,7 +446,9 @@ Client 51, one of the three with a complication, was drawn three times, so our b
 
 Start a new chunk that uses **infer** to draw 10,000 bootstrap samples from `data/medical_consultant.csv`, calculates the proportion of complications in each, and stores the result as `boot_med`. Set a seed first. Print `boot_med`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: medical-consultant-case-study-8
@@ -446,7 +484,9 @@ One simulation isn't enough to get a sense of the variability from one bootstrap
 
 Start a new chunk that counts how many of the 10,000 bootstrapped proportions in `boot_med` take each value. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: medical-consultant-case-study-9
@@ -475,7 +515,9 @@ Only multiples of 1/62 appear, and the most common is 0.048, the original 3 of 6
 
 Replace the code in that chunk so that it uses **infer** to calculate a 95% percentile confidence interval from `boot_med`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: medical-consultant-case-study-10
@@ -504,7 +546,9 @@ Our interval runs from 0 to 0.113, as in the book. This range of values for the 
 
 Replace the code in that chunk so that it calculates the 2.5th and 97.5th percentiles of the bootstrapped proportions directly, without **infer**. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: medical-consultant-case-study-11
@@ -642,7 +686,9 @@ Commit `analysis.qmd` with the message below, and push.
 Bootstrap the medical consultant
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: medical-consultant-case-study-15
@@ -657,8 +703,10 @@ learnr2::question(
 ###
 
 ```{.output}
+confidence-intervals-bootstrap $ git log --oneline -3
 5c81e2d (HEAD -> main, origin/main) Bootstrap the medical consultant
 a07f93b Initial commit
+confidence-intervals-bootstrap $
 ```
 
 ###
@@ -671,7 +719,9 @@ Here's a game you can try with your friends or family: pick a simple, well-known
 
 ### Exercise 1
 
-In the bash Terminal, run `head data/tappers.csv`. CP/CR.
+In the bash Terminal, run `head data/tappers.csv`.
+
+CP/CR.
 
 ```{r}
 #| label: tappers-listeners-and-confidence-intervals-1
@@ -686,6 +736,7 @@ learnr2::question(
 ###
 
 ```{.output}
+confidence-intervals-bootstrap $ head data/tappers.csv
 listener,correct
 1,no
 2,no
@@ -696,6 +747,7 @@ listener,correct
 7,no
 8,no
 9,no
+confidence-intervals-bootstrap $
 ```
 
 ###
@@ -706,7 +758,9 @@ About 50% of the tappers expected that the listener would be able to guess the s
 
 Start a new chunk that reads `data/tappers.csv` and counts the listeners who did and did not guess the song. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: tappers-listeners-and-confidence-intervals-2
@@ -735,7 +789,9 @@ In Newton's study, only 3 out of 120 listeners ($\hat{p} = 0.025$) were able to 
 
 Replace the code in that chunk so that it uses **infer** to calculate the proportion of listeners who guessed the song. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: tappers-listeners-and-confidence-intervals-3
@@ -765,7 +821,9 @@ That seems like quite a low number which leads the researcher to ask: what is th
 
 Replace the code in that chunk so that it draws 10 bootstrap samples and calculates the proportion of correct guesses in each. Set a seed first. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: tappers-listeners-and-confidence-intervals-4
@@ -791,13 +849,15 @@ read_csv("data/tappers.csv", show_col_types = FALSE) |>
 
 ###
 
-Our ten bootstrapped proportions run from 0 to 0.033, and the book's from 0 to 0.05. As we did with the randomization technique, seeing what would happen with one simulation isn't enough.
+Our ten bootstrapped proportions run from 0 to 0.033, and the book's from 0 to 0.05. Seeing what would happen with one simulation isn't enough.
 
 ### Exercise 5
 
 Replace the code in that chunk so that it draws 10,000 bootstrap samples, stores their proportions as `boot_tap`, and calculates a 95% percentile confidence interval from `boot_tap`. Keep the seed. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: tappers-listeners-and-confidence-intervals-5
@@ -832,7 +892,9 @@ Our interval, 0 to 0.0583, matches the book's: we expect that between 0% and 5.8
 
 Replace the interval in that chunk with the largest of the 10,000 bootstrapped proportions in `boot_tap`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: tappers-listeners-and-confidence-intervals-6
@@ -867,7 +929,9 @@ Not one of our 10,000 resamples came near the tappers' 50%: the largest was 0.09
 
 Replace the code after `boot_tap` in that chunk so that it calculates 80%, 95%, and 99% percentile confidence intervals from `boot_tap`, one row for each level. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: tappers-listeners-and-confidence-intervals-7
@@ -929,7 +993,9 @@ A wider interval is more likely to capture the parameter, but it pins the parame
 
 Test the bootstrap where you know the true parameter. Start a new chunk that creates a population of 10,000 clients, 1,000 of whom had a complication. Set the seed to 10, then draw 100 samples of 62 clients from it and calculate the proportion of complications in each. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: tappers-listeners-and-confidence-intervals-9
@@ -962,7 +1028,9 @@ Our 100 sample proportions run from 0.016 to 0.194, and not one equals 0.10, bec
 
 Replace the proportions in that chunk with `ci_sims`: for each of the 100 samples, a 95% percentile interval from 1,000 bootstrap samples, and whether it captures the true rate of 10%. Count how many did and did not. Keep the seed. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: tappers-listeners-and-confidence-intervals-10
@@ -1107,7 +1175,9 @@ The consultant's complication rate and the share of listeners who can name a tap
 
 ## Summary
 
-This tutorial covered [Chapter 12: Confidence intervals with bootstrapping](https://openintrostat.github.io/ims/foundations-bootstrapping.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to estimate a population proportion with a bootstrap confidence interval, and what its confidence level does and does not promise, using a medical consultant's record and a song-tapping experiment.
+This tutorial covered Chapter 12: Confidence intervals with bootstrapping from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to estimate a population proportion with a bootstrap confidence interval, and what its confidence level does and does not promise, using a medical consultant's record and a song-tapping experiment.
+
+###
 
 We can summarize the bootstrap process as follows:
 
@@ -1117,7 +1187,7 @@ We can summarize the bootstrap process as follows:
 -   **Create the interval.** After choosing a particular confidence level, use the variability of the bootstrapped statistics to create an interval estimate which will hope to capture the true parameter. While the interval estimate associated with the particular sample at hand may or may not capture the parameter, the researcher knows that over their lifetime, the confidence level will determine the percentage of their research confidence intervals that do capture the true parameter.
 -   **Form a conclusion.** Using the confidence interval from the analysis, report on the interval estimate for the parameter of interest. Also, be sure to write the conclusion in plain language so casual readers can understand the results.
 
-For the tappers and listeners, and for why some ideas stick while others do not, read *[Made to Stick](https://en.wikipedia.org/wiki/Made_to_Stick)* by Chip and Dan Heath. For more on bootstrapping in R, see the **infer** article "[Getting to Know infer](https://infer.tidymodels.org/articles/infer.html)."
+For the tappers and listeners, and for why some ideas stick while others do not, read *Made to Stick* by Chip and Dan Heath. For more on bootstrapping in R, see the **infer** article "[Getting to Know infer](https://infer.tidymodels.org/articles/infer.html)."
 
 Many sentences in this tutorial, and its figures, come from the chapter, used under the book's [CC BY-SA 3.0 license](https://creativecommons.org/licenses/by-sa/3.0/).
 
@@ -1139,7 +1209,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/confidence-intervals-bootstrap/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/confidence-intervals-bootstrap/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1169,7 +1241,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/confidence-intervals-bootstrap/`.
+```{.output}
+https://your-username.github.io/confidence-intervals-bootstrap/
+```
 
 ###
 

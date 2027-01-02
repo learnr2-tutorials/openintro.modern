@@ -1,7 +1,9 @@
 ---
 title: "Inference for Comparing Paired Means"
-subtitle: "Paired data, randomization within pairs, bootstrap intervals, and the t-model for the mean paired difference."
-format: live-html
+description: "How to analyze paired data, using the prices of the same textbooks at the UCLA Bookstore and on Amazon."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -30,11 +32,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 21: Inference for comparing paired means](https://openintrostat.github.io/ims/inference-paired-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to analyze paired data through their differences, by simulation and with the t-distribution, using new-textbook prices at the UCLA Bookstore and on Amazon. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 21: Inference for comparing paired means](https://openintrostat.github.io/ims/inference-paired-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to analyze paired data through their differences, by simulation and with the t-distribution, using new-textbook prices at the UCLA Bookstore and on Amazon.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `comparing-paired-means`. If you are not, create one and then connect to it.
+Create a repo named `comparing-paired-means` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Inference for Comparing Paired Means"` and your name as the author. In a bash Terminal, render it:
 
@@ -42,19 +44,19 @@ Create a new file, `analysis.qmd`, with the title `"Inference for Comparing Pair
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named comparing-paired-means. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Inference for Comparing Paired Means\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named comparing-paired-means for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Inference for Comparing Paired Means\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -63,7 +65,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -74,7 +78,9 @@ One of the important conditions in doing a two-sample analysis is that the two g
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[infer](https://infer.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -89,10 +95,12 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(infer)
+R 4.6.2>
 ```
 
 ###
@@ -107,7 +115,9 @@ Two sets of observations are *paired* if each observation in one set has a speci
 
 Add a chunk that prints `ucla_textbooks_f18`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-1
@@ -135,7 +145,9 @@ Each of the 201 rows is one UCLA course from Fall 2018, sampled by the authors, 
 
 Replace the code in that chunk so that it shows only five columns: `subject`, `course_num`, `textbook_isbn`, `bookstore_new`, and `amazon_new`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-2
@@ -164,7 +176,9 @@ ucla_textbooks_f18 |>
 
 Replace the code in that chunk so that it counts the missing values in `textbook_isbn`, `bookstore_new`, and `amazon_new`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-3
@@ -194,7 +208,9 @@ ucla_textbooks_f18 |>
 
 Replace the code in that chunk so that it counts the courses by whether `bookstore_new` is missing and whether `amazon_new` is missing. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-4
@@ -224,7 +240,9 @@ ucla_textbooks_f18 |>
 
 Replace the code in that chunk so that it shows the `notes` for the 21 courses that have a bookstore price but no Amazon price. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-5
@@ -254,7 +272,9 @@ Most of the notes say that Amazon did not sell a new copy, often because the cou
 
 Replace the code in that chunk so that it creates `textbooks`: the five columns from before, only the courses with both a bookstore price and an Amazon price, and a new column, `price_diff`, equal to the bookstore price minus the Amazon price. Print `textbooks`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-6
@@ -287,7 +307,9 @@ Always subtract using a consistent order: here Amazon prices are always subtract
 
 Delete the line that prints `textbooks`. Start a new chunk that calculates the mean and the standard deviation of `bookstore_new`, of `amazon_new`, and of `price_diff`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-7
@@ -351,7 +373,9 @@ The books run from about \$7 to \$229, yet nearly every point sits close to the 
 
 Replace the code in that chunk so that it calculates the observed statistic, the mean of `price_diff`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-9
@@ -381,7 +405,9 @@ On average, the UCLA Bookstore charged \$3.58 more than Amazon for the same new 
 
 Under the null hypothesis, it does not matter which store a price came from. Replace the code in that chunk so that it sets a random seed and makes one shuffle under that null hypothesis, randomly swapping, or not, the two prices within each book. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-10
@@ -415,7 +441,9 @@ Swapping a book's two prices flips the sign of its difference, so the first book
 
 Replace the code in that chunk so that it sets a random seed, then creates `null_dist`: the means of 10,000 such shuffles, each swapping the two prices within each book at random. Print `null_dist`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-11
@@ -452,7 +480,9 @@ If the null hypothesis is true, it will not matter which brand is put on which t
 
 Replace the line that prints `null_dist` with code that calculates the two-sided p-value for the observed mean difference. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-12
@@ -488,7 +518,9 @@ Our p-value is 0.021, and yours will differ slightly with a different seed. The 
 
 Replace the p-value code with code that creates `boot_dist`: the means of 10,000 bootstrap resamples of the 68 price differences. Then calculate a 99% bootstrap percentile confidence interval from `boot_dist`. Keep the seed and `null_dist` above it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-13
@@ -529,7 +561,9 @@ Our interval runs from \$0.05 to \$8.28, so it does not include zero. Each resam
 
 Replace the percentile interval with a 99% bootstrap SE interval, centered on the observed mean difference. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-14
@@ -676,7 +710,9 @@ Commit `analysis.qmd` with the message below, and push.
 Test the mean paired difference by simulation
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrap-for-paired-differences-18
@@ -691,8 +727,10 @@ learnr2::question(
 ###
 
 ```{.output}
+comparing-paired-means $ git log --oneline -3
 4b7e1d9 (HEAD -> main, origin/main) Test the mean paired difference by simulation
 3c07b9e Initial commit
+comparing-paired-means $
 ```
 
 ###
@@ -701,13 +739,15 @@ The key to working with paired data (for bootstrapping and mathematical approach
 
 ## Mathematical model for the mean paired difference
 
-Thinking about the differences as a single observation on an observational unit changes the paired setting into the one-sample setting.
+Thinking about the differences as a single observation on an observational unit changes the paired setting into the one-sample setting. This section uses the t-distribution to test and estimate the mean difference.
 
 ### Exercise 1
 
 Start a new chunk that calculates, for `price_diff`, the number of pairs, the mean, the standard deviation, and the standard error of the mean. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-the-mean-paired-difference-1
@@ -739,7 +779,9 @@ These are the chapter's numbers, including a standard error of \$1.63. Instead o
 
 Add a column with the bootstrap estimate of the same standard error, from `boot_dist`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-the-mean-paired-difference-2
@@ -772,7 +814,9 @@ The formula and our 10,000 bootstrap resamples agree, both at \$1.63, and the ch
 
 The t-model's first condition is independently sampled pairs. Replace the code in that chunk so that it shows the rows of `textbooks` whose `textbook_isbn` appears more than once. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-the-mean-paired-difference-3
@@ -835,7 +879,9 @@ Most differences are within \$5 of zero, but a long right tail reaches \$75.20, 
 
 Replace the code in that chunk so that it calculates the T score for a null value of 0. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-the-mean-paired-difference-5
@@ -866,7 +912,9 @@ The *T score* is a ratio of how the sample mean difference varies from zero as c
 
 Add a column with the two-sided p-value for that T score, from a t-distribution with 67 degrees of freedom. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-the-mean-paired-difference-6
@@ -898,7 +946,9 @@ When the null hypothesis is true and the conditions are met, T has a t-distribut
 
 Replace the code in that chunk with a one-sample t-test of `price_diff` against a null value of 0, done in one step. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-the-mean-paired-difference-7
@@ -921,13 +971,15 @@ textbooks |>
 
 ###
 
-The test gives the same T score, 2.20, the same 67 degrees of freedom, and the same p-value, 0.0312. If mathematical modeling is chosen as the analysis tool, paired data inference on the difference in measurements will be identical to the one-sample mathematical techniques of Chapter 19.
+The test gives the same T score, 2.20, the same 67 degrees of freedom, and the same p-value, 0.0312. If mathematical modeling is chosen as the analysis tool, paired data inference on the difference in measurements will be identical to the one-sample mathematical techniques.
 
 ### Exercise 8
 
 To see what the pairing buys, ignore it. Replace the code in that chunk with a two-sample t-test comparing the bookstore prices with the Amazon prices, as if they came from two independent groups. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-the-mean-paired-difference-8
@@ -983,7 +1035,9 @@ To analyze a paired dataset, we simply analyze the differences. The randomizatio
 
 Replace the code in that chunk so that it finds $t^\star$ for a 95% and for a 99% confidence interval, from a t-distribution with 67 degrees of freedom. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-the-mean-paired-difference-10
@@ -1012,7 +1066,9 @@ The cutoffs are 2.00 and 2.65, a little wider than the normal model's 1.96 and 2
 
 Add columns for the lower and upper ends of each confidence interval, using the chapter's point estimate, 3.58, and standard error, 1.63. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-for-the-mean-paired-difference-11
@@ -1121,9 +1177,11 @@ The confidence intervals seem to indicate that the UCLA bookstore price is, on a
 
 ## Summary
 
-This tutorial covered [Chapter 21: Inference for comparing paired means](https://openintrostat.github.io/ims/inference-paired-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to analyze paired data through their differences, by simulation and with the t-distribution, using new-textbook prices at the UCLA Bookstore and on Amazon.
+This tutorial covered Chapter 21: Inference for comparing paired means from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to analyze paired data through their differences, by simulation and with the t-distribution, using new-textbook prices at the UCLA Bookstore and on Amazon.
 
-Like the two independent sample procedures in the previous tutorial, the paired difference analysis can be done using a t-distribution. The randomization test applied to the paired differences is slightly different, however. Note that when randomizing under the paired setting, each null statistic is created by randomly assigning the group to a numerical outcome **within** the individual observational unit. The procedure for creating a confidence interval for the paired difference is almost identical to the confidence intervals created in the Inference for a Single Mean tutorial.
+###
+
+Like an analysis of two independent samples, the paired difference analysis can be done using a t-distribution. The randomization test applied to the paired differences is slightly different, however. Note that when randomizing under the paired setting, each null statistic is created by randomly assigning the group to a numerical outcome **within** the individual observational unit. The procedure for creating a confidence interval for the paired difference is almost identical to the confidence intervals for a single mean.
 
 For the one-sample methods that paired data reduce to, read [Chapter 19: Inference for a single mean](https://openintrostat.github.io/ims/inference-one-mean.html), which the chapter points to in its first paragraph. For more on paired tests in R, see the **infer** article "[Tidy inference for paired data](https://infer.tidymodels.org/articles/paired.html)," which explains the within-pair shuffle you used.
 
@@ -1147,7 +1205,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/comparing-paired-means/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/comparing-paired-means/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1175,7 +1235,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/comparing-paired-means/`.
+```{.output}
+https://your-username.github.io/comparing-paired-means/
+```
 
 ###
 

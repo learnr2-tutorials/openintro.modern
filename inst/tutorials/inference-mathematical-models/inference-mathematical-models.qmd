@@ -1,7 +1,9 @@
 ---
 title: "Inference with Mathematical Models"
-subtitle: "The Central Limit Theorem, the normal model, standard errors, and normal-based tests and confidence intervals."
-format: live-html
+description: "How the normal distribution can stand in for a simulation in a hypothesis test or a confidence interval."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -30,11 +32,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 13: Inference with mathematical models](https://openintrostat.github.io/ims/foundations-mathematical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will check a normal model against a simulated distribution, measure a statistic's variability with its standard error, and use the normal model for a hypothesis test and a confidence interval. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 13: Inference with mathematical models](https://openintrostat.github.io/ims/foundations-mathematical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will check a normal model against a simulated distribution, measure a statistic's variability with its standard error, and use the normal model for a hypothesis test and a confidence interval.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `inference-mathematical-models`. If you are not, create one and then connect to it.
+Create a repo named `inference-mathematical-models` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Inference with Mathematical Models"` and your name as the author. In a bash Terminal, render it:
 
@@ -42,19 +44,19 @@ Create a new file, `analysis.qmd`, with the title `"Inference with Mathematical 
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named inference-mathematical-models. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Inference with Mathematical Models\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named inference-mathematical-models for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Inference with Mathematical Models\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -63,18 +65,22 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
 
-In many cases (indeed, with sample proportions), the variability of the statistic can be described by the computational method (as in previous chapters) or by a mathematical formula (as in this chapter).
+In many cases (indeed, with sample proportions), the variability of the statistic can be described by the computational method (such as shuffling or the bootstrap) or by a mathematical formula (as in this tutorial).
 
 ### Exercise 2
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[infer](https://infer.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -89,10 +95,12 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(infer)
+R 4.6.2>
 ```
 
 ###
@@ -101,13 +109,15 @@ library(infer)
 
 ## Central Limit Theorem and the normal distribution
 
-This section builds a null distribution by permutation, as in the Hypothesis Testing with Randomization tutorial, and checks its shape and spread against the normal model.
+This section builds a null distribution by shuffling the results of an experiment many times. It then checks the shape and spread of that distribution against the normal model.
 
 ### Exercise 1
 
 Add a chunk that prints `opportunity_cost`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: central-limit-theorem-and-the-normal-distribution-1
@@ -135,7 +145,9 @@ Each of the 150 rows is one student, with the `group` the student was randomly a
 
 Replace the code in that chunk so that it counts the students by `group` and `decision`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: central-limit-theorem-and-the-normal-distribution-2
@@ -164,7 +176,9 @@ Each group has 75 students, and all four counts, from 19 to 56, are well above 1
 
 Replace the code in that chunk so that it calculates, for each `group`, the proportion of students who did not buy the video. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: central-limit-theorem-and-the-normal-distribution-3
@@ -193,7 +207,9 @@ opportunity_cost |>
 
 Replace the code in that chunk so that it calculates a single number: the proportion of the treatment group who *bought* the video minus the proportion of the control group who bought it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: central-limit-theorem-and-the-normal-distribution-4
@@ -223,7 +239,9 @@ Counting buyers instead of non-buyers flips the sign, from 0.20 to -0.20. The ch
 
 Replace the code in that chunk so that it sets a random seed and creates `null_dist`: 10,000 differences in the proportion who did not buy the video, treatment minus control, each from a random shuffle of the `group` labels. Print `null_dist`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: central-limit-theorem-and-the-normal-distribution-5
@@ -293,7 +311,9 @@ The histogram is symmetric, bell-shaped, and centered at zero. If we look at a p
 
 Replace the code in that chunk so that it calculates the mean and the standard deviation of the simulated differences. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: central-limit-theorem-and-the-normal-distribution-7
@@ -322,7 +342,9 @@ Point estimates vary from sample to sample, and we quantify this variability wit
 
 Now check the simulation against a formula. Replace the code in that chunk so that it calculates the standard error from the formula for a difference in proportions, using the proportion of all 150 students who did not buy the video. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: central-limit-theorem-and-the-normal-distribution-8
@@ -377,7 +399,9 @@ The standard error shrinks as the sample grows, because a larger sample gives a 
 
 SAT scores follow a normal model with mean 1500 and standard deviation 300. Replace the code in that chunk with a table of the Z score and the percentile of Nel's 1800 and Edward's 1400. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: central-limit-theorem-and-the-normal-distribution-10
@@ -409,7 +433,9 @@ The *Z score* of an observation is defined as the number of standard deviations 
 
 Back to `null_dist`. Replace the code in that chunk so that it calculates the proportion of the simulated differences that fall within 1, 2, and 3 standard errors of zero, using the chapter's SE of 0.078. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: central-limit-theorem-and-the-normal-distribution-11
@@ -440,7 +466,9 @@ null_dist |>
 
 Replace the code in that chunk so that it calculates the same three proportions from a standard normal curve instead. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: central-limit-theorem-and-the-normal-distribution-12
@@ -578,7 +606,9 @@ Commit `analysis.qmd` with the message below, and push.
 Compare a null distribution to the normal model
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: central-limit-theorem-and-the-normal-distribution-16
@@ -593,8 +623,10 @@ learnr2::question(
 ###
 
 ```{.output}
+inference-mathematical-models $ git log --oneline -3
 8d41f2a (HEAD -> main, origin/main) Compare a null distribution to the normal model
 3c07b9e Initial commit
+inference-mathematical-models $
 ```
 
 ###
@@ -603,13 +635,15 @@ Because the mean and standard deviation describe a normal distribution exactly, 
 
 ## The normal model for tests and intervals
 
-This section uses the normal model for a hypothesis test with the opportunity cost data and a confidence interval with the stent data, and checks each against simulation.
+This section uses the normal model for a hypothesis test with the opportunity cost data and a confidence interval with the stent data. It checks each against simulation.
 
 ### Exercise 1
 
 Start a new chunk that calculates the observed difference in the proportion who did not buy the video, treatment minus control, and its Z score, using the SE of 0.078. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-normal-model-for-tests-and-intervals-1
@@ -640,7 +674,9 @@ The observed difference sits 2.56 standard errors above the null value, the chap
 
 Add a column with the p-value from the normal model: the area under a standard normal curve to the right of that Z score. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-normal-model-for-tests-and-intervals-2
@@ -672,15 +708,17 @@ Most statistical software, as well as normal probability tables in most books, g
 
 ### Exercise 3
 
-Replace the code in that chunk so that it calculates the simulation's p-value instead: the proportion of the differences in `null_dist` that are at least as large as the observed 0.20. Render.
+Replace the code in that chunk so that it calculates the simulation's p-value instead: the proportion of the differences in `null_dist` that are at least as large as the observed 0.20. Round the differences to three decimal places first, so that ties with 0.20 count. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-normal-model-for-tests-and-intervals-3
 #| echo: false
 learnr2::question(
-  "Replace the code in that chunk so that it calculates the simulation's p-value instead: the proportion of the differences in null_dist that are at least as large as the observed 0.20. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Replace the code in that chunk so that it calculates the simulation's p-value instead: the proportion of the differences in null_dist that are at least as large as the observed 0.20. Round the differences to three decimal places first, so that ties with 0.20 count. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -692,7 +730,7 @@ learnr2::question(
 #| label: the-normal-model-for-tests-and-intervals-3-answer
 #| echo: true
 null_dist |>
-  get_p_value(obs_stat = 0.2, direction = "right")
+  summarize(p_value = mean(round(stat, 3) >= 0.2))
 ```
 
 ###
@@ -703,7 +741,9 @@ Our simulation gives 0.007, close to the normal model's 0.0052. The randomizatio
 
 Replace the code in that chunk so that it finds the two Z values that cut off the middle 95% of a standard normal curve. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-normal-model-for-tests-and-intervals-4
@@ -732,7 +772,9 @@ The cutoffs are -1.96 and 1.96, and the area between them is 0.95. This is where
 
 Replace the code in that chunk so that it calculates a 95% confidence interval for the opportunity cost difference from the normal model, using the point estimate of 0.20 and the SE of 0.078. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-normal-model-for-tests-and-intervals-5
@@ -762,7 +804,9 @@ We are 95% confident that the video purchase rate resulting from the treatment i
 
 Replace the code in that chunk so that it prints `stent30`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-normal-model-for-tests-and-intervals-6
@@ -790,7 +834,9 @@ Each of the 451 rows is one patient, with the `group` the patient was assigned t
 
 Replace the code in that chunk so that it counts, for each `group`, the patients who had a stroke and those who did not, along with the proportion who had one. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-normal-model-for-tests-and-intervals-7
@@ -823,7 +869,9 @@ stent30 |>
 
 Replace the code in that chunk so that it calculates the difference in the proportion who had a stroke, treatment minus control. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-normal-model-for-tests-and-intervals-8
@@ -853,7 +901,9 @@ These results are surprising. The point estimate suggests that patients who rece
 
 Replace the code in that chunk so that it sets a random seed, then creates `boot_dist`: 10,000 bootstrap differences in the proportion who had a stroke, treatment minus control. Show the standard deviation of those differences. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-normal-model-for-tests-and-intervals-9
@@ -888,7 +938,9 @@ The bootstrap SE is 0.0284, close to the chapter's $SE = 0.028$.
 
 Delete the lines that show the standard deviation, so that the chunk only sets the seed and creates `boot_dist`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-normal-model-for-tests-and-intervals-10
@@ -903,11 +955,13 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 set.seed(13)
 boot_dist <- stent30 |>
   specify(outcome ~ group, success = "stroke") |>
   generate(reps = 10000, type = "bootstrap") |>
   calculate(stat = "diff in props", order = c("treatment", "control"))
+R 4.6.2>
 ```
 
 ###
@@ -918,7 +972,9 @@ A point estimate is our best guess for the value of the parameter, so it makes s
 
 Start a new chunk that calculates a 95% confidence interval from the normal model, using the observed difference and the standard deviation of `boot_dist` as its standard error. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-normal-model-for-tests-and-intervals-11
@@ -950,7 +1006,9 @@ Our interval runs from 0.034 to 0.146. When the sampling distribution of a point
 
 Replace the code in that chunk so that it calculates a 95% confidence interval without the normal model: the middle 95% of the differences in `boot_dist`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-normal-model-for-tests-and-intervals-12
@@ -1084,7 +1142,9 @@ Patients were randomly assigned to the two groups, so the interval supports a ca
 
 ## Summary
 
-This tutorial covered [Chapter 13: Inference with mathematical models](https://openintrostat.github.io/ims/foundations-mathematical.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You checked a normal model against a simulated distribution, measured a statistic's variability with its standard error, and used the normal model for a hypothesis test and a confidence interval.
+This tutorial covered Chapter 13: Inference with mathematical models from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You checked a normal model against a simulated distribution, measured a statistic's variability with its standard error, and used the normal model for a hypothesis test and a confidence interval.
+
+###
 
 We can summarise the process of using the normal model as follows:
 
@@ -1117,7 +1177,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/inference-mathematical-models/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/inference-mathematical-models/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1145,7 +1207,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/inference-mathematical-models/`.
+```{.output}
+https://your-username.github.io/inference-mathematical-models/
+```
 
 ###
 

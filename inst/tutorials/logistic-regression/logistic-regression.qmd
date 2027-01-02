@@ -1,7 +1,9 @@
 ---
 title: "Logistic Regression"
-subtitle: "Callback rates, the logit transformation, a model with many variables, and groups of different sizes."
-format: live-html
+description: "How to model a yes-or-no outcome, using an experiment on discrimination in hiring."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -38,11 +40,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 9: Logistic regression](https://openintrostat.github.io/ims/model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to model the probability of a two-level outcome with logistic regression, to move between the logit and probability scales, and to choose among models with AIC, using a field experiment on discrimination in hiring. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 9: Logistic regression](https://openintrostat.github.io/ims/model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to model the probability of a two-level outcome with logistic regression, to move between the logit and probability scales, and to choose among models with AIC, using a field experiment on discrimination in hiring.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `logistic-regression`. If you are not, create one and then connect to it.
+Create a repo named `logistic-regression` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Logistic Regression"` and your name as the author. In a bash Terminal, render it:
 
@@ -50,19 +52,19 @@ Create a new file, `analysis.qmd`, with the title `"Logistic Regression"` and yo
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named logistic-regression. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Logistic Regression\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named logistic-regression for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Logistic Regression\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -71,7 +73,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -82,7 +86,9 @@ analysis_files
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[broom](https://broom.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -97,10 +103,12 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(broom)
+R 4.6.2>
 ```
 
 ###
@@ -115,7 +123,9 @@ Logistic regression is a generalized linear model where the outcome is a two-lev
 
 Add a chunk that prints `resume`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modelling-the-probability-of-an-event-1
@@ -143,7 +153,9 @@ Each of the 4,870 rows is one fake resume sent to a real job ad in Boston or Chi
 
 Replace the code in that chunk so that it counts the resumes by `received_callback`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modelling-the-probability-of-an-event-2
@@ -172,7 +184,9 @@ Only 392 of the 4,870 resumes, about 8%, got a callback. The response variable o
 
 Replace the code in that chunk so that it counts the resumes by both `race` and `gender`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modelling-the-probability-of-an-event-3
@@ -201,7 +215,9 @@ The race counts are equal, 2,435 each, but 3,746 resumes carry women's names and
 
 Replace the code in that chunk so that it calculates, for each `job_type`, the number of resumes and the proportion with a woman's name, from highest proportion to lowest. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modelling-the-probability-of-an-event-4
@@ -233,7 +249,9 @@ Almost every secretary (98.1%), clerical (96.2%), and supervisor (95.5%) resume 
 
 Replace the code in that chunk so that it calculates the callback rate for each combination of `race` and `gender`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modelling-the-probability-of-an-event-5
@@ -263,7 +281,9 @@ Resumes with White names got callbacks 9.9% (women) and 8.9% (men) of the time, 
 
 Replace the code in that chunk so that it creates `resume_data`, keeping only the nine variables the chapter models: `received_callback`, `job_city`, `college_degree`, `years_experience`, `honors`, `military`, `has_email_address`, `race`, and `gender`, with `gender` renamed `sex`. Print `resume_data`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modelling-the-probability-of-an-event-6
@@ -295,7 +315,9 @@ The chapter keeps the outcome and 8 attributes that were randomly assigned, sett
 
 Change the code so that `sex` reads `man` and `woman`, with `woman` first, and `race` reads `Black` and `White`. Make the five 0/1 variables categorical rather than numbers. Keep printing `resume_data`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modelling-the-probability-of-an-event-7
@@ -331,7 +353,9 @@ Many of the variables are indicator variables, meaning they take the value 1 if 
 
 Start a new chunk that uses `resume_data` to calculate the number of resumes and the callback rate for resumes with and without `honors`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modelling-the-probability-of-an-event-8
@@ -362,7 +386,9 @@ Resumes listing any type of honors, such as employee of the month, got callbacks
 
 Add a column with the logit of each callback rate. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modelling-the-probability-of-an-event-9
@@ -396,7 +422,9 @@ The *logit transformation*, $\log(p / (1 - p))$, turns 7.6% into -2.50 and 16.3%
 
 Replace the code in that chunk with a logistic regression of `received_callback` on `honors`, using `resume_data`. Show its estimated coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modelling-the-probability-of-an-event-10
@@ -426,7 +454,9 @@ The intercept, -2.50, is the logit for resumes without honors, and -2.50 + 0.867
 
 Replace the code in that chunk so that, from the same model, it calculates the predicted probability of a callback for a resume without honors and for one with honors. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: modelling-the-probability-of-an-event-11
@@ -570,7 +600,9 @@ Commit `analysis.qmd` with the message below, and push.
 Model callbacks with honors
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: modelling-the-probability-of-an-event-15
@@ -585,8 +617,10 @@ learnr2::question(
 ###
 
 ```{.output}
+logistic-regression $ git log --oneline -3
 5b2e9c1 (HEAD -> main, origin/main) Model callbacks with honors
 9be04d2 Initial commit
+logistic-regression $
 ```
 
 ###
@@ -601,7 +635,9 @@ Honors give some signal about a callback, but we would like to account for many 
 
 Start a new chunk with a logistic regression of `received_callback` on all eight other variables in `resume_data`. Show its estimated coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: logistic-model-with-many-variables-1
@@ -633,7 +669,9 @@ Every estimate is on the logit scale: `raceWhite`, at 0.442, raises the logit of
 
 Replace the code in that chunk so that, for the same model, it shows only the AIC and the number of observations. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: logistic-model-with-many-variables-2
@@ -665,7 +703,9 @@ The full model's *Akaike information criterion (AIC)* is 2677.25, from all 4,870
 
 Change the model in that chunk by dropping `college_degree`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: logistic-model-with-many-variables-3
@@ -722,7 +762,9 @@ AIC is analogous to how we used adjusted $R^2$ in multiple regression. AIC is a 
 
 Replace the code in that chunk so that, for the model without `college_degree`, it shows its estimated coefficients. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: logistic-model-with-many-variables-5
@@ -754,7 +796,9 @@ The `raceWhite` estimate barely moves, from 0.442 to 0.443. The predictors in th
 
 Replace the model in that chunk with one that has `race` as its only predictor. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: logistic-model-with-many-variables-6
@@ -784,7 +828,9 @@ Even alone, `raceWhite` is 0.438, because random assignment kept race unrelated 
 
 Replace the code in that chunk so that, from the model without `college_degree`, it calculates the predicted probability of a callback for the chapter's example applicant: a job in Chicago, 14 years of experience, no honors, no military experience, an email address, and a first name that implies a White man. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: logistic-model-with-many-variables-7
@@ -819,7 +865,9 @@ The model gives 0.0835, the chapter's answer for this applicant. Every predictor
 
 Add a second applicant who is identical except for a first name that implies a Black man. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: logistic-model-with-many-variables-8
@@ -854,7 +902,9 @@ Only the name changed, and the probability fell from 0.0835 to 0.0553. The model
 
 Add a column with the number of applications each applicant would need to send, on average, to get one callback. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: logistic-model-with-many-variables-9
@@ -890,7 +940,9 @@ About 12 applications per callback for the White applicant, about 18 for the Bla
 
 The chapter's last section imagines a large company that is 20% women and 80% men, where 10% of each sex is prejudiced against the other, and 5 random colleagues review each person up for promotion. Replace the code in that chunk with a small table that shows, for each sex, the proportion of reviewers who are biased against a person of that sex. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: logistic-model-with-many-variables-10
@@ -920,7 +972,9 @@ A woman's reviewers are 8% biased against her, a man's only 2%, even though each
 
 Replace that table with one for companies whose share of women is 10%, 20%, 30%, 40%, and 50%, still with 10% of each sex prejudiced. Show the proportion of biased reviewers for women and for men, and the ratio of the two. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: logistic-model-with-many-variables-11
@@ -1063,7 +1117,9 @@ Each line holds every other attribute of the resume fixed, so the gap between th
 
 ## Summary
 
-This tutorial covered [Chapter 9: Logistic regression](https://openintrostat.github.io/ims/model-logistic.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to model the probability of a two-level outcome with logistic regression, to move between the logit and probability scales, and to choose among models with AIC, using a field experiment on discrimination in hiring.
+This tutorial covered Chapter 9: Logistic regression from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to model the probability of a two-level outcome with logistic regression, to move between the logit and probability scales, and to choose among models with AIC, using a field experiment on discrimination in hiring.
+
+###
 
 Logistic and linear regression models have many similarities. The strongest of which is the linear combination of the explanatory variables which is used to form predictions related to the response variable. However, with logistic regression, the response variable is binary and therefore a prediction is given on the probability of a successful event. Logistic model fit and variable selection can be carried out in similar ways as multiple linear regression.
 
@@ -1089,7 +1145,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/logistic-regression/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/logistic-regression/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1117,7 +1175,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/logistic-regression/`.
+```{.output}
+https://your-username.github.io/logistic-regression/
+```
 
 ###
 

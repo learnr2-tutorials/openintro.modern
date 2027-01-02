@@ -1,7 +1,9 @@
 ---
 title: "Applications: Infer"
-subtitle: "Redundant adjectives in English and Spanish: a bootstrap interval, a paired test, and two independent-means tests."
-format: live-html
+description: "A case study of redundant adjectives in English and Spanish, with a bootstrap interval, a paired test, and two tests of independent means."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -29,11 +31,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 23: Applications: Infer](https://openintrostat.github.io/ims/inference-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to carry a real experiment on redundant adjectives through the computational methods of inference, a bootstrap confidence interval for one mean, a randomization test for paired means, and randomization tests for two independent means, checking each against the $t$-distribution. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 23: Applications: Infer](https://openintrostat.github.io/ims/inference-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to carry a real experiment on redundant adjectives through the computational methods of inference, a bootstrap confidence interval for one mean, a randomization test for paired means, and randomization tests for two independent means, checking each against the $t$-distribution.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `applications-infer`. If you are not, create one and then connect to it.
+Create a repo named `applications-infer` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Applications: Infer"` and your name as the author. In a bash Terminal, render it:
 
@@ -41,19 +43,19 @@ Create a new file, `analysis.qmd`, with the title `"Applications: Infer"` and yo
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named applications-infer. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Applications: Infer\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named applications-infer for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Applications: Infer\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -62,7 +64,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -73,7 +77,9 @@ The computational methods we have presented are used in two settings. First, in 
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)** and **[infer](https://infer.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -88,9 +94,11 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(infer)
+R 4.6.2>
 ```
 
 ###
@@ -101,7 +109,9 @@ The chapter's code builds every bootstrap and randomization distribution with **
 
 The chapter's data are in no R package, so you will download them. Create a `data` directory at the top level of the `applications-infer` repo.
 
-In the bash Terminal, run `ls`. CP/CR.
+In the bash Terminal, run `ls`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-3
@@ -116,7 +126,9 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-infer $ ls
 analysis.html  analysis.qmd  analysis_files  data
+applications-infer $
 ```
 
 ###
@@ -133,7 +145,9 @@ https://github.com/learnr2-tutorials/openintro.modern/raw/refs/heads/main/inst/t
 
 into your `data` directory, keeping the name `redundant_adjectives.csv`.
 
-In the bash Terminal, run `ls data`. CP/CR.
+In the bash Terminal, run `ls data`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-4
@@ -148,7 +162,9 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-infer $ ls data
 redundant_adjectives.csv
+applications-infer $
 ```
 
 ###
@@ -161,7 +177,9 @@ Bootstrapping, in contrast to randomization tests, represents a proxy sampling o
 
 ### Exercise 1
 
-In the bash Terminal, run `head data/redundant_adjectives.csv`. CP/CR.
+In the bash Terminal, run `head data/redundant_adjectives.csv`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-1
@@ -176,6 +194,7 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-infer $ head data/redundant_adjectives.csv
 Language,Subject,Question,Color Response
 English,1,1,1
 English,1,2,1
@@ -186,6 +205,7 @@ English,1,6,1
 English,1,7,1
 English,1,8,1
 English,1,9,1
+applications-infer $
 ```
 
 ###
@@ -198,7 +218,9 @@ The researchers showed images to 22 native English speakers (undergraduates from
 
 Add a chunk that reads `data/redundant_adjectives.csv` and prints it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-2
@@ -226,7 +248,9 @@ There are 880 rows, one per answer: 44 speakers times 20 questions each. The col
 
 Change the code so that the columns get short lowercase names with no spaces: `language`, `subject`, `question`, and `color_response`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-3
@@ -256,7 +280,9 @@ The chapter's code does the same cleanup with the **[janitor](https://sfirke.git
 
 Replace the printing so that the code counts the number of distinct values of `subject`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-4
@@ -287,7 +313,9 @@ There are a total of 44 subjects in the study (22 English and 22 Spanish speaker
 
 Replace the count with a new column, `items`, that records the display size: 4 for questions 1 to 10 and 16 for questions 11 to 20, as the chapter does. Count the rows for each `language` and `items`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-5
@@ -321,7 +349,9 @@ Each subject was asked 10 questions for each type of image (with a different lay
 
 Replace the count so that the code creates `redundant`, with one row for each speaker and display size and a column `redundant_perc`, the percentage of that speaker's 10 answers that used a redundant adjective. Print `redundant`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-6
@@ -358,7 +388,9 @@ Each row is now a speaker shown one display size, so 880 rows have become 88. Th
 
 Delete the line that prints `redundant`, so that the chunk only creates it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-7
@@ -373,12 +405,14 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 redundant <- read_csv("data/redundant_adjectives.csv", show_col_types = FALSE) |>
   rename(language = Language, subject = Subject,
          question = Question, color_response = `Color Response`) |>
   mutate(items = if_else(question > 10, 16, 4)) |>
   summarize(redundant_perc = sum(color_response) * 100 / n(),
             .by = c(language, subject, items))
+R 4.6.2>
 ```
 
 ###
@@ -389,7 +423,9 @@ Every later chunk starts from `redundant`, so a fix to the data needs to be made
 
 Start a new chunk that calculates the mean of `redundant_perc` for each combination of `language` and `items`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-8
@@ -419,7 +455,9 @@ English speakers are more likely than Spanish speakers to use redundant adjectiv
 
 Replace the code in that chunk so that it counts how many English speakers had each value of `redundant_perc` with the 4-item displays. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-9
@@ -449,7 +487,9 @@ Of 22 English speakers, 12 never used the redundant adjective, 8 always did, and
 
 Replace the code in that chunk so that it creates `boot_eng_4`, the means of 1,000 bootstrap resamples of `redundant_perc` for English speakers with 4-item displays. Set the seed to 74 first, as the chapter's code does. Print `boot_eng_4`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-10
@@ -484,7 +524,9 @@ Each row is the mean of one resample of the original data, drawn with replacemen
 
 Start a new chunk that uses `boot_eng_4` to calculate a 95% bootstrap percentile interval. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-11
@@ -513,7 +555,9 @@ Our interval, 19.1% to 56.4%, matches the chapter's because we used the same see
 
 Replace the code in that chunk so that it calculates a second kind of bootstrap interval for the same mean, the bootstrap standard error (SE) interval: the observed mean plus or minus 2 SEs. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-12
@@ -546,13 +590,15 @@ The SE interval, 17.1% to 57.4%, is a little wider than the percentile interval 
 
 Check the bootstrap against the mathematical model. Replace the code in that chunk with a 95% confidence interval for the same mean from the $t$-distribution. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-13
 #| echo: false
 learnr2::question(
-  "Check the bootstrap against the mathematical model. Replace the code in that chunk with a 95% confidence interval for the same mean from the $t$-distribution. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Check the bootstrap against the mathematical model. Replace the code in that chunk with a 95% confidence interval for the same mean from the t-distribution. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -664,7 +710,9 @@ Commit `analysis.qmd` with the message below, and push.
 Bootstrap a confidence interval
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: a-confidence-interval-for-one-mean-16
@@ -679,8 +727,10 @@ learnr2::question(
 ###
 
 ```{.output}
+applications-infer $ git log --oneline -3
 5c21e0a (HEAD -> main, origin/main) Bootstrap a confidence interval
 9be04d2 Initial commit
+applications-infer $
 ```
 
 ###
@@ -695,7 +745,9 @@ An important feature of randomization tests is that the data are permuted in suc
 
 Start a new chunk that counts how many English speakers had each value of `diff`, the change in a speaker's `redundant_perc` from the 4-item to the 16-item display. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: testing-paired-and-independent-means-1
@@ -728,7 +780,9 @@ The English speaking participants were each evaluated on both the 4 item and the
 
 Replace the count with the mean of `diff`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: testing-paired-and-independent-means-2
@@ -761,7 +815,9 @@ The mean difference is 43.18 percentage points, the chapter's $\bar{x}_{diff}$. 
 
 Replace the mean so that the code creates `null_eng`, the mean differences from 1,000 shuffles under the null hypothesis that display size makes no difference, shuffling each speaker's two percentages between the displays. Set the seed to 74 first. Print `null_eng`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: testing-paired-and-independent-means-3
@@ -800,7 +856,9 @@ The computational method for a paired difference shuffles the observed percentag
 
 Replace the line that prints `null_eng` with one that calculates the mean, the smallest, and the largest of the 1,000 shuffled mean differences. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: testing-paired-and-independent-means-4
@@ -829,7 +887,9 @@ The distribution is centered at 0, since randomly assigning each speaker's two p
 
 Replace that line with one that calculates the p-value: the proportion of shuffles whose mean difference is at least as far from 0 as the observed 43.18, in either direction. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: testing-paired-and-independent-means-5
@@ -858,13 +918,15 @@ Our p-value is 0.001, one shuffle in 1,000, and the chapter reports a p-value th
 
 Check the randomization test against the mathematical model. Replace the code in that chunk with a paired $t$-test of `diff` against a null value of 0. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: testing-paired-and-independent-means-6
 #| echo: false
 learnr2::question(
-  "Check the randomization test against the mathematical model. Replace the code in that chunk with a paired $t$-test of diff against a null value of 0. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Check the randomization test against the mathematical model. Replace the code in that chunk with a paired t-test of diff against a null value of 0. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -891,7 +953,9 @@ The $t$-test gives T = 4.48 on 21 degrees of freedom and a p-value of 0.0002. Wi
 
 Now compare the languages. Replace the code in that chunk with the observed difference in mean `redundant_perc`, English minus Spanish, for the 4-item displays only. Use **infer**. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: testing-paired-and-independent-means-7
@@ -922,7 +986,9 @@ English speakers were 34.5 points more redundant than Spanish speakers with 4 it
 
 Change the code so that it finds the two-sided p-value for that difference from 1,000 shuffles of the language labels, with the seed set to 74 first. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: testing-paired-and-independent-means-8
@@ -957,7 +1023,9 @@ Our p-value is 0.002: 2 of 1,000 shuffles were as far from 0 as 34.5. Here, the 
 
 Change the code to run the same test for the 16-item displays, where the observed difference is 19.1. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: testing-paired-and-independent-means-9
@@ -992,13 +1060,15 @@ Our p-value is 0.114 and the chapter's is 0.102, because computer rounding makes
 
 Check both language comparisons against the mathematical model. Replace the code in that chunk with a two-sample $t$-test, English minus Spanish, for each display size, with the two results stacked in one table and labeled by display size. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: testing-paired-and-independent-means-10
 #| echo: false
 learnr2::question(
-  "Check both language comparisons against the mathematical model. Replace the code in that chunk with a two-sample $t$-test, English minus Spanish, for each display size, with the two results stacked in one table and labeled by display size. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
+  "Check both language comparisons against the mathematical model. Replace the code in that chunk with a two-sample t-test, English minus Spanish, for each display size, with the two results stacked in one table and labeled by display size. Render. In the R Terminal, run show_file(\"analysis.qmd\"). CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -1133,9 +1203,11 @@ In approaching research questions with a randomization test, be sure to ask your
 
 ## Summary
 
-This tutorial covered [Chapter 23: Applications: Infer](https://openintrostat.github.io/ims/inference-applications.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to carry a real experiment on redundant adjectives through the computational methods of inference, a bootstrap confidence interval for one mean, a randomization test for paired means, and randomization tests for two independent means, checking each against the $t$-distribution.
+This tutorial covered Chapter 23: Applications: Infer from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to carry a real experiment on redundant adjectives through the computational methods of inference, a bootstrap confidence interval for one mean, a randomization test for paired means, and randomization tests for two independent means, checking each against the $t$-distribution.
 
-For the study itself, read "[Speakers and listeners exploit word order for communicative efficiency: A cross-linguistic investigation](https://doi.org/10.1037/xge0000963)" by Paula Rubio-Fernandez, Francis Mollica, and Julian Jara-Ettinger, whose data the authors share on the [Open Science Framework](https://osf.io/9hw68/). For more practice with this part of the book, the chapter points to OpenIntro's [Tutorial 5: Statistical inference](https://openintrostat.github.io/ims-tutorials/05-infer/).
+###
+
+For the study itself, read "[Speakers and listeners exploit word order for communicative efficiency: A cross-linguistic investigation](https://doi.org/10.1037/xge0000963)" by Paula Rubio-Fernandez, Francis Mollica, and Julian Jara-Ettinger, whose data the authors share on the Open Science Framework. For more practice with this part of the book, the chapter points to OpenIntro's [Tutorial 5: Statistical inference](https://openintrostat.github.io/ims-tutorials/05-infer/).
 
 Many sentences in this tutorial, and its figures, come from the chapter, used under the book's [CC BY-SA 3.0 license](https://creativecommons.org/licenses/by-sa/3.0/).
 
@@ -1157,7 +1229,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/applications-infer/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/applications-infer/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1185,7 +1259,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/applications-infer/`.
+```{.output}
+https://your-username.github.io/applications-infer/
+```
 
 ###
 

@@ -1,7 +1,9 @@
 ---
 title: "Inference for Comparing Two Independent Means"
-subtitle: "Shuffled exams, bootstrapped sheep, smoking mothers, and the t-distribution for a difference in means."
-format: live-html
+description: "How to compare the means of two groups, using exam scores, an experiment on stem cells in sheep, and a sample of US births."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -41,11 +43,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 20: Inference for comparing two independent means](https://openintrostat.github.io/ims/inference-two-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to compare the means of two groups with a randomization test and a bootstrap interval, and then with the t-distribution, using two versions of an exam, an experiment on stem cells in sheep, and a sample of US births. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 20: Inference for comparing two independent means](https://openintrostat.github.io/ims/inference-two-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to compare the means of two groups with a randomization test and a bootstrap interval, and then with the t-distribution, using two versions of an exam, an experiment on stem cells in sheep, and a sample of US births.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `comparing-independent-means`. If you are not, create one and then connect to it.
+Create a repo named `comparing-independent-means` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Inference for Comparing Two Independent Means"` and your name as the author. In a bash Terminal, render it:
 
@@ -53,19 +55,19 @@ Create a new file, `analysis.qmd`, with the title `"Inference for Comparing Two 
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named comparing-independent-means. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Inference for Comparing Two Independent Means\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named comparing-independent-means for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Inference for Comparing Two Independent Means\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -74,7 +76,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -85,7 +89,9 @@ The details for working through inferential problems in the two independent mean
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[infer](https://infer.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -100,10 +106,12 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(infer)
+R 4.6.2>
 ```
 
 ###
@@ -118,7 +126,9 @@ An instructor shuffled two versions of an exam so that each student received a r
 
 Add a chunk that prints `classdata`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-1
@@ -146,7 +156,9 @@ Each of the 164 rows is one student, with a midterm score, `m1`, and a `lecture`
 
 Replace the code in that chunk so that it counts the students in each `lecture`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-2
@@ -175,7 +187,9 @@ Lectures `a`, `b`, and `c` have 58, 55, and 51 students, and the help page says 
 
 Replace the code in that chunk so that it keeps only lectures `a` and `b`, labels them `A` and `B` in a new `exam` column, and shows, for each `exam`, the number of students and the mean, standard deviation, minimum, and maximum of `m1`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-3
@@ -211,7 +225,9 @@ Version A averaged 75.1 and Version B 72.0, with nearly equal standard deviation
 
 Replace the code in that chunk so that, for the same two versions, it calculates a single number: the mean score on Version A minus the mean score on Version B. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-4
@@ -243,7 +259,9 @@ The observed difference in means, 3.14 points, is the *point estimate* of the di
 
 Replace the code in that chunk so that it saves the two versions, with their `exam` column, as `exams`. Then, with a seed set first, create `null_dist`: 1,000 differences in mean score, A minus B, each from a shuffle of the `exam` labels. Print `null_dist`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-5
@@ -286,7 +304,9 @@ By reallocating which student got which exam, we are able to understand how the 
 
 Start a new chunk that calculates the proportion of the shuffled differences in `null_dist` that are at least as large as the observed difference, which comes from `exams`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-6
@@ -318,7 +338,9 @@ With the chapter's seed, exactly 10% of our shuffles are larger than 3.14, as in
 
 Change the code in that chunk so that it calculates the two-sided p-value instead. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-7
@@ -350,7 +372,9 @@ Doubling the one-sided proportion gives a two-sided p-value of 0.2, far above th
 
 Replace the code in that chunk so that it prints `stem_cell`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-8
@@ -378,7 +402,9 @@ Each of the 18 rows is one sheep, with its heart's pumping capacity `before` and
 
 Replace the code in that chunk so that it adds a column `change`, equal to `after` minus `before`, and then calculates, for each `trmt`, the number of sheep and the mean and standard deviation of `change`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-9
@@ -411,7 +437,9 @@ The ESC sheep gained 3.50 points of pumping capacity on average while the contro
 
 Replace the code in that chunk so that it sets a random seed, then calculates 1,000 bootstrap differences in mean `change`, ESC minus control, and from them a 90% percentile confidence interval. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-10
@@ -447,7 +475,9 @@ With the chapter's seed, our 90% interval runs from 4.56 to 11.2. A bootstrap re
 
 Replace the confidence interval with the standard deviation of the 1,000 bootstrap differences. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-11
@@ -598,7 +628,9 @@ Commit `analysis.qmd` with the message below, and push.
 Shuffle exams and bootstrap sheep
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-15
@@ -613,8 +645,10 @@ learnr2::question(
 ###
 
 ```{.output}
+comparing-independent-means $ git log --oneline -3
 4c81d2e (HEAD -> main, origin/main) Shuffle exams and bootstrap sheep
 a37f09b Initial commit
+comparing-independent-means $
 ```
 
 ###
@@ -623,13 +657,15 @@ Nine sheep per group is small for a method that resamples the data. The bootstra
 
 ## The t-distribution for two means
 
-This section uses the t-distribution to test for a difference in birth weight between babies of mothers who did and did not smoke, then checks it against the first section's simulations.
+This section uses the t-distribution to test for a difference in birth weight between babies of mothers who did and did not smoke. It then checks the t-distribution against the first section's simulations.
 
 ### Exercise 1
 
 Start a new chunk that prints `births14`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-t-distribution-for-two-means-1
@@ -657,7 +693,9 @@ Each of the 1,000 rows is one birth, from a random sample of the births released
 
 Replace the code in that chunk so that it counts the births by `habit`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-t-distribution-for-two-means-2
@@ -686,7 +724,9 @@ Nineteen births have no `habit` recorded, so the chapter's analysis uses 981 bir
 
 Replace the code in that chunk so that it drops the births with a missing `habit`, then calculates, for each `habit`, the number of births and the mean and standard deviation of `weight`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-t-distribution-for-two-means-3
@@ -754,7 +794,9 @@ Both distributions are bell-shaped with a longer left tail. With both groups ove
 
 Replace the code in that chunk so that it shows the five lightest babies, with their `weight`, `weeks`, and `habit`. Keep dropping the births with a missing `habit`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-t-distribution-for-two-means-5
@@ -786,7 +828,9 @@ The lightest baby weighed 0.75 pounds, born at 21 weeks. These are very prematur
 
 Replace the code in that chunk so that it calculates the point estimate: the mean `weight` for nonsmokers minus the mean `weight` for smokers. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-t-distribution-for-two-means-6
@@ -817,7 +861,9 @@ Babies of nonsmokers were 0.593 pounds heavier on average. The null hypothesis r
 
 Replace the code in that chunk so that it calculates, from each group's mean, standard deviation, and size, the difference in means, nonsmokers minus smokers, its standard error, the degrees of freedom (the smaller sample size minus one), and the T score. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-t-distribution-for-two-means-7
@@ -876,7 +922,9 @@ The farther a T score is from zero, the smaller its p-value. Our T of 3.82 is fa
 
 Add a column with the two-sided p-value from a t-distribution with those degrees of freedom. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-t-distribution-for-two-means-9
@@ -911,7 +959,9 @@ Our p-value is 0.00022. It is smaller than the discernibility level, 0.05, so we
 
 Replace the code in that chunk with a t-test of `weight` by `habit`, nonsmokers minus smokers, done entirely by software. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-t-distribution-for-two-means-10
@@ -941,7 +991,9 @@ The software gets the same T but 131 degrees of freedom instead of 113. The offi
 
 Replace the code in that chunk so that it does the same calculation for `exams`: the difference in mean `m1`, Version A minus Version B, its standard error, degrees of freedom, T score, and two-sided p-value. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-t-distribution-for-two-means-11
@@ -975,7 +1027,9 @@ The formula's p-value, 0.233, is close to the randomization test's 0.2. The math
 
 Replace the code in that chunk so that it does the same for the sheep, but ends with a 95% confidence interval for the difference in mean `change`, ESC minus control, instead of a p-value. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: the-t-distribution-for-two-means-12
@@ -1075,7 +1129,7 @@ null_dist |>
   geom_vline(xintercept = c(-3.14, 3.14), linetype = "dashed") +
   theme_minimal() +
   labs(title = "Shuffled Exam Versions and the t-Distribution",
-       subtitle = "A t-curve with SE 2.60 matches the shuffles; a 3.14-point gap is common by chance",
+       subtitle = "A t-curve with SE 2.60 matches the shuffles, and a 3.14-point gap is common by chance",
        x = "Difference in Mean Score (Version A - Version B)",
        y = "Density",
        caption = "1,000 shuffles of 113 students; classdata, openintro")
@@ -1112,7 +1166,9 @@ Health differences between babies born to mothers who smoke and those who do not
 
 ## Summary
 
-This tutorial covered [Chapter 20: Inference for comparing two independent means](https://openintrostat.github.io/ims/inference-two-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to compare the means of two groups with a randomization test and a bootstrap interval, and then with the t-distribution, using two versions of an exam, an experiment on stem cells in sheep, and a sample of US births.
+This tutorial covered Chapter 20: Inference for comparing two independent means from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to compare the means of two groups with a randomization test and a bootstrap interval, and then with the t-distribution, using two versions of an exam, an experiment on stem cells in sheep, and a sample of US births.
+
+###
 
 In this tutorial we extended the single mean inferential methods to questions of differences in means. When considering differences in sample means, we use the t-distribution to describe the sampling distribution of the T score (the standardized difference in sample means).
 
@@ -1138,7 +1194,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/comparing-independent-means/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/comparing-independent-means/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1166,7 +1224,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/comparing-independent-means/`.
+```{.output}
+https://your-username.github.io/comparing-independent-means/
+```
 
 ###
 

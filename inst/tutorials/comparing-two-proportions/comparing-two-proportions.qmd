@@ -1,7 +1,9 @@
 ---
 title: "Inference for Comparing Two Proportions"
-subtitle: "Blood thinners after CPR, fish oil and heart attacks, mammograms, and the difference between two proportions."
-format: live-html
+description: "How to compare two proportions, using experiments on blood thinners, fish oil, and mammograms."
+format:
+  live-html:
+    code-overflow: wrap
 engine: knitr
 toc: true
 toc-depth: 2
@@ -30,11 +32,11 @@ learnr2::student_info()
 
 ## Introduction
 
-This tutorial covers [Chapter 17: Inference for comparing two proportions](https://openintrostat.github.io/ims/inference-two-props.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to compare two proportions by simulation and with the normal model, in experiments on blood thinners after CPR, fish oil supplements, and mammograms. Open this tutorial in Chrome or Edge, so that its voice questions work.
+This tutorial covers [Chapter 17: Inference for comparing two proportions](https://openintrostat.github.io/ims/inference-two-props.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You will learn to compare two proportions by simulation and with the normal model, in experiments on blood thinners after CPR, fish oil supplements, and mammograms.
 
 ### Exercise 1
 
-You should be doing this tutorial in a repo named `comparing-two-proportions`. If you are not, create one and then connect to it.
+Create a repo named `comparing-two-proportions` for the files you will make in this tutorial, and connect to it.
 
 Create a new file, `analysis.qmd`, with the title `"Inference for Comparing Two Proportions"` and your name as the author. In a bash Terminal, render it:
 
@@ -42,19 +44,19 @@ Create a new file, `analysis.qmd`, with the title `"Inference for Comparing Two 
 quarto render analysis.qmd
 ```
 
-Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to "Render" when we want you to take these steps.
+Open `analysis.html` with Live Server (right-click it in the Explorer → **Open with Live Server**) and keep the tab open. The page refreshes on every render. Going forward, we will just say "Render." Look at the refreshed Live Server tab afterwards.
 
-Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push. Use AI however you like.
+Create a `.gitignore` with `analysis_files` followed by a blank line. Commit and push.
 
-If `show_file()` fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
+In the R Terminal, run `show_file(".gitignore")`. If that fails, it is probably because you have not yet loaded `library(learnr2)` in the R Terminal.
 
-In the R Terminal, run `show_file(".gitignore")`. CP/CR.
+CP/CR.
 
 ```{r}
 #| label: introduction-1
 #| echo: false
 learnr2::question(
-  "You should be doing this tutorial in a repo named comparing-two-proportions. If you are not, create one and then connect to it. Create a new file, analysis.qmd, with the title \"Inference for Comparing Two Proportions\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. It refreshes on every render. Going forward, we will just tell you to \"Render\" when we want you to take these steps. Create a .gitignore with analysis_files followed by a blank line. Commit and push. Use AI however you like. If show_file() fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. In the R Terminal, run show_file(\".gitignore\"). CP/CR.",
+  "Create a repo named comparing-two-proportions for the files you will make in this tutorial, and connect to it. Create a new file, analysis.qmd, with the title \"Inference for Comparing Two Proportions\" and your name as the author. In a bash Terminal, render it: quarto render analysis.qmd Open analysis.html with Live Server (right-click it in the Explorer → Open with Live Server) and keep the tab open. The page refreshes on every render. Going forward, we will just say \"Render.\" Look at the refreshed Live Server tab afterwards. Create a .gitignore with analysis_files followed by a blank line. Commit and push. In the R Terminal, run show_file(\".gitignore\"). If that fails, it is probably because you have not yet loaded library(learnr2) in the R Terminal. CP/CR.",
   type = "reflection",
   show_text = FALSE
 )
@@ -63,7 +65,9 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file(".gitignore")
 analysis_files
+R 4.6.2>
 ```
 
 ###
@@ -74,7 +78,9 @@ The chapter compares the proportions of two groups in three ways: a randomizatio
 
 Add a chunk to `analysis.qmd` that loads the **[tidyverse](https://www.tidyverse.org/)**, **[openintro](https://openintrostat.github.io/openintro/)**, and **[infer](https://infer.tidymodels.org/)**, with `#| message: false` so the startup messages stay out of the rendered page. Add `execute: echo: false` to the YAML header. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: introduction-2
@@ -89,10 +95,12 @@ learnr2::question(
 ###
 
 ```{.output}
+R 4.6.2> show_file("analysis.qmd")
 #| message: false
 library(tidyverse)
 library(openintro)
 library(infer)
+R 4.6.2>
 ```
 
 ###
@@ -101,13 +109,15 @@ library(infer)
 
 ## Randomization and bootstrapping
 
-Each patient in the `cpr` study was randomly assigned to either receive a blood thinner (treatment group) or not receive a blood thinner (control group).
+This section asks whether blood thinners help patients survive after CPR. Each patient in the `cpr` study was randomly assigned to either receive a blood thinner (treatment group) or not receive a blood thinner (control group).
 
 ### Exercise 1
 
 Add a chunk that prints `cpr`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-1
@@ -135,7 +145,9 @@ Each of the 90 rows is one patient. The experiment consisted of two treatments o
 
 Replace the code in that chunk so that it counts the patients by `group` and `outcome`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-2
@@ -164,7 +176,9 @@ cpr |>
 
 Replace the code in that chunk so that it calculates the proportion of patients who survived in each `group`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-3
@@ -194,7 +208,9 @@ Survival was 0.35 with a blood thinner and 0.22 without, a gap of 0.13. Based on
 
 Replace the code in that chunk so that it calculates `cpr_obs`, the observed difference in the proportion who survived, treatment minus control, and prints it. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-4
@@ -226,7 +242,9 @@ The difference of two sample proportions is the *point estimate* of the differen
 
 Replace the line that prints `cpr_obs` with code that sets a seed of 47 and creates `cpr_null`, the differences from 1,000 shuffles of the `group` labels. Then calculate how many shuffled differences are at least as large as `cpr_obs`, and what proportion that is. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-5
@@ -263,7 +281,9 @@ We simulated the differences assuming that the independence model was true, that
 
 Replace the code that calculates the proportion with code that calculates the p-value directly. The alternative hypothesis is that blood thinners increase survival. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-6
@@ -292,7 +312,9 @@ Our p-value is 0.135, close to the chapter's 12%, so this is not a very rare eve
 
 A bootstrap resample draws patients, with replacement, from the patients in the study. Replace the p-value code with code that draws one bootstrap resample of the 90 patients, with a seed of 47 set first, and counts the resampled patients by `group` and `outcome`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-7
@@ -326,7 +348,9 @@ Our resample has 53 control patients and 37 treated ones, not 50 and 40. The cha
 
 Replace the code that draws one resample with code that creates `cpr_boot`, the differences in survival proportions, treatment minus control, from 1,000 bootstrap resamples, with a seed of 47 set first. Print `cpr_boot`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-8
@@ -362,7 +386,9 @@ Unlike the shuffles, these differences scatter around 0.13, not 0: 0.085, 0.102,
 
 Replace the line that prints `cpr_boot` with a 90% percentile confidence interval from `cpr_boot`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-9
@@ -391,7 +417,9 @@ The bootstrap 5 percentile proportion is -0.032 and the 95 percentile is 0.284, 
 
 Replace the confidence interval code with code that calculates the bootstrap standard error and an interval reaching two standard errors on each side of `cpr_obs`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-10
@@ -478,7 +506,7 @@ learnr2::question(
 ```{r}
 #| label: randomization-and-bootstrapping-12-answer
 #| echo: true
-#| fig-alt: "Histograms of the difference in survival rates, treatment minus control, in percentage points, with one panel for 1,000 shuffles and one for 1,000 bootstrap resamples, a dotted line at 0 and a dashed line at the observed 13 points. Chance often gives a 13-point gap; the 90% interval, -3 to 28 points, includes 0."
+#| fig-alt: "Histograms of the difference in survival rates, treatment minus control, in percentage points, with one panel for 1,000 shuffles and one for 1,000 bootstrap resamples, a dotted line at 0 and a dashed line at the observed 13 points. Chance often gives a 13-point gap, and the 90% interval, -3 to 28 points, includes 0."
 bind_rows(Shuffled = cpr_null, Bootstrapped = cpr_boot, .id = "simulation") |>
   mutate(simulation = fct_relevel(simulation, "Shuffled")) |>
   ggplot(aes(x = stat)) +
@@ -489,7 +517,7 @@ bind_rows(Shuffled = cpr_null, Bootstrapped = cpr_boot, .id = "simulation") |>
   scale_x_continuous(labels = scales::label_percent(suffix = " pts")) +
   theme_minimal() +
   labs(title = "Blood Thinners After CPR: Shuffled and Bootstrapped Differences",
-       subtitle = "Chance often gives a 13-point gap; the 90% interval, -3 to 28 points, includes 0",
+       subtitle = "Chance often gives a 13-point gap, and the 90% interval, -3 to 28 points, includes 0",
        x = "Difference in Survival Rates, Treatment Minus Control",
        y = "Number of Simulations",
        caption = "90 patients, 14 of 40 treated and 11 of 50 controls survived; 1,000 shuffles and 1,000 resamples\nBottiger et al. (2001), via Introduction to Modern Statistics, Chapter 17")
@@ -532,7 +560,9 @@ Commit `analysis.qmd` with the message below, and push.
 Shuffle and bootstrap the CPR study
 ```
 
-In the bash Terminal, run `git log --oneline -3`. CP/CR.
+In the bash Terminal, run `git log --oneline -3`.
+
+CP/CR.
 
 ```{r}
 #| label: randomization-and-bootstrapping-14
@@ -547,8 +577,10 @@ learnr2::question(
 ###
 
 ```{.output}
+comparing-two-proportions $ git log --oneline -3
 5e2a9c1 (HEAD -> main, origin/main) Shuffle and bootstrap the CPR study
 9be04d2 Initial commit
+comparing-two-proportions $
 ```
 
 ###
@@ -559,13 +591,15 @@ If we are making 95% intervals, then about 5% of the intervals we create over ou
 
 ## Mathematical model
 
-The difference of two sample proportions can be modeled using a normal distribution when certain conditions are met.
+The difference of two sample proportions can be modeled using a normal distribution when certain conditions are met. This section checks those conditions, then uses the normal model on experiments about blood thinners, fish oil, and mammograms.
 
 ### Exercise 1
 
 Start a new chunk that calculates, for each `group` in `cpr`, the number of patients, the number who survived, and the number who died. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-1
@@ -597,7 +631,9 @@ First, we require a broader independence condition, and secondly, the success-fa
 
 Replace the code in that chunk so that it calculates the difference in survival proportions, treatment minus control, and its standard error from the formula. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-2
@@ -630,7 +666,9 @@ The formula gives a standard error of 0.0955, close to the 0.098 from the bootst
 
 Add the lower and upper ends of a 90% confidence interval from the normal model. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-3
@@ -666,7 +704,9 @@ We are 90% confident that individuals receiving blood thinners have between a 2.
 
 `fish_oil_18` is a list of 24 tables of counts, one for each outcome of a fish oil experiment. Replace the code in that chunk so that it prints the table of heart attacks. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-4
@@ -694,7 +734,9 @@ A 5-year experiment was conducted to evaluate the effectiveness of fish oils on 
 
 Replace the code in that chunk so that it turns the table into a tibble with one row per group, adding the number of subjects in each group and the proportion who had a heart attack. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-5
@@ -725,7 +767,9 @@ Heart attacks struck 145 of the fish oil group, 1.12%, and 200 of the placebo gr
 
 Add code that calculates the difference in heart attack proportions, fish oil minus placebo, and a 95% confidence interval from the normal model. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-6
@@ -760,7 +804,9 @@ We are 95% confident that fish oils decrease heart attacks by 0.15 to 0.70 perce
 
 Replace the code in that chunk so that it prints `mammogram`. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-7
@@ -788,7 +834,9 @@ A mammogram is an X-ray procedure used to check for breast cancer. Each of the 8
 
 Replace the code in that chunk so that it calculates, for each `treatment`, the number of participants, the number who died from breast cancer, and the proportion who did. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-8
@@ -820,7 +868,9 @@ Breast cancer killed 500 of the 44,925 women screened by mammogram and 505 of th
 
 Add the pooled proportion, and the number of deaths and of survivors we would expect in each group if both groups died at that pooled rate. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-9
@@ -880,7 +930,9 @@ A confidence interval does not assume that the two proportions are equal. So its
 
 Simulate first. Replace the code in that chunk with code that sets a seed and creates `mammo_obs`, the observed difference in the proportion who died, mammogram minus control, and `mammo_null`, from 1,000 shuffles of the `treatment` labels. Then calculate the two-sided p-value. Render. The shuffling takes a few seconds.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-11
@@ -920,7 +972,9 @@ The observed difference is -0.00012, about one death per 10,000 women, and our p
 
 Now the formula. Start a new chunk that tests the difference in breast cancer death proportions in `mammogram`, mammogram minus control, with the normal model and the pooled proportion, showing the Z score and the two-sided p-value. Render.
 
-In the R Terminal, run `show_file("analysis.qmd")`. CP/CR.
+In the R Terminal, run `show_file("analysis.qmd")`.
+
+CP/CR.
 
 ```{r}
 #| label: mathematical-model-12
@@ -1068,9 +1122,11 @@ The study's authors also found that mammograms led to over-diagnosis of breast c
 
 ## Summary
 
-This tutorial covered [Chapter 17: Inference for comparing two proportions](https://openintrostat.github.io/ims/inference-two-props.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. You have learned to compare two proportions by simulation and with the normal model, in experiments on blood thinners after CPR, fish oil supplements, and mammograms.
+This tutorial covered Chapter 17: Inference for comparing two proportions from *Introduction to Modern Statistics* by Mine Çetinkaya-Rundel and Johanna Hardin. You learned to compare two proportions by simulation and with the normal model, in experiments on blood thinners after CPR, fish oil supplements, and mammograms.
 
-When the parameter of interest is the difference in population proportions across two groups, randomization tests, bootstrapping, and mathematical modeling can be applied. For confidence intervals, bootstrapping from each group separately will provide a sampling distribution for the difference in sample proportions; the mathematical model shows a similar distributional shape as long as the sample size is large enough to fulfill the success-failure conditions and so that the data are representative of the entire population. Keep in mind that some datasets will produce a confidence interval which does not capture the true parameter, this is the nature of variability! Over your lifetime, about 95% of the confidence intervals you create will capture the parameter of interest, and about 5% won't. For hypothesis testing, repeated randomization of the explanatory variable creates a null distribution of differences in sample proportions that could have occurred under the null hypothesis. Randomization and the mathematical model will have similar null distributions, as long as the sample size is large enough to fulfill the success-failure conditions.
+###
+
+When the parameter of interest is the difference in population proportions across two groups, randomization tests, bootstrapping, and mathematical modeling can be applied. For confidence intervals, bootstrapping from each group separately will provide a sampling distribution for the difference in sample proportions. The mathematical model shows a similar distributional shape as long as the sample size is large enough to fulfill the success-failure conditions and so that the data are representative of the entire population. Keep in mind that some datasets will produce a confidence interval which does not capture the true parameter. This is the nature of variability! Over your lifetime, about 95% of the confidence intervals you create will capture the parameter of interest, and about 5% won't. For hypothesis testing, repeated randomization of the explanatory variable creates a null distribution of differences in sample proportions that could have occurred under the null hypothesis. Randomization and the mathematical model will have similar null distributions, as long as the sample size is large enough to fulfill the success-failure conditions.
 
 For the mammogram study, read "[Twenty five year follow-up for breast cancer incidence and mortality of the Canadian National Breast Screening Study](https://doi.org/10.1136/bmj.g366)" by Anthony Miller and colleagues, the source the `mammogram` help page cites, which also reports the over-diagnosis the chapter mentions. For the fish oil experiment, read "[Marine n-3 Fatty Acids and Prevention of Cardiovascular Disease and Cancer](https://doi.org/10.1056/NEJMoa1811403)" by JoAnn Manson and colleagues, the source of all 24 tables in `fish_oil_18`.
 
@@ -1094,7 +1150,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://github.com/your-github-username/comparing-two-proportions/blob/main/analysis.qmd`.
+```{.output}
+https://github.com/your-username/comparing-two-proportions/blob/main/analysis.qmd
+```
 
 ###
 
@@ -1122,7 +1180,9 @@ learnr2::question(
 
 ###
 
-Your answer should look like `https://your-github-username.github.io/comparing-two-proportions/`.
+```{.output}
+https://your-username.github.io/comparing-two-proportions/
+```
 
 ###
 

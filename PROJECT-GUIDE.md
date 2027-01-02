@@ -59,8 +59,13 @@ type code into exercise chunks there, so do not copy their structure.
 
 - **Reference tutorial:** `inst/tutorials/hello-data/`. Copy its
   patterns.
-- **Students arrive** having done `vscode.tutorials` through its Quarto
-  tutorial.
+- **Hello Data repeats the basics on purpose.** It is the first tutorial
+  in the package, so it explains where students can work, the two
+  terminals, CP/CR, how to take a screenshot and record an answer, how
+  answers are saved and locked, wrapped lines, sending the answer file,
+  and stopping a Codespace. Later tutorials do not. Hello Data, Study
+  Design and Applications: Data also mention the Codespace in the
+  Introduction. No other tutorial does.
 - **Data** comes from the book’s R packages: **openintro**, **usdata**,
   **cherryblossom**, and **palmerpenguins**. Four chapters give some
   data only as counts or in their code, so their tutorials build small
@@ -80,11 +85,13 @@ type code into exercise chunks there, so do not copy their structure.
   something, such as `?stent365`, which misstates when the outcomes were
   measured. Later tutorials have none.
 - **Voice questions:** every tutorial has up to three, fewer where the
-  tutorial is already near the 35-exercise limit,
+  tutorial is already near the 35-exercise limit
   (`allow_audio = TRUE, allow_text = FALSE, max_seconds = 45`), usually
   one after each topic’s finished plot and one on a recent knowledge
-  drop. The Introduction tells students to open the tutorial in Chrome
-  or Edge.
+  drop. Only Hello Data tells students to use Chrome or Edge.
+- **The only screenshot is `hello-data/images/wrapped-line.png`,**
+  copied from `techne.tutorials`. Every other picture is a figure from
+  the book. The answer to a screenshot question is our plot, drawn live.
 
 ## Departures from the guide
 

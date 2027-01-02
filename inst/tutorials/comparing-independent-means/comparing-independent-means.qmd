@@ -41,7 +41,7 @@ null_dist <- exams |>
 learnr2::student_info()
 ```
 
-This tutorial is based on [Chapter 20: Inference for comparing two independent means](https://openintrostat.github.io/ims/inference-two-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. It comes from [learnr2-tutorials](https://github.com/learnr2-tutorials), a collection of tutorials based on books, and is part of the [openintro.modern](https://github.com/learnr2-tutorials/openintro.modern) package.
+This tutorial is based on [Chapter 20: Inference for comparing two independent means](https://openintrostat.github.io/ims/inference-two-means.html) from [*Introduction to Modern Statistics*](https://openintrostat.github.io/ims/) by Mine Çetinkaya-Rundel and Johanna Hardin. It comes from [learnr2-tutorials](https://github.com/learnr2-tutorials), a collection of **[learnr2](https://ppbds.github.io/learnr2/)** tutorials based on books, and is part of the **[openintro.modern](https://github.com/learnr2-tutorials/openintro.modern)** package.
 
 ## Introduction
 
